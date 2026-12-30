@@ -409,8 +409,8 @@ export function FinanceSheet() {
           </p>
           <p className="mt-2 text-[14px] leading-relaxed text-muted">
             From 1 January 2027, RBI's rules let banks skip SMS alerts for payments of ₹500 or less. If you turn it on,
-            SMS Space can read payment alerts from a fixed list of UPI and bank apps, on your phone, so those payments
-            still reach your ledger. It is off by default.
+            SMS Space can read payment alerts of any amount, mainly from UPI and bank apps, on your phone, so those
+            payments still reach your ledger. It is off by default.
           </p>
         </div>
         <StatCard value="3" label="Excel sheets: Dashboard, Category Summary, Transactions" tint="success" />

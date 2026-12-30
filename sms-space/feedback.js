@@ -92,6 +92,8 @@
     $('message-label').textContent = LABELS[type];
     $('often-field').hidden = type !== 'bug';
     $('to-field').hidden = type !== 'sorting';
+    // The app's copy of a message belongs to "Wrong sorting" alone. It is kept, not sent, while another kind is chosen.
+    $('sample-field').hidden = type !== 'sorting' || !$('sample').value;
     place(glide);
   }
 
@@ -128,7 +130,6 @@
     if (sample && type === 'sorting') {
       $('sample').value = sample.slice(0, 800);
       $('sample').rows = Math.min(8, Math.max(3, $('sample').value.split('\n').length + 1));
-      $('sample-field').hidden = false;
       leaveOut((/^Sorted as: (.+)$/m.exec(sample) || [])[1]);
     }
     if (app || sample) {

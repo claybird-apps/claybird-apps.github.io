@@ -14,7 +14,7 @@ export const manifestRows: PermissionRow[] = [
   { name: 'SYSTEM_ALERT_WINDOW', state: 'absent', why: 'Not declared. The app cannot draw over other apps.' },
   { name: 'BIND_ACCESSIBILITY_SERVICE', state: 'absent', why: 'No accessibility service. The app cannot read or control other apps’ screens.' },
   { name: 'READ_SMS · RECEIVE_SMS · SEND_SMS · WRITE_SMS', state: 'present', why: 'The core of a default SMS app. Used only while SMS Space is your default SMS app and you have agreed to the notice.' },
-  { name: 'RECEIVE_MMS · RECEIVE_WAP_PUSH', state: 'present', why: 'Android requires these of every default SMS app. MMS content is not downloaded, because there is no internet.' },
+  { name: 'RECEIVE_MMS · RECEIVE_WAP_PUSH', state: 'present', why: 'Android requires these of every default SMS app. Android’s own MMS service fetches and sends picture and group messages over the SIM’s mobile data. The app itself stays offline.' },
   { name: 'READ_CONTACTS', state: 'optional', why: 'Shows saved names and photos instead of numbers. You can say no and keep using the app.' },
   { name: 'POST_NOTIFICATIONS', state: 'present', why: 'Message, OTP and transaction notifications, in separate types you can turn off one by one.' },
   { name: 'ACCESS_NETWORK_STATE', state: 'present', why: 'Added by Android’s WorkManager library for background sorting. It can only check whether a network exists. Without INTERNET, nothing can be sent.' },
