@@ -18,9 +18,8 @@ export function InboxSheet() {
         body={
           <>
             <p>
-              SMS Space reads the sender header and the words in each message, then files it as Personal, OTP, Finance,
-              Services or Offers. The sorting rules run on your phone, so nothing is uploaded to decide where a
-              message goes.
+              SMS Space sorts your messages into Personal, OTP, Finance, Services and Offers. It all happens on your
+              phone, and nothing is uploaded.
             </p>
             <p>
               It is a full SMS app too: picture and group messages, scheduled sending, reminders on any message, and

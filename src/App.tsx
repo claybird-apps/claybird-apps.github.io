@@ -24,7 +24,7 @@ import { sheetFromHash, writeSheetHash, type SheetId } from './lib/sheets'
 const SHEETS: Record<SheetId, { title: string; icon: LucideIcon; tone: FrameTone; render: () => React.ReactNode }> = {
   inbox: { title: 'Smart Inbox & 1-tap OTPs', icon: Inbox, tone: 'cobalt', render: () => <InboxSheet /> },
   finance: { title: 'Offline finance, PDF & Excel', icon: PieChart, tone: 'indigo', render: () => <FinanceSheet /> },
-  'scam-guard': { title: 'TRAI DLT decoder & Scam Guard', icon: ShieldCheck, tone: 'success', render: () => <ScamSheet /> },
+  'scam-guard': { title: 'Sender ID & Scam Guard', icon: ShieldCheck, tone: 'success', render: () => <ScamSheet /> },
   'privacy-proof': { title: 'Zero internet & DPDP', icon: WifiOff, tone: 'indigo', render: () => <PrivacySheet /> },
   'wandrly-plan': { title: 'Wandrly · Plan the trip together', icon: Route, tone: 'emerald', render: () => <WandrlyPlanSheet /> },
   'wandrly-convoy': { title: 'Wandrly · Live map & convoy', icon: Map, tone: 'emerald', render: () => <WandrlyConvoySheet /> },
