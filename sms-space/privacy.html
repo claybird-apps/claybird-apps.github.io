@@ -140,7 +140,7 @@
             <thead><tr><th scope="col">Permission</th><th scope="col">Why it is needed</th></tr></thead>
             <tbody>
               <tr><td><code>READ_SMS</code>, <code>RECEIVE_SMS</code>, <code>SEND_SMS</code>, <code>WRITE_SMS</code></td><td>Core default SMS app features: receive, send, read and organise SMS. Used only while SMS Space is your default SMS app and you have agreed to this notice.</td></tr>
-              <tr><td><code>RECEIVE_MMS</code>, <code>RECEIVE_WAP_PUSH</code></td><td>Required by Android for every default SMS app. MMS pictures and videos are not downloaded, because the app has no internet access. The app tells you when an MMS arrives so you can open it in another app.</td></tr>
+              <tr><td><code>RECEIVE_MMS</code>, <code>RECEIVE_WAP_PUSH</code></td><td>Required by Android for every default SMS app. Picture and group messages are fetched and sent by Android's own MMS service over the SIM's mobile data. SMS Space itself has no internet access. Pictures are kept in the phone's own message store. Location and other details are removed from photos you send.</td></tr>
               <tr><td><code>READ_CONTACTS</code> (optional)</td><td>Show saved names and photos.</td></tr>
               <tr><td><code>POST_NOTIFICATIONS</code></td><td>Message, OTP and transaction notifications (see <a href="#notifications">Notifications</a>).</td></tr>
               <tr><td><code>USE_BIOMETRIC</code>, <code>USE_FINGERPRINT</code></td><td>App Lock, Hidden Vault and protected settings. <code>USE_FINGERPRINT</code> is added by Android's biometric library for older Android versions.</td></tr>
