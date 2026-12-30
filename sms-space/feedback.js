@@ -129,6 +129,7 @@
       $('sample').value = sample.slice(0, 800);
       $('sample').rows = Math.min(8, Math.max(3, $('sample').value.split('\n').length + 1));
       $('sample-field').hidden = false;
+      leaveOut((/^Sorted as: (.+)$/m.exec(sample) || [])[1]);
     }
     if (app || sample) {
       $('from-app-text').textContent = (sample ? 'Type, message and app details are' : 'Type and app details are') + ' filled in. Just add your words.';
@@ -140,6 +141,15 @@
   }
 
   function known(list, key) { return Object.prototype.hasOwnProperty.call(list, key || ''); }
+
+  // A message is never offered the place it is in already. Without a name, or with one we don't know, all of them are there.
+  function leaveOut(place) {
+    form.querySelectorAll('input[name="to"]').forEach(function (one) {
+      var isThere = !!place && PLACES[one.value] === place.trim();
+      one.parentNode.hidden = isThere;
+      if (isThere) one.checked = false;
+    });
+  }
 
   function picked(name) {
     var one = form.querySelector('input[name="' + name + '"]:checked');
@@ -321,6 +331,7 @@
   $('sample-remove').addEventListener('click', function () {
     $('sample').value = '';
     $('sample-field').hidden = true;
+    leaveOut('');
     $('message').focus();
   });
 
@@ -434,6 +445,7 @@
     $('from-app').hidden = true;
     $('sample').value = '';
     $('sample-field').hidden = true;
+    leaveOut('');
     pictures.forEach(function (picture) { URL.revokeObjectURL(picture.url); });
     pictures = [];
     showPictures(false);
