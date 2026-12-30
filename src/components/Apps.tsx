@@ -87,7 +87,7 @@ function AppSwitcher({ value, onChange, panelId }: { value: AppId; onChange: (id
                   aria-hidden
                 />
               )}
-              <AppIcon id={id} className={`relative size-6 ${active ? 'ring-1 ring-white/45' : ''}`} />
+              <AppIcon id={id} className={`relative size-6 ${active ? 'ring-[1.5px] ring-white/80' : ''}`} />
               <span className="relative">{app.name}</span>
             </button>
           )
