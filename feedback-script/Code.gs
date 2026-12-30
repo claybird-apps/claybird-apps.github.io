@@ -6,8 +6,10 @@
 
 var NOTIFY = 'claybird.apps@gmail.com';
 var TYPES = { bug: 'Bug', sorting: 'Wrong sorting', idea: 'Idea', other: 'Other' };
-var COLUMNS = ['Received', 'Type', 'Message', 'SMS example', 'App details', 'Email', 'Screenshots', 'Status', 'Id'];
-var PICTURES_COLUMN = 7;
+var OFTEN = { once: 'Once', sometimes: 'Sometimes', always: 'Every time' };
+var PLACES = { personal: 'Personal', finance: 'Finance', otp: 'OTP', services: 'Services', offers: 'Offers', spam: 'Spam' };
+var COLUMNS = ['Received', 'Type', 'Message', 'How often', 'Should go to', 'SMS example', 'App details', 'Email', 'Screenshots', 'Status', 'Id'];
+var PICTURES_COLUMN = 9;
 var KEEP_DAYS = 365;
 var MAX_PER_HOUR = 40;
 var MAX_PER_DAY = 200;
@@ -24,13 +26,16 @@ function setup() {
   var store = PropertiesService.getScriptProperties();
   if (!store.getProperty('SHEET_ID')) {
     var book = SpreadsheetApp.create('SMS Space feedback');
-    var sheet = book.getSheets()[0].setName('Feedback');
-    sheet.appendRow(COLUMNS);
-    sheet.setFrozenRows(1);
-    sheet.getRange(1, 1, 1, COLUMNS.length).setFontWeight('bold');
-    sheet.setColumnWidth(3, 480).setColumnWidth(4, 300).setColumnWidth(5, 260).setColumnWidth(PICTURES_COLUMN, 260);
-    sheet.getRange('A:I').setVerticalAlignment('top').setWrap(true);
+    book.getSheets()[0].setName('Feedback');
     store.setProperty('SHEET_ID', book.getId());
+  }
+  var sheet = openSheet();
+  // Also after an update of this file, as long as nothing has come in.
+  if (sheet.getLastRow() <= 1) {
+    sheet.getRange(1, 1, 1, COLUMNS.length).setValues([COLUMNS]).setFontWeight('bold');
+    sheet.setFrozenRows(1);
+    sheet.setColumnWidth(3, 480).setColumnWidth(6, 300).setColumnWidth(7, 260).setColumnWidth(PICTURES_COLUMN, 260);
+    sheet.getRange('A:K').setVerticalAlignment('top').setWrap(true);
   }
   // A new folder is seen by nobody but the account that made it.
   if (!store.getProperty('FOLDER_ID')) store.setProperty('FOLDER_ID', DriveApp.createFolder('SMS Space feedback screenshots').getId());
@@ -64,7 +69,7 @@ function doPost(event) {
     if (!hasRoom()) return answer({ ok: false, error: 'busy' });
     var sheet = openSheet();
     var links = savePictures(given.pictures, entry.id);
-    sheet.appendRow([new Date(), TYPES[entry.type], plain(entry.message), plain(entry.sample), plain(entry.details), plain(entry.email), links.join('\n'), 'New', entry.id]);
+    sheet.appendRow([new Date(), TYPES[entry.type], plain(entry.message), entry.often, entry.to, plain(entry.sample), plain(entry.details), plain(entry.email), links.join('\n'), 'New', entry.id]);
     SpreadsheetApp.flush();
     seen.put('id-' + entry.id, String(links.length + 1), 21600);
   } catch (e) {
@@ -83,8 +88,15 @@ function read(given) {
   var field = function (name, max) { return typeof given[name] === 'string' ? given[name].trim().slice(0, max) : ''; };
   var entry = { id: field('id', 32), type: field('type', 10), message: field('message', 3000), sample: field('sample', 800), details: field('details', 800), email: field('email', 120) };
   if (!/^[0-9a-f]{32}$/.test(entry.id) || !Object.prototype.hasOwnProperty.call(TYPES, entry.type) || Math.max(entry.message.length, entry.sample.length) < 5) return null;
+  // Only words of ours, whatever was sent.
+  entry.often = pick(OFTEN, given.often);
+  entry.to = pick(PLACES, given.to);
   if (entry.email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(entry.email)) return null;
   return entry;
+}
+
+function pick(list, key) {
+  return typeof key === 'string' && Object.prototype.hasOwnProperty.call(list, key) ? list[key] : '';
 }
 
 function looksLikeSpam(given, entry) {

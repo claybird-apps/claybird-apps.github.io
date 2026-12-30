@@ -16,10 +16,12 @@
   var still = window.matchMedia('(prefers-reduced-motion: reduce)');
   var ASKS = {
     bug: 'What did you do, and what happened instead?',
-    sorting: 'Where did it go, and where should it be?',
+    sorting: 'Which kind of message was it, and where did it go?',
     idea: 'What would you like SMS Space to do?',
     other: 'Tell us what is on your mind.'
   };
+  var OFTEN = { once: 'Once', sometimes: 'Sometimes', always: 'Every time' };
+  var PLACES = { personal: 'Personal', finance: 'Finance', otp: 'OTP', services: 'Services', offers: 'Offers', spam: 'Spam' };
   var LABELS = { bug: 'What happened?', sorting: 'What happened?', idea: 'What is your idea?', other: 'What would you like to say?' };
   var NAMES = { bug: 'Bug', sorting: 'Wrong sorting', idea: 'Idea', other: 'Other' };
   var PROBLEMS = {
@@ -41,15 +43,10 @@
   choose(false);
   describe();
   count();
+  askBrowser();
+  $('love').textContent = love();
   if (fromApp) {
-    // Straight to the one thing left to do. After the fonts, which move things.
-    var jump = function () {
-      // Where it stands once it has come to rest: the entrance still has it a little lower.
-      var top = 0;
-      for (var part = $('message-field'); part; part = part.offsetParent) top += part.offsetTop;
-      window.scrollTo({ top: top - 84, behavior: 'instant' });
-      $('message').focus({ preventScroll: true });
-    };
+    // Straight to the one thing left to do, and once more after the fonts, which move things.
     jump();
     var again = function () { if (document.activeElement === $('message') && !$('message').value) jump(); };
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(again);
@@ -57,6 +54,27 @@
   }
   window.addEventListener('resize', function () { place(false); });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { place(false); });
+
+  function jump() {
+    // Where it stands once it has come to rest: the entrance still has it a little lower.
+    var top = 0;
+    for (var part = $('message-field'); part; part = part.offsetParent) top += part.offsetTop;
+    window.scrollTo({ top: top - 84, behavior: 'instant' });
+    $('message').focus({ preventScroll: true });
+  }
+
+  // The finger heart where this device can draw it in colour, else a red heart.
+  function love() {
+    try {
+      var pen = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
+      pen.font = '32px sans-serif';
+      pen.fillStyle = '#000';
+      pen.fillText('\uD83E\uDEF0', 0, 32);
+      var dots = pen.getImageData(0, 0, 48, 44).data;
+      for (var i = 0; i < dots.length; i += 4) if (dots[i + 3] > 200 && dots[i] - dots[i + 2] > 40) return '\uD83E\uDEF0';
+    } catch (e) {}
+    return '\u2764\uFE0F';
+  }
 
   // The ground of the chosen tile: on the first time it is simply there, then it glides.
   function place(glide) {
@@ -72,6 +90,8 @@
     var type = form.querySelector('input[name="type"]:checked').value;
     $('message').placeholder = ASKS[type];
     $('message-label').textContent = LABELS[type];
+    $('often-field').hidden = type !== 'bug';
+    $('to-field').hidden = type !== 'sorting';
     place(glide);
   }
 
@@ -96,7 +116,9 @@
     var given;
     try { given = new URLSearchParams(hash); } catch (e) { return; }
     var type = given.get('type');
-    if (Object.prototype.hasOwnProperty.call(NAMES, type || '')) form.querySelector('input[value="' + type + '"]').checked = true;
+    if (known(NAMES, type)) form.querySelector('input[name="type"][value="' + type + '"]').checked = true;
+    var to = given.get('to');
+    if (known(PLACES, to)) form.querySelector('input[name="to"][value="' + to + '"]').checked = true;
     var app = given.get('app');
     if (app) {
       $('details').value = app.slice(0, 800);
@@ -117,6 +139,25 @@
     try { history.replaceState(null, '', window.location.pathname); } catch (e) {}
   }
 
+  function known(list, key) { return Object.prototype.hasOwnProperty.call(list, key || ''); }
+
+  function picked(name) {
+    var one = form.querySelector('input[name="' + name + '"]:checked');
+    return one ? one.value : '';
+  }
+
+  // Not from the app, but on an Android phone: the browser knows the version and the model. It is only written into the field, to
+  // be seen and changed, and saves looking them up.
+  function askBrowser() {
+    var about = navigator.userAgentData;
+    if ($('details').value || !about || about.platform !== 'Android' || !about.getHighEntropyValues) return;
+    about.getHighEntropyValues(['platformVersion', 'model']).then(function (it) {
+      if ($('details').value) return;
+      $('details').value = [it.platformVersion && 'Android: ' + it.platformVersion.split('.')[0], it.model && 'Phone: ' + it.model].filter(Boolean).join('\n').slice(0, 800);
+      describe();
+    }, function () {});
+  }
+
   function newId() {
     var bytes = new Uint8Array(16);
     window.crypto.getRandomValues(bytes);
@@ -124,8 +165,11 @@
   }
 
   function values() {
+    var type = picked('type');
     return {
-      type: form.querySelector('input[name="type"]:checked').value,
+      type: type,
+      often: type === 'bug' ? picked('often') : '',
+      to: type === 'sorting' ? picked('to') : '',
       message: $('message').value.trim(),
       sample: $('sample-field').hidden ? '' : $('sample').value.trim(),
       details: $('details').value.trim(),
@@ -134,7 +178,7 @@
   }
 
   function mail(v) {
-    var body = ['Type: ' + NAMES[v.type], v.message, v.sample && 'Message:\n' + v.sample, v.details].filter(Boolean).join('\n\n');
+    var body = ['Type: ' + NAMES[v.type] + (v.often ? '\nHow often: ' + OFTEN[v.often] : '') + (v.to ? '\nShould go to: ' + PLACES[v.to] : ''), v.message, v.sample && 'Message:\n' + v.sample, v.details].filter(Boolean).join('\n\n');
     return 'mailto:' + ADDRESS + '?subject=' + encodeURIComponent('SMS Space feedback') + '&body=' + encodeURIComponent(body.slice(0, 6000));
   }
 
@@ -187,12 +231,11 @@
     $('done-time').textContent = new Date().toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' });
     var show = function () {
       form.hidden = true;
+      $('page').classList.add('is-sent');
       busy(false);
       $('done').hidden = false;
       $('done').focus({ preventScroll: true });
-      // The form was longer: the card must not end up above the window.
-      var top = $('done').getBoundingClientRect().top;
-      if (top < 80 || top > window.innerHeight * 0.5) window.scrollTo({ top: Math.max(0, window.scrollY + top - 96), behavior: 'auto' });
+      window.scrollTo({ top: 0, behavior: 'instant' });
       sparkle();
     };
     if (still.matches || !form.animate) { show(); return; }
@@ -225,7 +268,7 @@
     return fetch(ENDPOINT, {
       method: 'POST',
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify({ id: id, type: v.type, message: v.message, sample: v.sample, pictures: pictures.map(function (p) { return p.data; }), details: v.details, email: v.email, extra: $('extra').value, seconds: Math.round((Date.now() - openedAt) / 1000) }),
+      body: JSON.stringify({ id: id, type: v.type, often: v.often, to: v.to, message: v.message, sample: v.sample, pictures: pictures.map(function (p) { return p.data; }), details: v.details, email: v.email, extra: $('extra').value, seconds: Math.round((Date.now() - openedAt) / 1000) }),
       credentials: 'omit',
       signal: stop ? stop.signal : undefined
     }).then(function (answer) {
@@ -259,6 +302,18 @@
     if (event.target.name !== 'type') return;
     form.classList.add('is-used');
     choose(true);
+  });
+  // A second tap on a small choice takes it back; a radio button alone can't be emptied.
+  form.querySelectorAll('.pill input').forEach(function (one) {
+    var was = false;
+    one.parentNode.addEventListener('pointerdown', function () { was = one.checked; });
+    // A browser does nothing on Space where the choice is made already.
+    one.addEventListener('keydown', function (event) {
+      if (event.key !== ' ' || !one.checked) return;
+      event.preventDefault();
+      one.checked = false;
+    });
+    one.addEventListener('click', function () { if (was) { one.checked = false; was = false; } });
   });
   $('message').addEventListener('input', count);
   $('details').addEventListener('input', describe);
@@ -385,8 +440,10 @@
     pictureProblem('');
     $('done').hidden = true;
     form.hidden = false;
+    form.querySelectorAll('.pill input').forEach(function (one) { one.checked = false; });
+    $('page').classList.remove('is-sent');
     count();
     place(false);
-    $('message').focus();
+    jump();
   });
 })();

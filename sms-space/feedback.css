@@ -20,19 +20,25 @@
 @property --turn { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
 
 .sr { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); }
+/* The guide lines of the other pages would end in the middle of this one. */
+body { background-image: none; }
 .fb { overflow: clip; background:
   radial-gradient(560px 420px at 82% 12%, var(--wash), transparent 70%),
   radial-gradient(520px 420px at 10% 92%, var(--wash-2), transparent 70%); }
 .fb-wrap { width: min(1080px, calc(100% - 40px)); margin: 0 auto; padding: 64px 0 88px; display: grid; grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr); gap: 72px; align-items: start; }
 
 /* What it is, on the left. */
-.intro { position: sticky; top: 120px; padding-top: 20px; }
+.intro { padding-top: 6px; }
 .intro h1 { font-size: clamp(38px, 4.6vw, 56px); margin: 14px 0 16px; }
 .lead { margin: 0; max-width: 36ch; font-size: 17px; line-height: 1.65; color: var(--muted); }
 .promises { display: grid; gap: 14px; margin: 32px 0 0; padding: 0; list-style: none; }
 .promises li { display: flex; align-items: center; gap: 12px; font-size: 15px; line-height: 1.4; color: var(--ink-2); }
 .promises span { display: grid; place-items: center; flex: none; width: 34px; height: 34px; border-radius: 11px; background: var(--indigo-soft); color: var(--indigo-text); }
 .promises svg { width: 18px; height: 18px; }
+
+/* Sent: only the card, in the middle. */
+.is-sent { grid-template-columns: minmax(0, 560px); justify-content: center; }
+.is-sent .intro { display: none; }
 
 /* The form. */
 .stage { position: relative; min-width: 0; }
@@ -67,6 +73,17 @@
 .tile-glide { position: absolute; top: 0; left: 0; border-radius: 18px; background: var(--indigo-soft); box-shadow: inset 0 0 0 1.5px var(--indigo); opacity: 0; pointer-events: none; }
 .tile-glide.is-placed { opacity: 1; }
 .tile-glide.is-moving { transition: transform 380ms var(--ease); }
+
+/* One tap, and a second one takes it back. */
+.field legend.label-row { display: flex; width: 100%; margin-bottom: 10px; }
+.pills { display: flex; flex-wrap: wrap; gap: 8px; }
+.pill { position: relative; display: inline-flex; }
+.pill input { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.pill span { display: inline-flex; align-items: center; min-height: 44px; padding: 0 17px; border: 1px solid var(--hairline-strong); border-radius: 99px; color: var(--ink-2); font-size: 14.5px; font-weight: 500; transition: background-color 200ms var(--ease), border-color 200ms var(--ease), color 200ms var(--ease), transform 160ms var(--ease); }
+.pill input:hover + span { border-color: var(--muted-2); }
+.pill input:active + span { transform: scale(0.96); }
+.pill input:checked + span { border-color: var(--indigo); background: var(--indigo-soft); color: var(--indigo-text); box-shadow: inset 0 0 0 0.5px var(--indigo); }
+.pill input:focus-visible + span { outline: 2px solid var(--indigo); outline-offset: 2px; }
 
 /* 16px, or iPhones zoom into the field. */
 textarea, input[type='email'] {
@@ -194,9 +211,14 @@ textarea[aria-invalid='true']:focus, input[aria-invalid='true']:focus { border-c
   .intro h1 { margin: 10px 0; }
   .lead { font-size: 16px; }
   .card { padding: 20px 16px 22px; gap: 24px; border-radius: 24px; }
-  .tile-body { flex-direction: column; align-items: flex-start; gap: 10px; padding: 13px; }
-  .tile-icon { width: 36px; height: 36px; border-radius: 12px; }
-  .tile-tick { top: 12px; right: 12px; width: 20px; height: 20px; }
+  /* Low enough that the message box shows without scrolling; the filled icon says which one is chosen. */
+  .tiles { gap: 8px; }
+  .tile-body { gap: 9px; min-height: 52px; padding: 8px 10px; border-radius: 16px; }
+  .tile-glide { border-radius: 16px; }
+  .tile-icon { width: 32px; height: 32px; border-radius: 10px; }
+  .tile-icon svg { width: 18px; height: 18px; }
+  .tile-words b { font-size: 14px; line-height: 1.25; }
+  .tile-words small, .tile-tick { display: none; }
   .thanks-in { padding: 46px 20px 34px; }
 }
 
@@ -246,6 +268,9 @@ textarea[aria-invalid='true']:focus, input[aria-invalid='true']:focus { border-c
   .word:nth-child(2) { animation-delay: 930ms; }
   .word:nth-child(3) { animation-delay: 1000ms; }
   .word:nth-child(4) { animation-delay: 1070ms; }
+  @keyframes love { from { opacity: 0; transform: scale(0.3) rotate(-24deg); } }
+  #love { animation: love 620ms var(--spring) 1240ms backwards; }
+  .pills { animation: rise 320ms var(--ease); }
   #done-text, .slip, .thanks-actions { animation: rise 520ms var(--ease) 1180ms backwards; }
   .slip { animation-delay: 1260ms; }
   .thanks-actions { animation-delay: 1340ms; }

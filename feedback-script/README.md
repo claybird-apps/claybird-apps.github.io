@@ -21,7 +21,8 @@ Opening the URL in a browser shows `{"ok":true,"about":"SMS Space feedback"}`.
 
 ## Where to read the feedback
 
-In the sheet "SMS Space feedback" in that account's Google Drive, one row for each entry, the newest at the bottom. The **Screenshots** column has links to the pictures.
+In the sheet "SMS Space feedback" in that account's Google Drive, one row for each entry, the newest at the bottom: when, what kind, the words, how often a bug happens or where a message
+should go, the app details, an email address if one was given. The **Screenshots** column has links to the pictures.
 **Status** is yours: write "Done" or "Fixed" there. Every new entry also sends an email with a link to the sheet; the words themselves stay in the sheet.
 
 To delete one entry, for example when somebody asks, delete its row. Its screenshots follow by the next night. Drive keeps deleted files in its bin for 30 days; empty the bin to be
