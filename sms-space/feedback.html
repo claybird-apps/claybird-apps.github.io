@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Feedback · SMS Space by Claybird</title>
+  <meta name="description" content="Report a bug, a wrongly sorted SMS or an idea for SMS Space, the offline Android SMS app by Claybird.">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0c0b1d" media="(prefers-color-scheme: dark)">
+  <meta name="color-scheme" content="light dark">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob:; font-src 'self'; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+  <link rel="canonical" href="https://claybird-apps.github.io/sms-space/feedback.html">
+  <link rel="icon" href="../brand/claybird-favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../brand/claybird-favicon-48.png" type="image/png" sizes="48x48">
+  <link rel="icon" href="../brand/claybird-favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="../brand/claybird-favicon-16.png" type="image/png" sizes="16x16">
+  <link rel="alternate icon" href="../brand/claybird-favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="../brand/claybird-tile-light-192.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Claybird">
+  <meta property="og:title" content="SMS Space feedback">
+  <meta property="og:description" content="Found a bug or have an idea? Tell us in under a minute.">
+  <meta property="og:url" content="https://claybird-apps.github.io/sms-space/feedback.html">
+  <meta property="og:image" content="https://claybird-apps.github.io/brand/claybird-tile-light-512.png">
+  <link rel="stylesheet" href="privacy.css?v=1.0.4">
+  <link rel="stylesheet" href="feedback.css?v=1.3.0">
+  <script src="privacy.js?v=1.0.2" defer></script>
+  <script src="feedback.js?v=1.3.2" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap-wide">
+      <a class="brand" href="../">
+        <img class="mark-light" src="../brand/claybird-mark-full.svg" alt="" width="32" height="32">
+        <img class="mark-dark" src="../brand/claybird-mark-full-dark.svg" alt="" width="32" height="32">
+        Claybird
+      </a>
+      <div class="header-actions">
+        <button type="button" class="theme-btn" id="theme-btn" aria-label="Switch theme" hidden>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </button>
+        <a class="back" href="../"><span aria-hidden="true">←</span> Back to Claybird</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="fb">
+    <div class="fb-wrap" id="page">
+      <div class="intro">
+        <p class="eyebrow">SMS Space · Feedback</p>
+        <h1 id="title">Tell us what to&nbsp;fix</h1>
+        <p class="lead">Something broken, a message in the wrong place, or an idea. It takes less than a minute.</p>
+        <ul class="promises">
+          <li><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5.5c0 4.3 2.9 7.6 7 9.5 4.1-1.9 7-5.2 7-9.5V6l-7-3Z"/><path d="m9 12 2.2 2.2L15.2 10"/></svg></span>Nothing is sent until you press Send</li>
+          <li><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12s3.3-6.5 9-6.5S21 12 21 12s-3.3 6.5-9 6.5S3 12 3 12Z"/><circle cx="12" cy="12" r="2.6"/></svg></span>No cookies, no tracking</li>
+          <li><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span>Deleted after 12 months</li>
+        </ul>
+      </div>
+
+      <div class="stage">
+        <noscript>
+          <p class="callout">This form needs JavaScript. You can write to <a href="mailto:claybird.apps@gmail.com?subject=SMS%20Space%20feedback">claybird.apps@gmail.com</a> instead.</p>
+        </noscript>
+
+        <!-- data-endpoint: the web app address of feedback-script/Code.gs (https://script.google.com/macros/s/…/exec).
+             While it is empty, the button opens an email with everything filled in. -->
+        <form id="feedback" class="card" data-endpoint="" aria-labelledby="title" novalidate hidden>
+          <fieldset class="field">
+            <legend>What is it about?</legend>
+            <div class="tiles" id="tiles">
+              <span class="tile-glide" id="tile-glide" aria-hidden="true"></span>
+              <label class="tile"><input type="radio" name="type" value="bug" checked>
+                <span class="tile-body"><span class="tile-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7.5V6a3 3 0 0 1 6 0v1.5"/><rect x="7" y="7.5" width="10" height="12" rx="5"/><path d="M12 11v8.5M7 11 4 9M17 11l3-2M7 14.5H3.5M17 14.5h3.5M7.6 17.5 5 19.5M16.4 17.5l2.6 2"/></svg></span><span class="tile-words"><b>Bug</b><small>Something broke</small></span><span class="tile-tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></span></label>
+              <label class="tile"><input type="radio" name="type" value="sorting">
+                <span class="tile-body"><span class="tile-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9.5M4 12h6M4 17h9.5"/><path d="m15.5 9.5 5 5M20.5 9.5l-5 5"/></svg></span><span class="tile-words"><b>Wrong sorting</b><small>In the wrong place</small></span><span class="tile-tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></span></label>
+              <label class="tile"><input type="radio" name="type" value="idea">
+                <span class="tile-body"><span class="tile-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 17.5h6M10 20.5h4"/><path d="M8.6 14.5a6 6 0 1 1 6.8 0c-.6.5-.9 1-.9 1.7v1.3h-5v-1.3c0-.7-.3-1.2-.9-1.7Z"/></svg></span><span class="tile-words"><b>Idea</b><small>Something new</small></span><span class="tile-tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></span></label>
+              <label class="tile"><input type="radio" name="type" value="other">
+                <span class="tile-body"><span class="tile-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5a7.5 7.5 0 0 1-11 6.6L4 19.5l1.4-4.6A7.5 7.5 0 1 1 20 11.5Z"/><path d="M9 11.5h.01M12.5 11.5h.01M16 11.5h.01"/></svg></span><span class="tile-words"><b>Other</b><small>Anything else</small></span><span class="tile-tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></span></label>
+            </div>
+          </fieldset>
+
+          <div class="field" id="message-field">
+            <p class="from-app" id="from-app" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span id="from-app-text"></span></p>
+            <div class="label-row"><label for="message" id="message-label">What happened?</label><span class="count" id="message-count" aria-hidden="true" hidden></span></div>
+            <textarea id="message" name="message" rows="5" maxlength="3000" required placeholder="What did you do, and what happened instead?" aria-describedby="message-error message-hint"></textarea>
+            <div class="reveal" id="message-reveal"><p class="error" id="message-error"></p></div>
+            <p class="hint" id="message-hint">Please leave out OTPs, account numbers and names.</p>
+          </div>
+
+          <fieldset class="field" id="often-field">
+            <legend class="label-row"><span class="label">How often?</span><span class="optional">optional</span></legend>
+            <div class="pills">
+              <label class="pill"><input type="radio" name="often" value="once"><span>Once</span></label>
+              <label class="pill"><input type="radio" name="often" value="sometimes"><span>Sometimes</span></label>
+              <label class="pill"><input type="radio" name="often" value="always"><span>Every time</span></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="field" id="to-field" hidden>
+            <legend class="label-row"><span class="label">Where should it go?</span><span class="optional">optional</span></legend>
+            <div class="pills">
+              <label class="pill"><input type="radio" name="to" value="personal"><span>Personal</span></label>
+              <label class="pill"><input type="radio" name="to" value="finance"><span>Finance</span></label>
+              <label class="pill"><input type="radio" name="to" value="otp"><span>OTP</span></label>
+              <label class="pill"><input type="radio" name="to" value="services"><span>Services</span></label>
+              <label class="pill"><input type="radio" name="to" value="offers"><span>Offers</span></label>
+              <label class="pill"><input type="radio" name="to" value="spam"><span>Spam</span></label>
+            </div>
+          </fieldset>
+
+          <div class="field" id="sample-field" hidden>
+            <div class="label-row"><label for="sample">The message</label><button type="button" class="link-btn" id="sample-remove">Remove</button></div>
+            <textarea id="sample" name="sample" rows="4" maxlength="800" spellcheck="false" aria-describedby="sample-hint"></textarea>
+            <p class="hint" id="sample-hint">From the app, with private parts hidden. Check for names before you send it.</p>
+          </div>
+
+          <div class="field" id="pictures-field">
+            <div class="label-row"><span class="label" id="pictures-label">Screenshots</span><span class="optional">optional, up to 3</span></div>
+            <ul class="shots" id="shots" aria-live="polite"></ul>
+            <div class="drop" id="drop">
+              <input id="pictures" type="file" accept="image/jpeg,image/png,image/webp" multiple aria-labelledby="pictures-label" aria-describedby="pictures-hint pictures-error">
+              <span class="drop-body"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="3.5"/><circle cx="8.5" cy="10" r="1.6"/><path d="m4 17.5 5-4.5 3.5 3 3-2.5 4.5 4"/></svg><span><b>Add screenshots</b><small>JPG, PNG or WebP</small></span></span>
+            </div>
+            <div class="reveal" id="pictures-reveal"><p class="error" id="pictures-error" role="alert"></p></div>
+            <p class="hint" id="pictures-hint">Hide OTPs, names and numbers first. Location and other hidden details are removed here, before sending.</p>
+          </div>
+
+          <div class="field" id="email-field">
+            <div class="label-row"><label for="email">Your email</label><span class="optional">optional</span></div>
+            <div class="with-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7.5 8 5.5 8-5.5"/></svg><input id="email" name="email" type="email" maxlength="120" autocomplete="email" inputmode="email" placeholder="If you want an answer" aria-describedby="email-error"></div>
+            <div class="reveal" id="email-reveal"><p class="error" id="email-error"></p></div>
+          </div>
+
+          <details class="facts" id="facts">
+            <summary><svg class="facts-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg><span class="facts-words"><b id="facts-title">App details</b><span id="facts-line">Optional. App version, Android version and phone.</span></span><svg class="facts-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+            <textarea id="details" name="details" aria-labelledby="facts-title" rows="3" maxlength="800" spellcheck="false" autocapitalize="off" placeholder="SMS Space 1.0.0, Android 15, phone model"></textarea>
+          </details>
+
+          <!-- For robots. People never see it. -->
+          <div class="extra" aria-hidden="true">
+            <label for="extra">Leave this empty</label>
+            <input id="extra" name="extra_topic" type="text" tabindex="-1" autocomplete="off">
+          </div>
+
+          <div class="send">
+            <div class="reveal" id="failed-reveal">
+              <div class="failed" id="failed" role="alert" tabindex="-1" hidden>
+                <h2>Not sent</h2>
+                <p id="failed-text"></p>
+                <a id="by-mail" class="quiet-btn" href="mailto:claybird.apps@gmail.com">Send by email instead</a>
+              </div>
+            </div>
+            <button type="submit" id="send" class="send-btn">
+              <span class="send-words" id="send-label">Send feedback</span>
+              <span class="send-plane" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3.5 10.5 14M21 3.5l-6.8 17-3.7-6.5L4 10.3l17-6.8Z"/></svg></span>
+              <span class="send-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            </button>
+            <p class="hint">We use this only to fix and improve SMS Space, and to answer you if you left an email. It is kept in a private Google Sheet and Drive folder, and deleted after 12 months. <a href="privacy.html#feedback">Privacy Policy</a></p>
+          </div>
+        </form>
+
+        <section class="thanks" id="done" tabindex="-1" aria-labelledby="done-title" hidden>
+          <span class="thanks-light" aria-hidden="true"></span>
+          <div class="thanks-in">
+            <div class="seal" aria-hidden="true">
+              <span class="seal-ring"></span>
+              <span class="sparks" id="sparks"></span>
+              <svg viewBox="0 0 88 88" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle class="seal-circle" cx="44" cy="44" r="38" pathLength="1"/><path class="seal-tick" d="m28.500 45.500 10.500 10.500 21-22.500" pathLength="1"/></svg>
+            </div>
+            <h2 id="done-title"><span class="word">Thank</span> <span class="word">you,</span> <span class="word">it's</span> <span class="word">sent</span> <span class="word" id="love" aria-hidden="true"></span></h2>
+            <p id="done-text"></p>
+            <p class="slip"><span id="done-type"></span><span id="done-time"></span></p>
+            <div class="thanks-actions"><button type="button" id="again" class="quiet-btn">Send another</button><a class="quiet-btn is-plain" href="../">Claybird home</a></div>
+          </div>
+        </section>
+        <p class="sr" id="live" role="status"></p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap-wide">
+      <span>© 2026 Claybird</span>
+      <span><a href="../">Claybird home</a> · <a href="privacy.html">Privacy Policy</a> · <a href="mailto:claybird.apps@gmail.com">claybird.apps@gmail.com</a></span>
+    </div>
+  </footer>
+</body>
+</html>
