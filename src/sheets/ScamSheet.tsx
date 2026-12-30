@@ -172,7 +172,7 @@ export function HeaderPlayground({ compact = false }: { compact?: boolean }) {
 
 export function ScamSheet() {
   return (
-    <div className="space-y-8">
+    <div className="sheet-flow">
       <SheetOverview
         eyebrow="Sender ID guide · Scam Guard"
         title="Know who really sent a message before you trust it."
@@ -195,7 +195,7 @@ export function ScamSheet() {
         <p className="mb-3 text-[13px] text-muted-2">Pick a sample sender:</p>
         <HeaderPlayground />
       </div>
-      <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
+      <div className="grid gap-0 max-md:grid-cols-[auto_1fr] max-md:gap-x-6 md:grid-cols-4 md:gap-3">
         <StatCard value="-P" label="Promotional: offers, kept silent" tint="amber" />
         <StatCard value="-S" label="Service: bills, codes, updates" />
         <StatCard value="-T" label="Transactional: bank alerts" tint="cobalt" />

@@ -13,12 +13,14 @@ const EYEBROW = `Wandrly · ${statusLabel(wandrly)}`
 
 function Tiles({ items }: { items: { icon: LucideIcon; title: string; body: string }[] }) {
   return (
-    <div className="grid gap-3 md:grid-cols-3">
+    <div className="grid md:grid-cols-3 md:gap-3">
       {items.map(({ icon, title, body }) => (
-        <div key={title} className="glass lumen rounded-2xl border border-hairline p-5" data-tone="emerald">
+        <div key={title} className="tile-row glass lumen border border-hairline md:rounded-2xl md:p-5" data-tone="emerald">
           <FramedIcon icon={icon} tone="emerald" />
-          <p className="mt-3 font-display text-base font-semibold text-ink">{title}</p>
-          <p className="mt-1 text-[14px] leading-relaxed text-muted">{body}</p>
+          <div>
+            <p className="font-display text-[18px] font-semibold text-ink md:mt-3 md:text-base">{title}</p>
+            <p className="mt-1 text-[16px] leading-relaxed text-muted md:text-[14px]">{body}</p>
+          </div>
         </div>
       ))}
     </div>
@@ -56,7 +58,7 @@ function OpenWandrly({ children }: { children?: ReactNode }) {
 
 export function WandrlyPlanSheet() {
   return (
-    <div className="space-y-8">
+    <div className="sheet-flow">
       <SheetOverview
         accent="emerald"
         eyebrow={EYEBROW}
@@ -101,7 +103,7 @@ export function WandrlyPlanSheet() {
 
 export function WandrlyConvoySheet() {
   return (
-    <div className="space-y-8">
+    <div className="sheet-flow">
       <SheetOverview
         accent="emerald"
         eyebrow={EYEBROW}
@@ -121,7 +123,7 @@ export function WandrlyConvoySheet() {
       />
       <div className="grid gap-6 md:grid-cols-[1.15fr_0.85fr] md:items-stretch">
         <ConvoyBoard />
-        <div className="grid gap-3">
+        <div className="grid gap-0 max-md:grid-cols-[auto_1fr] max-md:gap-x-6 md:gap-3">
           <StatCard value="148 km" label="Today’s route in the demo, Goa to Gokarna" tint="emerald" />
           <StatCard value="2 of 4" label="People sharing their position" tint="cobalt" />
           <StatCard value="7" label="One-tap statuses for the convoy" tint="amber" />
@@ -141,7 +143,7 @@ export function WandrlyConvoySheet() {
 
 export function WandrlySplitSheet() {
   return (
-    <div className="space-y-8">
+    <div className="sheet-flow">
       <SheetOverview
         accent="emerald"
         eyebrow={EYEBROW}
@@ -163,7 +165,7 @@ export function WandrlySplitSheet() {
         <SettleUp />
         <PasteToAdd />
       </div>
-      <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
+      <div className="grid gap-0 max-md:grid-cols-[auto_1fr] max-md:gap-x-6 md:grid-cols-4 md:gap-3">
         <StatCard value={inr(SPENT)} label="Spent on the demo trip" tint="emerald" />
         <StatCard value="9" label="Expenses, one paid in dollars" />
         <StatCard value="3" label="Payments settle everyone" tint="success" />
@@ -183,7 +185,7 @@ export function WandrlySplitSheet() {
 
 export function WandrlyIdeasSheet() {
   return (
-    <div className="space-y-8">
+    <div className="sheet-flow">
       <SheetOverview
         accent="emerald"
         eyebrow={EYEBROW}
