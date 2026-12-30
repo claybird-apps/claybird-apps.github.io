@@ -61,6 +61,7 @@ code { font: 0.86em/1.5 var(--mono); background: var(--canvas-2); border: 1px so
 .header-actions { display: flex; align-items: center; gap: 8px; }
 .back { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border: 1px solid var(--hairline-strong); border-radius: 999px; color: var(--ink); background: var(--card); text-decoration: none; font-size: 14px; font-weight: 600; }
 @media (max-width: 400px) { .back { padding: 8px 12px; font-size: 13px; white-space: nowrap; } }
+@media (max-width: 340px) { .back { padding: 8px 10px; font-size: 12.5px; } .site-header .brand { gap: 7px; font-size: 17px; } .header-actions { gap: 6px; } }
 .back:hover { border-color: var(--muted-2); }
 .theme-btn { display: grid; place-items: center; width: 36px; height: 36px; padding: 0; border: 1px solid var(--hairline); border-radius: 999px; background: var(--card); color: var(--muted); cursor: pointer; }
 .theme-btn:hover { color: var(--ink); }
