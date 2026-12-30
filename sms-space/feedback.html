@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Feedback · SMS Space by Claybird</title>
+  <meta name="description" content="Report a bug, a wrongly sorted SMS or an idea for SMS Space, the offline Android SMS app by Claybird.">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0c0b1d" media="(prefers-color-scheme: dark)">
+  <meta name="color-scheme" content="light dark">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+  <link rel="canonical" href="https://claybird-apps.github.io/sms-space/feedback.html">
+  <link rel="icon" href="../brand/claybird-favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../brand/claybird-favicon-48.png" type="image/png" sizes="48x48">
+  <link rel="icon" href="../brand/claybird-favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="../brand/claybird-favicon-16.png" type="image/png" sizes="16x16">
+  <link rel="alternate icon" href="../brand/claybird-favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="../brand/claybird-tile-light-192.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Claybird">
+  <meta property="og:title" content="SMS Space feedback">
+  <meta property="og:description" content="Found a bug or have an idea? Tell us in under a minute.">
+  <meta property="og:url" content="https://claybird-apps.github.io/sms-space/feedback.html">
+  <meta property="og:image" content="https://claybird-apps.github.io/brand/claybird-tile-light-512.png">
+  <link rel="stylesheet" href="privacy.css?v=1.0.3">
+  <link rel="stylesheet" href="feedback.css?v=1.0.0">
+  <script src="privacy.js?v=1.0.2" defer></script>
+  <script src="feedback.js?v=1.0.0" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap-wide">
+      <a class="brand" href="../">
+        <img class="mark-light" src="../brand/claybird-mark-full.svg" alt="" width="32" height="32">
+        <img class="mark-dark" src="../brand/claybird-mark-full-dark.svg" alt="" width="32" height="32">
+        Claybird
+      </a>
+      <div class="header-actions">
+        <button type="button" class="theme-btn" id="theme-btn" aria-label="Switch theme" hidden>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </button>
+        <a class="back" href="../"><span aria-hidden="true">←</span> Back to Claybird</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <div class="doc-head">
+        <p class="eyebrow">SMS Space · Feedback</p>
+        <h1 id="title">Tell us what to fix</h1>
+        <p class="meta">A bug, a message in the wrong place, or an idea. It takes less than a minute.</p>
+      </div>
+
+      <noscript>
+        <p class="callout">This form needs JavaScript. You can write to <a href="mailto:claybird.apps@gmail.com?subject=SMS%20Space%20feedback">claybird.apps@gmail.com</a> instead.</p>
+      </noscript>
+
+      <!-- data-endpoint: the web app address of feedback-script/Code.gs (https://script.google.com/macros/s/…/exec).
+           While it is empty, the button opens an email with everything filled in. -->
+      <form id="feedback" class="form" data-endpoint="" aria-labelledby="title" novalidate hidden>
+        <fieldset class="field">
+          <legend>What is it about?</legend>
+          <div class="choices">
+            <label class="choice"><input type="radio" name="type" value="bug" checked><span>Bug</span></label>
+            <label class="choice"><input type="radio" name="type" value="sorting"><span>Wrong sorting</span></label>
+            <label class="choice"><input type="radio" name="type" value="idea"><span>Idea</span></label>
+            <label class="choice"><input type="radio" name="type" value="other"><span>Other</span></label>
+          </div>
+        </fieldset>
+
+        <div class="field">
+          <label for="message">What happened?</label>
+          <p class="hint" id="message-paste" hidden>Your words from the app are copied. Press and hold in the box to paste them.</p>
+          <textarea id="message" name="message" rows="6" maxlength="3000" required aria-describedby="message-hint message-error"></textarea>
+          <p class="hint" id="message-hint">Please leave out OTPs, account numbers and names.</p>
+          <p class="error" id="message-error" hidden></p>
+        </div>
+
+        <div class="field">
+          <label for="details">App details <span class="optional">optional</span></label>
+          <textarea id="details" name="details" rows="3" maxlength="800" spellcheck="false" autocapitalize="off" aria-describedby="details-hint"></textarea>
+          <p class="hint" id="details-hint">App version, Android version and phone. The app fills this in when you come from it.</p>
+        </div>
+
+        <div class="field">
+          <label for="email">Your email <span class="optional">optional</span></label>
+          <input id="email" name="email" type="email" maxlength="120" autocomplete="email" inputmode="email" aria-describedby="email-hint email-error">
+          <p class="hint" id="email-hint">Only if you would like an answer.</p>
+          <p class="error" id="email-error" hidden></p>
+        </div>
+
+        <!-- For robots. People never see it. -->
+        <div class="extra" aria-hidden="true">
+          <label for="extra">Leave this empty</label>
+          <input id="extra" name="extra_topic" type="text" tabindex="-1" autocomplete="off">
+        </div>
+
+        <div class="send">
+          <button type="submit" id="send" class="send-btn"><span class="spinner" aria-hidden="true"></span><span id="send-label">Send feedback</span></button>
+          <p class="hint">We use this only to fix and improve SMS Space, and to answer you if you left an email. It is kept in a private Google Sheet and deleted after 12 months. See the <a href="privacy.html#feedback">Privacy Policy</a>.</p>
+        </div>
+
+        <div class="notice is-error" id="failed" role="alert" tabindex="-1" hidden>
+          <h2>Not sent</h2>
+          <p id="failed-text"></p>
+          <p class="notice-actions"><a id="by-mail" class="mail-btn" href="mailto:claybird.apps@gmail.com">Send by email instead</a></p>
+        </div>
+      </form>
+
+      <section class="notice is-done" id="done" role="status" tabindex="-1" hidden>
+        <h2>Thank you, it's sent</h2>
+        <p id="done-text"></p>
+        <p class="notice-actions"><button type="button" id="again" class="mail-btn">Send another</button></p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap-wide">
+      <span>© 2026 Claybird</span>
+      <span><a href="../">Claybird home</a> · <a href="privacy.html">Privacy Policy</a> · <a href="mailto:claybird.apps@gmail.com">claybird.apps@gmail.com</a></span>
+    </div>
+  </footer>
+</body>
+</html>

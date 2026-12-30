@@ -46,6 +46,8 @@ This repository holds only the Claybird website, legal pages and release downloa
 | :--- | :--- |
 | `src/` | The studio site (Vite, React, TypeScript, Tailwind CSS, Motion). App names, links and statuses live in `src/data/studio.ts`. |
 | `sms-space/privacy.html` | The SMS Space Privacy Policy. Plain static HTML, readable without JavaScript. |
+| `sms-space/feedback.html` | The feedback form. It sends to our own Google Apps Script and has an email way out if that fails. |
+| `feedback-script/` | That script, and how to set it up. Not part of the published site. |
 | `brand/` | Official Claybird logo files and self-hosted fonts (SIL Open Font License). |
 | `404.html` | Branded not-found page. |
 
@@ -55,7 +57,7 @@ npm run dev     # local preview at http://localhost:5173/
 npm run build   # production build in dist/
 ```
 
-Every push to `main` builds the site and publishes it with GitHub Pages (`.github/workflows/deploy-pages.yml`). The site has no cookies, analytics or ad scripts, and loads nothing from other servers.
+Every push to `main` builds the site and publishes it with GitHub Pages (`.github/workflows/deploy-pages.yml`). The site has no cookies, analytics or ad scripts, and loads nothing from other servers. The feedback form sends what you write to Google Apps Script when you press Send.
 
 ## Contact
 

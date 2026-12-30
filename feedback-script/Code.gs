@@ -1,0 +1,138 @@
+/**
+ * Receives the feedback form of https://claybird-apps.github.io/sms-space/feedback.html.
+ * Saves each entry in a private Google Sheet and sends a short email that something came.
+ * How to put it in place: README.md in this folder. There is no secret in this file.
+ */
+
+var NOTIFY = 'claybird.apps@gmail.com';
+var TYPES = { bug: 'Bug', sorting: 'Wrong sorting', idea: 'Idea', other: 'Other' };
+var COLUMNS = ['Received', 'Type', 'Message', 'App details', 'Email', 'Status', 'Id'];
+var KEEP_DAYS = 365;
+var MAX_PER_HOUR = 40;
+var MAX_PER_DAY = 200;
+var MIN_SECONDS = 3;
+var MAX_LINKS = 3;
+var MAX_BODY = 20000;
+
+/** Run once by hand: makes the sheet and the daily clean-up. Running it again changes nothing. */
+function setup() {
+  var store = PropertiesService.getScriptProperties();
+  if (!store.getProperty('SHEET_ID')) {
+    var book = SpreadsheetApp.create('SMS Space feedback');
+    var sheet = book.getSheets()[0].setName('Feedback');
+    sheet.appendRow(COLUMNS);
+    sheet.setFrozenRows(1);
+    sheet.getRange(1, 1, 1, COLUMNS.length).setFontWeight('bold');
+    sheet.setColumnWidth(3, 480).setColumnWidth(4, 260);
+    sheet.getRange('A:G').setVerticalAlignment('top').setWrap(true);
+    store.setProperty('SHEET_ID', book.getId());
+  }
+  var hasCleanUp = ScriptApp.getProjectTriggers().some(function (t) { return t.getHandlerFunction() === 'deleteOld'; });
+  if (!hasCleanUp) ScriptApp.newTrigger('deleteOld').timeBased().everyDays(1).atHour(3).create();
+  console.log('The sheet: ' + SpreadsheetApp.openById(store.getProperty('SHEET_ID')).getUrl());
+}
+
+/** Opened in a browser it only says that it is there. */
+function doGet() {
+  return answer({ ok: true, about: 'SMS Space feedback' });
+}
+
+function doPost(event) {
+  var text = event && event.postData && event.postData.contents;
+  if (!text || text.length > MAX_BODY) return answer({ ok: false, error: 'invalid' });
+  var given;
+  try { given = JSON.parse(text); } catch (e) { return answer({ ok: false, error: 'invalid' }); }
+  var entry = read(given);
+  if (!entry) return answer({ ok: false, error: 'invalid' });
+  if (looksLikeSpam(given, entry)) return answer({ ok: false, error: 'blocked' });
+
+  var lock = LockService.getScriptLock();
+  if (!lock.tryLock(15000)) return answer({ ok: false, error: 'busy' });
+  try {
+    var seen = CacheService.getScriptCache();
+    // A second try of one that did arrive.
+    if (seen.get('id-' + entry.id)) return answer({ ok: true });
+    if (!hasRoom()) return answer({ ok: false, error: 'busy' });
+    var sheet = openSheet();
+    sheet.appendRow([new Date(), TYPES[entry.type], plain(entry.message), plain(entry.details), plain(entry.email), 'New', entry.id]);
+    SpreadsheetApp.flush();
+    seen.put('id-' + entry.id, '1', 21600);
+  } catch (e) {
+    console.error('Not saved: ' + e.message);
+    return answer({ ok: false, error: 'failed' });
+  } finally {
+    lock.releaseLock();
+  }
+  notify(entry);
+  return answer({ ok: true });
+}
+
+/** Only the fields we know, cut to size; null when one that is needed is missing. */
+function read(given) {
+  if (!given || typeof given !== 'object') return null;
+  var field = function (name, max) { return typeof given[name] === 'string' ? given[name].trim().slice(0, max) : ''; };
+  var entry = { id: field('id', 32), type: field('type', 10), message: field('message', 3000), details: field('details', 800), email: field('email', 120) };
+  if (!/^[0-9a-f]{32}$/.test(entry.id) || !Object.prototype.hasOwnProperty.call(TYPES, entry.type) || entry.message.length < 5) return null;
+  if (entry.email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(entry.email)) return null;
+  return entry;
+}
+
+function looksLikeSpam(given, entry) {
+  if (given.extra) return true;
+  if (!(given.seconds >= MIN_SECONDS)) return true;
+  return (entry.message.match(/https?:\/\/|www\./gi) || []).length > MAX_LINKS;
+}
+
+/** At most so many in an hour and a day, from everybody together: a flood can't fill the sheet or the mailbox. Called under the lock. */
+function hasRoom() {
+  var store = PropertiesService.getScriptProperties();
+  var now = new Date();
+  var hour = Utilities.formatDate(now, 'UTC', 'yyyyMMddHH');
+  var day = hour.slice(0, 8);
+  var count = JSON.parse(store.getProperty('COUNT') || '{}');
+  if (count.hour !== hour) { count.hour = hour; count.inHour = 0; }
+  if (count.day !== day) { count.day = day; count.inDay = 0; }
+  if (count.inHour >= MAX_PER_HOUR || count.inDay >= MAX_PER_DAY) return false;
+  count.inHour++;
+  count.inDay++;
+  store.setProperty('COUNT', JSON.stringify(count));
+  return true;
+}
+
+/** Text stays text: a cell that starts with one of these would be run as a formula. */
+function plain(text) {
+  return /^[=+\-@\t\r']/.test(text) ? "'" + text : text;
+}
+
+/** Says that something came and where to read it. The words stay in the sheet, so they are gone everywhere when it is cleaned. */
+function notify(entry) {
+  try {
+    if (MailApp.getRemainingDailyQuota() < 5) return;
+    var url = SpreadsheetApp.openById(PropertiesService.getScriptProperties().getProperty('SHEET_ID')).getUrl();
+    MailApp.sendEmail(NOTIFY, 'SMS Space feedback: ' + TYPES[entry.type], 'New feedback came in' + (entry.email ? ', and an answer is wanted' : '') + '.\n\nRead it here:\n' + url);
+  } catch (e) {
+    // It is saved, which is what the person was told.
+    console.error('No email: ' + e.message);
+  }
+}
+
+/** Every night: entries older than KEEP_DAYS go, as the privacy policy says. */
+function deleteOld() {
+  var sheet = openSheet();
+  var rows = sheet.getLastRow() - 1;
+  if (rows < 1) return;
+  var before = Date.now() - KEEP_DAYS * 24 * 60 * 60 * 1000;
+  var dates = sheet.getRange(2, 1, rows, 1).getValues();
+  // From the end, so a row that goes does not move the ones still to be looked at.
+  for (var i = rows - 1; i >= 0; i--) {
+    if (dates[i][0] instanceof Date && dates[i][0].getTime() < before) sheet.deleteRow(i + 2);
+  }
+}
+
+function openSheet() {
+  return SpreadsheetApp.openById(PropertiesService.getScriptProperties().getProperty('SHEET_ID')).getSheetByName('Feedback');
+}
+
+function answer(what) {
+  return ContentService.createTextOutput(JSON.stringify(what)).setMimeType(ContentService.MimeType.JSON);
+}
