@@ -5,7 +5,14 @@
   var $ = function (id) { return document.getElementById(id); };
   var ADDRESS = 'claybird.apps@gmail.com';
   var ENDPOINT = form.getAttribute('data-endpoint') || '';
-  var WAIT_MS = 25000;
+  // Pictures take a while on a slow connection.
+  var WAIT_MS = 30000;
+  var WAIT_PER_PICTURE_MS = 30000;
+  var MAX_PICTURES = 3;
+  var MAX_FILE = 25 * 1024 * 1024;
+  var MAX_SIDE = 1600;
+  var MAX_SENT = 900 * 1024;
+  var pictures = [];
   var still = window.matchMedia('(prefers-reduced-motion: reduce)');
   var ASKS = {
     bug: 'What did you do, and what happened instead?',
@@ -26,6 +33,7 @@
   // The same for every try with this text, so trying again never counts twice.
   var id = newId();
   var sending = false;
+  var fromApp = false;
 
   readLink();
   if (!ENDPOINT) $('send-label').textContent = 'Write the email';
@@ -33,6 +41,20 @@
   choose(false);
   describe();
   count();
+  if (fromApp) {
+    // Straight to the one thing left to do. After the fonts, which move things.
+    var jump = function () {
+      // Where it stands once it has come to rest: the entrance still has it a little lower.
+      var top = 0;
+      for (var part = $('message-field'); part; part = part.offsetParent) top += part.offsetTop;
+      window.scrollTo({ top: top - 84, behavior: 'instant' });
+      $('message').focus({ preventScroll: true });
+    };
+    jump();
+    var again = function () { if (document.activeElement === $('message') && !$('message').value) jump(); };
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(again);
+    if (document.readyState !== 'complete') window.addEventListener('load', again);
+  }
   window.addEventListener('resize', function () { place(false); });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { place(false); });
 
@@ -80,14 +102,19 @@
       $('details').value = app.slice(0, 800);
       $('details').rows = Math.min(8, Math.max(3, $('details').value.split('\n').length));
     }
-    if (given.get('paste') === '1') {
-      $('message-paste').hidden = false;
-      var canRead = !!(navigator.clipboard && navigator.clipboard.readText && window.isSecureContext);
-      $('paste').hidden = !canRead;
-      $('paste-hint').hidden = canRead;
+    var sample = given.get('message');
+    if (sample && type === 'sorting') {
+      $('sample').value = sample.slice(0, 800);
+      $('sample').rows = Math.min(8, Math.max(3, $('sample').value.split('\n').length + 1));
+      $('sample-field').hidden = false;
     }
-    // The address stays clean when it is shared or bookmarked.
-    if (type || app) try { history.replaceState(null, '', window.location.pathname); } catch (e) {}
+    if (app || sample) {
+      $('from-app-text').textContent = (sample ? 'Type, message and app details are' : 'Type and app details are') + ' filled in. Just add your words.';
+      $('from-app').hidden = false;
+      fromApp = true;
+    }
+    // Out of the address at once: it may be shared, bookmarked or looked up again.
+    try { history.replaceState(null, '', window.location.pathname); } catch (e) {}
   }
 
   function newId() {
@@ -100,13 +127,14 @@
     return {
       type: form.querySelector('input[name="type"]:checked').value,
       message: $('message').value.trim(),
+      sample: $('sample-field').hidden ? '' : $('sample').value.trim(),
       details: $('details').value.trim(),
       email: $('email').value.trim()
     };
   }
 
   function mail(v) {
-    var body = ['Type: ' + NAMES[v.type], v.message, v.details].filter(Boolean).join('\n\n');
+    var body = ['Type: ' + NAMES[v.type], v.message, v.sample && 'Message:\n' + v.sample, v.details].filter(Boolean).join('\n\n');
     return 'mailto:' + ADDRESS + '?subject=' + encodeURIComponent('SMS Space feedback') + '&body=' + encodeURIComponent(body.slice(0, 6000));
   }
 
@@ -127,7 +155,7 @@
   }
 
   function checks(v) {
-    var messageOk = mark('message', v.message.length < 5 ? 'Please write a few words about it.' : '');
+    var messageOk = mark('message', v.message.length < 5 && (v.message || !v.sample) ? 'Please write a few words about it.' : '');
     var emailOk = mark('email', !v.email || /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.email) ? '' : 'This does not look like an email address. Leave it empty if you do not need an answer.');
     if (!messageOk) $('message').focus(); else if (!emailOk) $('email').focus();
     return messageOk && emailOk;
@@ -142,7 +170,7 @@
   }
 
   function fail(reason, v) {
-    $('failed-text').textContent = PROBLEMS[reason] || PROBLEMS.failed;
+    $('failed-text').textContent = (PROBLEMS[reason] || PROBLEMS.failed) + (pictures.length ? ' Screenshots do not go along by themselves: please attach them to the email.' : '');
     $('by-mail').href = mail(v);
     $('failed').hidden = false;
     // In the next frame, so that it opens and is not just there.
@@ -151,8 +179,10 @@
     $('failed-reveal').scrollIntoView({ block: 'center', behavior: still.matches ? 'auto' : 'smooth' });
   }
 
-  function succeed(v) {
+  function succeed(v, kept) {
+    var lost = pictures.length > kept;
     $('done-text').textContent = v.email ? 'We read every one, and will write to ' + v.email + ' if we have a question or an answer.' : 'We read every one. You can close this page.';
+    if (lost) $('done-text').textContent = 'Your words arrived, but not every screenshot did. If they matter, please email them to ' + ADDRESS + '.';
     $('done-type').textContent = NAMES[v.type];
     $('done-time').textContent = new Date().toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' });
     var show = function () {
@@ -188,13 +218,14 @@
   }
 
   function post(v) {
+    var wait = WAIT_MS + pictures.length * WAIT_PER_PICTURE_MS;
     var stop = window.AbortController ? new AbortController() : null;
-    var timer = setTimeout(function () { if (stop) stop.abort(); }, WAIT_MS);
+    var timer = setTimeout(function () { if (stop) stop.abort(); }, wait);
     // Plain text, as the script can't answer the question browsers ask before sending JSON to another site.
     return fetch(ENDPOINT, {
       method: 'POST',
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify({ id: id, type: v.type, message: v.message, details: v.details, email: v.email, extra: $('extra').value, seconds: Math.round((Date.now() - openedAt) / 1000) }),
+      body: JSON.stringify({ id: id, type: v.type, message: v.message, sample: v.sample, pictures: pictures.map(function (p) { return p.data; }), details: v.details, email: v.email, extra: $('extra').value, seconds: Math.round((Date.now() - openedAt) / 1000) }),
       credentials: 'omit',
       signal: stop ? stop.signal : undefined
     }).then(function (answer) {
@@ -205,7 +236,7 @@
 
   form.addEventListener('submit', function (event) {
     event.preventDefault();
-    if (sending) return;
+    if (sending || $('drop').getAttribute('aria-busy') === 'true') return;
     $('failed-reveal').classList.remove('is-open');
     $('failed').hidden = true;
     var v = values();
@@ -215,7 +246,7 @@
     busy(true);
     post(v).then(function (answer) {
       // Only the script's own yes counts as sent. The button says "Sending" until the form has gone.
-      if (answer && answer.ok === true) { succeed(v); return; }
+      if (answer && answer.ok === true) { succeed(v, answer.pictures || 0); return; }
       busy(false);
       fail(answer && answer.error, v);
     }, function () {
@@ -232,23 +263,102 @@
   $('message').addEventListener('input', count);
   $('details').addEventListener('input', describe);
 
-  $('paste').addEventListener('click', function () {
-    navigator.clipboard.readText().then(function (text) {
-      if (!text.trim()) throw new Error('empty');
-      var field = $('message');
-      field.value = (field.value ? field.value + '\n' : '') + text.trim();
-      field.value = field.value.slice(0, 3000);
-      count();
-      mark('message', '');
-      $('message-paste').hidden = true;
-      field.focus();
-    }).catch(function () {
-      // Not allowed, or nothing there: by hand then.
-      $('paste').hidden = true;
-      $('paste-hint').hidden = false;
-      $('message').focus();
+  $('sample-remove').addEventListener('click', function () {
+    $('sample').value = '';
+    $('sample-field').hidden = true;
+    $('message').focus();
+  });
+
+  // Every picture is drawn afresh and written as a new JPEG, smaller. Where and when it was taken, the phone's model and
+  // whatever else a file carries stay behind.
+  function redraw(file) {
+    return window.createImageBitmap(file).then(function (picture) {
+      var side = Math.min(1, MAX_SIDE / Math.max(picture.width, picture.height));
+      var canvas = document.createElement('canvas');
+      var attempt = function (scale, quality) {
+        canvas.width = Math.max(1, Math.round(picture.width * scale));
+        canvas.height = Math.max(1, Math.round(picture.height * scale));
+        var pen = canvas.getContext('2d');
+        // A JPEG has no see-through parts: without this they turn black.
+        pen.fillStyle = '#fff';
+        pen.fillRect(0, 0, canvas.width, canvas.height);
+        pen.drawImage(picture, 0, 0, canvas.width, canvas.height);
+        return new Promise(function (done) { canvas.toBlob(done, 'image/jpeg', quality); }).then(function (blob) {
+          if (!blob) throw new Error('unreadable');
+          if (blob.size <= MAX_SENT || scale < side * 0.3) return blob;
+          return attempt(scale * 0.8, Math.max(0.6, quality - 0.08));
+        });
+      };
+      return attempt(side, 0.85).then(function (blob) { picture.close(); return blob; });
+    }).then(function (blob) {
+      return new Promise(function (done, failed) {
+        var reader = new FileReader();
+        reader.onload = function () { done({ data: String(reader.result).split(',')[1], url: URL.createObjectURL(blob) }); };
+        reader.onerror = failed;
+        reader.readAsDataURL(blob);
+      });
+    });
+  }
+
+  function pictureProblem(text) {
+    if (text) $('pictures-error').textContent = text;
+    $('pictures-reveal').classList.toggle('is-open', !!text);
+  }
+
+  function showPictures(added) {
+    var list = $('shots');
+    // Only what is new moves.
+    while (list.children.length > pictures.length) list.removeChild(list.lastChild);
+    pictures.slice(list.children.length).forEach(function (picture) {
+      var item = document.createElement('li'), image = document.createElement('img'), remove = document.createElement('button');
+      image.src = picture.url;
+      remove.type = 'button';
+      remove.className = 'shot-remove';
+      remove.innerHTML = '<span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></span>';
+      remove.addEventListener('click', function () {
+        pictures.splice(pictures.indexOf(picture), 1);
+        URL.revokeObjectURL(picture.url);
+        list.removeChild(item);
+        pictureProblem('');
+        name();
+        (pictures.length < MAX_PICTURES ? $('pictures') : list.querySelector('button')).focus();
+      });
+      item.appendChild(image);
+      item.appendChild(remove);
+      list.appendChild(item);
+    });
+    name();
+    if (added) list.lastChild.scrollIntoView({ block: 'nearest', behavior: still.matches ? 'auto' : 'smooth' });
+  }
+
+  function name() {
+    Array.prototype.forEach.call($('shots').children, function (item, index) {
+      item.querySelector('img').alt = 'Screenshot ' + (index + 1);
+      item.querySelector('button').setAttribute('aria-label', 'Remove screenshot ' + (index + 1));
+    });
+    $('drop').hidden = pictures.length >= MAX_PICTURES;
+  }
+
+  $('pictures').addEventListener('change', function () {
+    var files = Array.prototype.slice.call(this.files), problem = '';
+    // Empty again, so the same file can be picked after it was removed.
+    this.value = '';
+    if (!files.length) return;
+    var fit = files.filter(function (file) { return /^image\/(jpeg|png|webp)$/.test(file.type) && file.size <= MAX_FILE; });
+    if (fit.length < files.length) problem = 'Only JPG, PNG or WebP pictures up to 25 MB can be added.';
+    var room = MAX_PICTURES - pictures.length;
+    if (fit.length > room) { problem = 'Three screenshots are the most. The others were left out.'; fit = fit.slice(0, room); }
+    $('drop').setAttribute('aria-busy', 'true');
+    // One after the other: a cheap phone has no memory for three at once.
+    fit.reduce(function (before, file) {
+      return before.then(function () { return redraw(file); }).then(function (picture) { pictures.push(picture); showPictures(true); }, function () { problem = 'One of these pictures could not be read.'; });
+    }, Promise.resolve()).then(function () {
+      $('drop').setAttribute('aria-busy', 'false');
+      pictureProblem(problem);
     });
   });
+  ['dragenter', 'dragover'].forEach(function (type) { $('drop').addEventListener(type, function () { this.classList.add('is-over'); }); });
+  ['dragleave', 'drop'].forEach(function (type) { $('drop').addEventListener(type, function () { this.classList.remove('is-over'); }); });
 
   // A soft light under the pointer on the thank-you card.
   $('done').addEventListener('pointermove', function (event) {
@@ -266,7 +376,13 @@
     $('message').value = '';
     id = newId();
     openedAt = Date.now();
-    $('message-paste').hidden = true;
+    $('from-app').hidden = true;
+    $('sample').value = '';
+    $('sample-field').hidden = true;
+    pictures.forEach(function (picture) { URL.revokeObjectURL(picture.url); });
+    pictures = [];
+    showPictures(false);
+    pictureProblem('');
     $('done').hidden = true;
     form.hidden = false;
     count();
