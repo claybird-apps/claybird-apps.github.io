@@ -5,7 +5,8 @@ import markLight from '../../brand/claybird-mark-full.svg'
 import markDark from '../../brand/claybird-mark-full-dark.svg'
 import markIndigo from '../../brand/claybird-mark-indigo.svg'
 import markWhite from '../../brand/claybird-mark-white.svg'
-import smsSpaceIcon from '../../assets/sms-space-icon.png'
+// Part of the script itself, so it is there whenever the page is.
+import smsSpaceIcon from '../sms-space-icon.webp?inline'
 
 export function ClaybirdMark({ className = 'size-8', mono = false }: { className?: string; mono?: boolean }) {
   const { resolved } = useTheme()
@@ -18,7 +19,7 @@ export function SmsSpaceIcon({ className = 'size-10' }: { className?: string }) 
     <img
       src={smsSpaceIcon}
       alt=""
-      className={`${className} rounded-[22%]`}
+      className={`${className} shrink-0 rounded-[22%]`}
       width={96}
       height={96}
       decoding="async"

@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react'
-import { AnimatePresence, motion, useMotionValue, useReducedMotion, useScroll, useTransform } from 'motion/react'
+import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from 'motion/react'
 import { ArrowDown, ArrowUpRight, Package, Plus } from 'lucide-react'
 import { Threads } from './Threads'
 import { HeroStage } from './HeroStage'
@@ -31,8 +31,8 @@ const SLIDES: Slide[] = [
 const CYCLE_MS = 5200
 
 function PillGlyph({ id, active }: { id: string; active: boolean }) {
-  if (id === 'sms-space') return <SmsSpaceIcon className="size-4 !rounded-[5px]" />
-  if (id === 'wandrly') return <WandrlyIcon className={`size-4 !rounded-[5px] ${active ? 'ring-1 ring-white/50' : ''}`} />
+  if (id === 'sms-space') return <SmsSpaceIcon className={`size-5 !rounded-[6px] ${active ? 'ring-[1.5px] ring-white/80' : ''}`} />
+  if (id === 'wandrly') return <WandrlyIcon className={`size-5 !rounded-[6px] ${active ? 'ring-[1.5px] ring-white/80' : ''}`} />
   return <Plus className="size-3.5" aria-hidden />
 }
 
@@ -96,42 +96,24 @@ export function Hero() {
   const [picked, setPicked] = useState(false)
   const slide = SLIDES[index]
 
-  // Auto-advance, with a thin bar filling under the active pill so the showcase reads as live.
-  // Hovering or focusing the switcher or the stage holds the bar where it is; a click stops the
-  // cycle for good, so it never fights the visitor; reduced motion turns it off entirely.
-  const progress = useMotionValue(0)
+  // The showcase moves on by itself, with nothing on screen that counts. Hovering or focusing holds it, a click stops it for
+  // good, and reduced motion turns it off.
   const holds = useRef(new Set<string>())
-  const [held, setHeld] = useState(false)
+  const heldRef = useRef(false)
   const hold = (key: string, on: boolean) => {
     if (on) holds.current.add(key)
     else holds.current.delete(key)
-    setHeld(holds.current.size > 0)
+    heldRef.current = holds.current.size > 0
   }
-  const heldRef = useRef(held)
-  heldRef.current = held
   const cycling = !reduced && !picked
 
   useEffect(() => {
     if (!cycling) return
-    let frame = 0
-    let last = performance.now()
-    const tick = (now: number) => {
-      const step = Math.min(now - last, 100)
-      last = now
-      if (!heldRef.current && !document.hidden) {
-        const next = progress.get() + step / CYCLE_MS
-        if (next >= 1) {
-          progress.set(0)
-          setIndex((i) => (i + 1) % SLIDES.length)
-        } else {
-          progress.set(next)
-        }
-      }
-      frame = requestAnimationFrame(tick)
-    }
-    frame = requestAnimationFrame(tick)
-    return () => cancelAnimationFrame(frame)
-  }, [cycling, progress])
+    const timer = window.setInterval(() => {
+      if (!heldRef.current && !document.hidden) setIndex((i) => (i + 1) % SLIDES.length)
+    }, CYCLE_MS)
+    return () => window.clearInterval(timer)
+  }, [cycling])
 
   const holdProps = (key: string) => ({
     onPointerEnter: (e: React.PointerEvent) => e.pointerType !== 'touch' && hold(key, true),
@@ -152,7 +134,6 @@ export function Hero() {
 
   const pick = (i: number) => {
     setPicked(true)
-    progress.set(0)
     setIndex(i)
   }
 
@@ -202,7 +183,7 @@ export function Hero() {
           <motion.div
             {...rise(0.1)}
             {...holdProps('switcher')}
-            className="mt-6 inline-flex max-w-full flex-wrap gap-1 rounded-full border border-hairline bg-card p-1 shadow-edge"
+            className="mt-6 inline-flex max-w-full gap-0.5 rounded-full sm:gap-1 border border-hairline bg-card p-1 shadow-edge"
             role="group"
             aria-label={cycling ? 'Claybird apps, showing each in turn' : 'Claybird apps'}
           >
@@ -214,7 +195,7 @@ export function Hero() {
                   type="button"
                   aria-pressed={active}
                   onClick={() => pick(i)}
-                  className={`relative inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[13px] font-semibold transition-[color,transform] duration-200 active:scale-[0.97] ${
+                  className={`relative inline-flex items-center gap-1.5 rounded-full px-2 py-1.5 text-[13px] min-[380px]:px-2.5 font-semibold whitespace-nowrap sm:px-3.5 transition-[color,transform] duration-200 active:scale-[0.97] ${
                     active ? 'text-white' : 'text-muted hover:text-ink'
                   }`}
                 >
@@ -225,22 +206,9 @@ export function Hero() {
                       transition={reduced ? { duration: 0 } : { duration: 0.36, ease: EASE }}
                       aria-hidden
                     >
-                      <AnimatePresence>
-                        {cycling && (
-                          <motion.span
-                            className="absolute inset-x-3.5 bottom-[3px] h-[2px] overflow-hidden rounded-full bg-white/30"
-                            initial={{ opacity: 0 }}
-                            animate={{ opacity: 1 }}
-                            exit={{ opacity: 0 }}
-                            transition={{ duration: 0.25 }}
-                          >
-                            <motion.span className="absolute inset-0 origin-left rounded-full bg-white" style={{ scaleX: progress }} />
-                          </motion.span>
-                        )}
-                      </AnimatePresence>
                     </motion.span>
                   )}
-                  <span className="relative grid size-4 place-items-center">
+                  <span className="relative grid size-5 place-items-center">
                     <PillGlyph id={s.id} active={active} />
                   </span>
                   <span className="relative">{s.pill}</span>
