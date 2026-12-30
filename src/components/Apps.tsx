@@ -126,7 +126,7 @@ function AppStrip({ app, actions }: { app: StudioApp; actions: ReactNode }) {
 const FLOW = [
   { icon: Download, title: 'Install from a trusted place', body: 'Google Play or GitHub Releases, once it is out.' },
   { icon: ShieldCheck, title: 'Agree, then set as default', body: 'Nothing is read before you agree to the short notice.' },
-  { icon: Smartphone, title: 'Sorted on the phone', body: 'Headers, codes, amounts and links are checked on the device.' },
+  { icon: Smartphone, title: 'Sorted on the phone', body: 'Your messages are sorted on the device, never uploaded.' },
   { icon: Share2, title: 'Leaves only when you choose', body: 'Send, share, export or back up: each is your own action.' },
 ]
 
@@ -208,8 +208,8 @@ function SmsSpaceModule({ onOpen }: { onOpen: (id: SheetId) => void }) {
         </BentoCard>
         <BentoCard
           id="scam-guard"
-          title="TRAI DLT decoder & Scam Guard"
-          blurb="Reads the sender header. Warns about what pretends to be a bank."
+          title="Sender ID guide & Scam Guard"
+          blurb="See who a business SMS is from, and get warned about likely scams."
           icon={ShieldCheck}
           tone="success"
           className="md:col-span-6 lg:col-span-5"

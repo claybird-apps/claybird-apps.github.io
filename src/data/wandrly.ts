@@ -1,7 +1,6 @@
 /**
- * Wandrly's sample trip, copied from the app's own demo (roadtrip-nest src/demo/seed.ts and
- * src/demo/external.ts, as shown on wandrly-demo.vercel.app): "Goa Coastal Run", Mumbai to Goa to
- * Gokarna, four friends in an SUV. Nothing here is real data about anyone.
+ * Wandrly's sample trip, "Goa Coastal Run": Mumbai to Goa to Gokarna, four friends in an SUV. Nothing here is real data
+ * about anyone.
  */
 export const TRIP = {
   name: 'Goa Coastal Run',

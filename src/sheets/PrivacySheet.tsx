@@ -19,7 +19,7 @@ export const manifestRows: PermissionRow[] = [
   { name: 'POST_NOTIFICATIONS', state: 'present', why: 'Message, OTP, transaction and reminder notifications, in separate types you can turn off one by one.' },
   { name: 'SCHEDULE_EXACT_ALARM', state: 'optional', why: 'Sends a message you scheduled at the time you set. Asked for only when you schedule one. Without it the message may go late.' },
   { name: 'NOTIFICATION ACCESS', state: 'optional', why: 'Off by default. Reads payment alerts from bank, card, UPI and wallet apps, on your phone, to catch payments no SMS came for.' },
-  { name: 'ACCESS_NETWORK_STATE', state: 'present', why: 'Added by Android’s WorkManager library for background sorting. It can only check whether a network exists. Without INTERNET, nothing can be sent.' },
+  { name: 'ACCESS_NETWORK_STATE', state: 'present', why: 'Comes with a part of Android that lets sorting finish in the background. It can only check whether a network exists. Without INTERNET, nothing can be sent.' },
 ]
 
 const STATE_STYLE: Record<PermissionRow['state'], string> = {
@@ -113,7 +113,7 @@ export function PrivacySheet() {
           </>
         }
         highlights={[
-          'Database encrypted with AES-256 (SQLCipher), key held by the Android Keystore.',
+          'What the app keeps on your phone is encrypted.',
           'Android cloud backup and device transfer are turned off for app data.',
           'Your own backups are .smsbak files encrypted with your passphrase, made by hand or automatically.',
           'Data leaves only when you send, share, export or back it up yourself.',
@@ -130,20 +130,10 @@ export function PrivacySheet() {
               <KeyRound className="size-4 text-indigo-text" aria-hidden />
               .smsbak backups
             </p>
-            <dl className="mt-3 space-y-2 font-mono text-[12px]">
-              {[
-                ['Cipher', 'AES-256-GCM'],
-                ['Key from', 'Your passphrase'],
-                ['Derivation', 'PBKDF2-HMAC-SHA256'],
-                ['Rounds', '600,000'],
-                ['Salt and IV', 'New for every file'],
-              ].map(([k, v]) => (
-                <div key={k} className="flex justify-between gap-3 border-b border-hairline pb-2 last:border-0 last:pb-0">
-                  <dt className="text-muted-2">{k}</dt>
-                  <dd className="text-right text-ink-2">{v}</dd>
-                </div>
-              ))}
-            </dl>
+            <p className="mt-2 text-[14px] leading-relaxed text-muted">
+              Encrypted with a passphrase only you know, and saved where you choose. Nobody can open one without it, not
+              even Claybird, so keep it safe.
+            </p>
           </div>
           <a
             href={privacy.smsSpaceUrl}
@@ -160,7 +150,7 @@ export function PrivacySheet() {
       <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
         <StatCard value="0" label="Servers run by Claybird" tint="success" />
         <StatCard value="0" label="Analytics, ad or crash SDKs" tint="success" />
-        <StatCard value="AES-256" label="On-device database encryption" />
+        <StatCard value="Any time" label="Withdraw consent and erase everything, from Settings" />
         <StatCard value={`v${privacy.noticeVersion}`} label="Current privacy notice version" tint="cobalt" />
       </div>
     </div>

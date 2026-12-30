@@ -16,11 +16,11 @@ const FAQS = [
   },
   {
     q: 'What’s coming next?',
-    a: 'SMS Space is getting ready for Google Play, and Wandrly’s Android app is in progress. The next app is in design; it will appear in the app switcher on this page when it ships.',
+    a: 'SMS Space is getting ready for Google Play, and Wandrly’s Android app is in progress. When there is a new app, it will appear in the app switcher on this page.',
   },
   {
     q: 'How does SMS Space sort SMS with zero internet?',
-    a: 'It uses rules that live inside the app. TRAI sender headers say who sent a message and what kind it is, and patterns pick out OTPs, amounts, bills and links. All of that runs on your phone, so there is nothing to look up online. If one lands in the wrong place, move it and SMS Space can remember that for the sender.',
+    a: 'All the sorting happens on your phone, so there is nothing to look up online and nothing is uploaded. If a message lands in the wrong place, move it and SMS Space can remember that for the sender.',
   },
   {
     q: 'How do SMS Space backups work without cloud sync?',

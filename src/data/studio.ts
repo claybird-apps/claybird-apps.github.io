@@ -47,6 +47,7 @@ export const studio = {
 
 export const privacy = {
   smsSpaceUrl: `${BASE}sms-space/privacy.html`,
+  feedbackUrl: `${BASE}sms-space/feedback.html`,
   noticeVersion: '1.0',
   effectiveDate: '20 December 2026',
 } as const

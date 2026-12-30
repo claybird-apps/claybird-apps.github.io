@@ -32,15 +32,15 @@ const ROWS: Row[] = [
     icon: ShieldCheck,
     title: 'Privacy and restraint by default',
     body: 'An app asks only for the permissions it truly needs. SMS Space goes furthest: it never declares internet access, keeps its data in an encrypted database and reads nothing before you agree.',
-    badges: ['INTERNET · absent', 'SQLCipher · AES-256', `DPDP Notice v${privacy.noticeVersion}`],
+    badges: ['INTERNET · absent', 'Encrypted on your phone', `DPDP Notice v${privacy.noticeVersion}`],
     link: { href: privacy.smsSpaceUrl, label: 'Read the SMS Space privacy policy' },
   },
   {
     label: 'Real life',
     icon: Sprout,
     title: 'Built for real everyday life',
-    body: 'Each app starts from how people in India already live: TRAI SMS headers and UPI alerts in SMS Space, group road trips and shared costs in Wandrly.',
-    badges: ['TRAI DLT', 'UPI', 'Rupees first'],
+    body: 'Each app starts from how people in India already live: OTPs, bank SMS and UPI alerts in SMS Space, group road trips and shared costs in Wandrly.',
+    badges: ['OTPs', 'UPI', 'Rupees first'],
   },
 ]
 

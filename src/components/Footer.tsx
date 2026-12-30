@@ -32,6 +32,7 @@ export function Footer() {
       title: 'Trust & Legal',
       links: [
         { label: 'SMS Space Privacy Policy', href: privacy.smsSpaceUrl },
+        { label: 'SMS Space Feedback', href: privacy.feedbackUrl },
         { label: 'DPDP Rights', href: `${privacy.smsSpaceUrl}#rights` },
         { label: 'GitHub Releases', href: studio.releasesUrl },
       ],

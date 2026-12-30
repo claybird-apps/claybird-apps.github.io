@@ -188,7 +188,7 @@ export function ExportFormats() {
             {format === 'XLSX' && (
               <>
                 <p className="truncate font-mono text-[11px] text-muted-2">{FILE}.xlsx</p>
-                <p className="mt-1.5 truncate font-mono text-[11px] text-success">=SUMIF(Transactions!K:K,"Spent",Transactions!L:L)</p>
+                <p className="mt-1.5 text-[13px] font-semibold text-ink">Finance report</p>
                 <ul className="mt-1.5 space-y-0.5 text-[12px] text-muted">
                   <li>Dashboard</li>
                   <li>Category Summary</li>
@@ -263,16 +263,6 @@ function ExcelPreview() {
   const tabs: SheetTab[] = ['Dashboard', 'Category Summary', 'Transactions']
   return (
     <div className="overflow-hidden rounded-2xl border border-hairline bg-white text-[#0F172A] shadow-card">
-      <div className="flex items-center gap-2 border-b border-[#E2E8F0] bg-[#F6F8FC] px-3 py-2 font-mono text-[11px]">
-        <span className="rounded bg-[#E3F6EC] px-1.5 py-0.5 text-[#0B7A4B]">fx</span>
-        <span className="truncate text-[#334155]">
-          {tab === 'Dashboard'
-            ? '=SUMIF(Transactions!K:K,A5,Transactions!L:L)'
-            : tab === 'Category Summary'
-              ? '=B2/B$7'
-              : 'Transactions!D2'}
-        </span>
-      </div>
       <div className="min-h-[188px] p-3 font-mono text-[11px]">
         {tab === 'Dashboard' && (
           <table className="w-full">
@@ -364,7 +354,7 @@ export function FinanceSheet() {
         body={
           <p>
             SMS Space turns debit and credit alerts into a ledger with merchants and categories. When you want a copy,
-            export it as a PDF report, a 3-sheet Excel workbook with live formulas, or CSV.
+            export it as a PDF report, a 3-sheet Excel workbook, or CSV.
           </p>
         }
         highlights={[
