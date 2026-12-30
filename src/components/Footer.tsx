@@ -1,4 +1,4 @@
-import { ArrowUpRight, Copy, Mail } from 'lucide-react'
+import { ArrowUpRight, Copy, Mail, MessageSquareText } from 'lucide-react'
 import { ClaybirdMark } from './ui'
 import { STUDIO_APPS, apps, privacy, studio, type AppId } from '../data/studio'
 import { appHash } from '../lib/appTab'
@@ -32,7 +32,6 @@ export function Footer() {
       title: 'Trust & Legal',
       links: [
         { label: 'SMS Space Privacy Policy', href: privacy.smsSpaceUrl },
-        { label: 'SMS Space Feedback', href: privacy.feedbackUrl },
         { label: 'DPDP Rights', href: `${privacy.smsSpaceUrl}#rights` },
         { label: 'GitHub Releases', href: studio.releasesUrl },
       ],
@@ -95,7 +94,11 @@ export function Footer() {
               <Copy className="size-3.5" aria-hidden />
             </button>
           </div>
-          <p className="mt-3 text-[13px] leading-relaxed text-muted-2">Questions, feedback, privacy requests and grievances.</p>
+          <p className="mt-3 text-[13px] leading-relaxed text-muted-2">Questions, privacy requests and grievances.</p>
+          <a href={privacy.feedbackUrl} className="mt-3 inline-flex items-center gap-2 rounded-full border border-hairline-strong bg-card px-3.5 py-2 text-[13px] font-semibold text-ink transition-colors hover:border-ink/30">
+            <MessageSquareText className="size-4" aria-hidden />
+            Give feedback
+          </a>
         </div>
       </div>
       <div className="border-t border-hairline">

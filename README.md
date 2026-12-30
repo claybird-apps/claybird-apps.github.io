@@ -8,6 +8,7 @@
   An independent app studio in Hyderabad, making calm, offline-first apps.<br>
   <a href="https://claybird-apps.github.io/">Website</a> ·
   <a href="https://claybird-apps.github.io/sms-space/privacy.html">SMS Space Privacy Policy</a> ·
+  <a href="https://claybird-apps.github.io/sms-space/feedback.html">Feedback</a> ·
   <a href="mailto:claybird.apps@gmail.com">claybird.apps@gmail.com</a>
 </p>
 

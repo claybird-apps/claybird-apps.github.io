@@ -77,6 +77,18 @@ export function Highlights({ items, accent }: { items: ReactNode[]; accent?: 'em
   )
 }
 
+/** The closing line of every SMS Space sheet. */
+export function FeedbackLine({ href }: { href: string }) {
+  return (
+    <p className="mt-8 flex flex-wrap items-center gap-x-2 border-t border-hairline pt-5 text-[15px] text-muted">
+      Something wrong, or missing?
+      <a href={href} className="inline-flex min-h-11 items-center font-semibold text-indigo-text underline decoration-1 underline-offset-4">
+        Give feedback
+      </a>
+    </p>
+  )
+}
+
 type Tint = 'indigo' | 'cobalt' | 'emerald' | 'success' | 'amber' | 'danger'
 const VALUE_TINTS: Record<Tint, string> = {
   indigo: 'text-indigo-text',

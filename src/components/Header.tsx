@@ -11,6 +11,7 @@ const NAV = [
   { href: '#studio', label: 'Studio' },
   { href: '#faq', label: 'FAQ' },
   { href: privacy.smsSpaceUrl, label: 'Privacy Policy' },
+  { href: privacy.feedbackUrl, label: 'Feedback' },
 ]
 
 export function Header() {
