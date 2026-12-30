@@ -9,7 +9,7 @@ import tailwindcss from '@tailwindcss/vite'
  * paths whether GitHub Pages serves the branch directly or the Actions build. This copies them
  * into the build output unchanged.
  */
-const STATIC_PATHS = ['brand', 'sms-space', 'assets', '404.html', 'robots.txt', '.nojekyll']
+const STATIC_PATHS = ['brand', 'sms-space', 'feedback', 'assets', '404.html', 'robots.txt', '.nojekyll']
 
 function copyStaticPages(): Plugin {
   return {

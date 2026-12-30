@@ -12,6 +12,7 @@ const NAV = [
   { href: '#studio', label: 'Studio' },
   { href: '#faq', label: 'FAQ' },
   { href: privacy.smsSpaceUrl, label: 'Privacy Policy' },
+  { href: privacy.feedbackUrl, label: 'Feedback' },
 ]
 
 export function Header() {
@@ -135,7 +136,7 @@ export function Header() {
             >
               <nav aria-label="Main">
                 <ul>
-                  {[...NAV, { href: privacy.feedbackUrl, label: 'Feedback' }, { href: studio.releasesUrl, label: 'GitHub Releases' }].map((item) => (
+                  {[...NAV, { href: studio.releasesUrl, label: 'GitHub Releases' }].map((item) => (
                     <li key={item.label} className="border-b border-hairline">
                       <a
                         href={item.href}

@@ -158,7 +158,9 @@ html.os-dragging, html.os-dragging * { user-select: none; -webkit-user-select: n
   .site-header .brand { min-height: 48px; }
   .theme-btn { width: 48px; height: 48px; border-color: transparent; background: transparent; }
   .theme-btn svg { width: 20px; height: 20px; }
-  .header-actions .back { display: none; }
+  .header-actions { gap: 0; }
+  .back { min-height: 48px; padding: 0 0 0 8px; border: 0; background: transparent; color: var(--indigo-text); font-size: 15px; white-space: nowrap; }
+  .theme-btn { order: 2; }
   .doc-head { padding: 36px 0 4px; }
   .doc-head .eyebrow { display: none; }
   h1 { margin: 0 0 16px; font-size: 40px; line-height: 1.02; letter-spacing: -0.03em; }

@@ -15,6 +15,8 @@ import { Sheet } from './components/Sheet'
 import { PhoneFacts, PhoneHero } from './phone/PhoneHero'
 import { PhoneApps } from './phone/PhoneApps'
 import { PhoneFaq, PhoneFooter, PhonePrinciples, PhoneStudio } from './phone/PhoneStory'
+import { FeedbackLine } from './components/ui'
+import { privacy } from './data/studio'
 import { InboxSheet } from './sheets/InboxSheet'
 import { FinanceSheet } from './sheets/FinanceSheet'
 import { ScamSheet } from './sheets/ScamSheet'
@@ -136,6 +138,7 @@ export default function App() {
         tone={shown ? SHEETS[shown].tone : undefined}
       >
         {shown && SHEETS[shown].render()}
+        {shown && !shown.startsWith('wandrly') && <FeedbackLine href={privacy.feedbackUrl} />}
       </Sheet>
     </>
   )

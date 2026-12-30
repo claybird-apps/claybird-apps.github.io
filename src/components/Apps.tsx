@@ -6,6 +6,7 @@ import {
   FileText,
   Inbox,
   Map,
+  MessageSquareText,
   Package,
   PieChart,
   Plus,
@@ -168,6 +169,10 @@ function SmsSpaceModule({ onOpen }: { onOpen: (id: SheetId) => void }) {
             <a href={privacy.smsSpaceUrl} className={LINK}>
               <FileText className="size-4" aria-hidden />
               Privacy Policy v{privacy.noticeVersion}
+            </a>
+            <a href={privacy.feedbackUrl} className={LINK}>
+              <MessageSquareText className="size-4" aria-hidden />
+              Give feedback
             </a>
           </>
         }

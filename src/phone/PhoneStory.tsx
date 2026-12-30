@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { ArrowRight, Copy, Mail } from 'lucide-react'
+import { ArrowRight, Copy, Mail, MessageSquareText } from 'lucide-react'
 import { FAQS, FaqRow } from '../components/Faq'
 import { ROWS } from '../components/Principles'
 import { FACTS } from '../components/Studio'
@@ -70,6 +70,12 @@ export function PhoneFaq() {
           <FaqRow key={item.q} {...item} open={open === i} onToggle={() => setOpen(open === i ? null : i)} />
         ))}
       </div>
+      <h3 className="mt-12 font-display text-[24px] leading-[1.15] font-semibold tracking-[-0.02em] text-ink">Something wrong, or missing?</h3>
+      <p className="mt-2 text-[17px] leading-relaxed text-muted">Tell us about a bug, a message in the wrong place or an idea. It takes less than a minute.</p>
+      <a href={privacy.feedbackUrl} className="mt-5 flex min-h-[54px] items-center justify-center gap-2 rounded-full bg-ink text-[17px] font-semibold text-canvas">
+        <MessageSquareText className="size-5" aria-hidden />
+        Give feedback
+      </a>
     </section>
   )
 }

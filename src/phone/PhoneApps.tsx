@@ -133,9 +133,10 @@ function Sms({ open }: { open: (id: SheetId) => void }) {
   return (
     <>
       <Intro id="sms-space" line="A calm, offline SMS app and expense tracker, made for India. Coming soon to Google Play.">
-        <p className="mt-4 flex gap-6 text-[16px] font-semibold text-indigo-text">
+        <p className="mt-4 flex flex-wrap gap-x-6 text-[16px] font-semibold text-indigo-text">
           <a href={privacy.smsSpaceUrl} className="inline-flex min-h-12 items-center">Privacy policy</a>
-          <a href={studio.releasesUrl} className="inline-flex min-h-12 items-center">GitHub Releases</a>
+          <a href={studio.releasesUrl} className="inline-flex min-h-12 items-center">Releases</a>
+          <a href={privacy.feedbackUrl} className="inline-flex min-h-12 items-center">Feedback</a>
         </p>
       </Intro>
       <Feature title="Every SMS in its place" body="People, codes, money, bills and offers, sorted on your phone. Tap a kind, then copy the code." more="See the inbox" onMore={() => open('inbox')}>

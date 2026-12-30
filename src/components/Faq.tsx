@@ -95,7 +95,11 @@ export function Faq() {
               <a className="font-medium text-indigo-text underline decoration-1 underline-offset-4" href={`mailto:${studio.email}`}>
                 {studio.email}
               </a>
-              . Privacy notice v{privacy.noticeVersion}.
+              , or{' '}
+              <a className="font-medium text-indigo-text underline decoration-1 underline-offset-4" href={privacy.feedbackUrl}>
+                give feedback on SMS Space
+              </a>
+              .
             </>
           }
         />
