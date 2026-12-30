@@ -124,7 +124,7 @@ function AppStrip({ app, actions }: { app: StudioApp; actions: ReactNode }) {
 }
 
 const FLOW = [
-  { icon: Download, title: 'Install from a trusted place', body: 'Google Play once it’s live, or the signed APK on GitHub Releases.' },
+  { icon: Download, title: 'Install from a trusted place', body: 'Google Play or GitHub Releases, once it is out.' },
   { icon: ShieldCheck, title: 'Agree, then set as default', body: 'Nothing is read before you agree to the short notice.' },
   { icon: Smartphone, title: 'Sorted on the phone', body: 'Headers, codes, amounts and links are checked on the device.' },
   { icon: Share2, title: 'Leaves only when you choose', body: 'Send, share, export or back up: each is your own action.' },
@@ -182,8 +182,8 @@ function SmsSpaceModule({ onOpen }: { onOpen: (id: SheetId) => void }) {
           className="md:col-span-6 lg:col-span-7"
           onOpen={onOpen}
         >
-          <div className="stage flex flex-1 items-end justify-center rounded-2xl border border-hairline px-4 pt-6">
-            <div className="-mb-px w-full max-w-[272px] [&>div]:rounded-b-none [&>div]:border-b-0 [&>div>div]:rounded-b-none">
+          <div className="stage flex flex-1 items-end justify-center rounded-2xl border border-hairline px-1.5 pt-6 sm:px-4">
+            <div className="-mb-px w-full max-w-[292px] [&>div]:rounded-b-none [&>div]:border-b-0 [&>div>div]:rounded-b-none">
               <SmsSpacePhone compact />
             </div>
           </div>
@@ -191,7 +191,7 @@ function SmsSpaceModule({ onOpen }: { onOpen: (id: SheetId) => void }) {
         <BentoCard
           id="finance"
           title="Offline finance, PDF & Excel"
-          blurb="Bank alerts become a monthly ledger you can export."
+          blurb="Bank alerts become a monthly ledger, with a budget and exports."
           icon={PieChart}
           tone="indigo"
           className="md:col-span-6 lg:col-span-5"
@@ -209,7 +209,7 @@ function SmsSpaceModule({ onOpen }: { onOpen: (id: SheetId) => void }) {
         <BentoCard
           id="scam-guard"
           title="TRAI DLT decoder & Scam Guard"
-          blurb="Reads the sender header. Flags what pretends to be a bank."
+          blurb="Reads the sender header. Warns about what pretends to be a bank."
           icon={ShieldCheck}
           tone="success"
           className="md:col-span-6 lg:col-span-5"

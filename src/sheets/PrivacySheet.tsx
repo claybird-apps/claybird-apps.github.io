@@ -14,9 +14,11 @@ export const manifestRows: PermissionRow[] = [
   { name: 'SYSTEM_ALERT_WINDOW', state: 'absent', why: 'Not declared. The app cannot draw over other apps.' },
   { name: 'BIND_ACCESSIBILITY_SERVICE', state: 'absent', why: 'No accessibility service. The app cannot read or control other apps’ screens.' },
   { name: 'READ_SMS · RECEIVE_SMS · SEND_SMS · WRITE_SMS', state: 'present', why: 'The core of a default SMS app. Used only while SMS Space is your default SMS app and you have agreed to the notice.' },
-  { name: 'RECEIVE_MMS · RECEIVE_WAP_PUSH', state: 'present', why: 'Android requires these of every default SMS app. MMS content is not downloaded, because there is no internet.' },
+  { name: 'RECEIVE_MMS · RECEIVE_WAP_PUSH', state: 'present', why: 'Android requires these of every default SMS app. Android’s own MMS service fetches and sends picture and group messages over the SIM’s mobile data. The app itself stays offline.' },
   { name: 'READ_CONTACTS', state: 'optional', why: 'Shows saved names and photos instead of numbers. You can say no and keep using the app.' },
-  { name: 'POST_NOTIFICATIONS', state: 'present', why: 'Message, OTP and transaction notifications, in separate types you can turn off one by one.' },
+  { name: 'POST_NOTIFICATIONS', state: 'present', why: 'Message, OTP, transaction and reminder notifications, in separate types you can turn off one by one.' },
+  { name: 'SCHEDULE_EXACT_ALARM', state: 'optional', why: 'Sends a message you scheduled at the time you set. Asked for only when you schedule one. Without it the message may go late.' },
+  { name: 'NOTIFICATION ACCESS', state: 'optional', why: 'Off by default. Reads payment alerts from bank, card, UPI and wallet apps, on your phone, to catch payments no SMS came for.' },
   { name: 'ACCESS_NETWORK_STATE', state: 'present', why: 'Added by Android’s WorkManager library for background sorting. It can only check whether a network exists. Without INTERNET, nothing can be sent.' },
 ]
 
@@ -113,8 +115,8 @@ export function PrivacySheet() {
         highlights={[
           'Database encrypted with AES-256 (SQLCipher), key held by the Android Keystore.',
           'Android cloud backup and device transfer are turned off for app data.',
-          'Your own backups are .smsbak files encrypted with your passphrase.',
-          'Data leaves only when you send, share or export it yourself.',
+          'Your own backups are .smsbak files encrypted with your passphrase, made by hand or automatically.',
+          'Data leaves only when you send, share, export or back it up yourself.',
         ]}
       />
       <div className="grid gap-6 md:grid-cols-[1.15fr_0.85fr]">

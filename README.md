@@ -25,11 +25,12 @@
 
 | | |
 | :--- | :--- |
-| **Smart Inbox and OTPs** | Sorts SMS into Personal, OTP, Finance, Offers and Services (Bills, Govt, Bookings, Account and more). OTPs copy in one tap and are marked sensitive, so keyboards and clipboard previews hide them. |
-| **Offline finance** | Bank SMS become a monthly ledger with categories. Export a visual PDF, a 3-sheet Excel workbook or CSV. |
-| **TRAI DLT decoder and Scam Guard** | Reads sender headers and warns about spoofed links, `.apk` downloads and personal numbers posing as brands. |
+| **Smart Inbox and OTPs** | Sorts SMS into Personal, OTP, Finance, Offers and Services (Bills, Subscriptions, Travel, Bookings, Orders, Govt and Account). OTPs copy in one tap and are marked sensitive, so keyboards and clipboard previews hide them. |
+| **Offline finance** | Bank SMS become a monthly ledger with categories, a budget and Auto-Pays. Export a PDF report, a 3-sheet Excel workbook or CSV. |
+| **TRAI DLT decoder and Scam Guard** | Reads sender headers and warns about look-alike links, `.apk` downloads and private numbers that write like a bank. |
+| **A full SMS app** | Picture and group messages (through Android's own MMS service), scheduled sending, reminders and search. |
 | **Hidden Vault and App Lock** | Private threads behind your fingerprint or screen lock. |
-| **Encrypted backups** | `.smsbak` files encrypted with AES-256-GCM and your own passphrase. |
+| **Encrypted backups** | `.smsbak` files encrypted with AES-256-GCM and your own passphrase, made by hand or automatically. |
 
 | Where | Status |
 | :--- | :--- |

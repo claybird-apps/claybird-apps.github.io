@@ -142,13 +142,13 @@ export function SheetOverview({
 }
 
 /** A crisp Android phone frame for the SMS Space demos: one bezel, one screen, a punch-hole camera. */
-export function PhoneFrame({ children, width = 300, className = '' }: { children: ReactNode; width?: number; className?: string }) {
+export function PhoneFrame({ children, width = 300, className = '', screen = 'bg-canvas' }: { children: ReactNode; width?: number; className?: string; screen?: string }) {
   return (
     <div
       className={`relative mx-auto w-full rounded-[38px] border border-hairline-strong bg-card p-[6px] shadow-card ${className}`}
       style={{ maxWidth: width }}
     >
-      <div className="relative overflow-hidden rounded-[32px] bg-canvas">
+      <div className={`relative overflow-hidden rounded-[32px] ${screen}`}>
         <div className="relative flex items-center justify-between px-5 pt-3 pb-1 font-mono text-[10px] text-muted-2" aria-hidden>
           <span>9:41</span>
           <span className="absolute top-2.5 left-1/2 size-[9px] -translate-x-1/2 rounded-full bg-ink" />

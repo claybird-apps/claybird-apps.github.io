@@ -25,7 +25,7 @@ const SHEETS: Record<SheetId, { title: string; icon: LucideIcon; tone: FrameTone
   inbox: { title: 'Smart Inbox & 1-tap OTPs', icon: Inbox, tone: 'cobalt', render: () => <InboxSheet /> },
   finance: { title: 'Offline finance, PDF & Excel', icon: PieChart, tone: 'indigo', render: () => <FinanceSheet /> },
   'scam-guard': { title: 'TRAI DLT decoder & Scam Guard', icon: ShieldCheck, tone: 'success', render: () => <ScamSheet /> },
-  'privacy-proof': { title: 'Zero internet & DPDP architecture', icon: WifiOff, tone: 'indigo', render: () => <PrivacySheet /> },
+  'privacy-proof': { title: 'Zero internet & DPDP', icon: WifiOff, tone: 'indigo', render: () => <PrivacySheet /> },
   'wandrly-plan': { title: 'Wandrly · Plan the trip together', icon: Route, tone: 'emerald', render: () => <WandrlyPlanSheet /> },
   'wandrly-convoy': { title: 'Wandrly · Live map & convoy', icon: Map, tone: 'emerald', render: () => <WandrlyConvoySheet /> },
   'wandrly-split': { title: 'Wandrly · Split costs & settle up', icon: Wallet, tone: 'emerald', render: () => <WandrlySplitSheet /> },

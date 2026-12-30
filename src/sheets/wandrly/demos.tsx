@@ -350,7 +350,7 @@ export function PasteToAdd() {
       <p className="font-display text-[17px] font-semibold tracking-tight text-ink">Add from payment messages</p>
       <p className="mt-1 text-[13px] text-muted">Copy the bank or UPI message, then paste it below.</p>
       <p className="mt-4 rounded-xl border border-hairline bg-canvas-2 px-3 py-2.5 font-mono text-[12px] leading-relaxed text-ink-2">
-        Rs.450 debited from A/c XX1234 to Swiggy…
+        Rs.450 debited from A/c XX1234 to Sample Kitchen…
       </p>
       <div className="mt-3 min-h-[76px]" aria-live="polite">
         <Swap k={read ? 'read' : 'idle'}>
@@ -360,7 +360,7 @@ export function PasteToAdd() {
                 <Utensils className="size-4" />
               </span>
               <span className="min-w-0 flex-1 text-[13px]">
-                <span className="block font-semibold text-ink">₹450 · Swiggy</span>
+                <span className="block font-semibold text-ink">₹450 · Sample Kitchen</span>
                 <span className="block text-[12px] text-muted">Added to your list. Check it, then save.</span>
               </span>
             </div>

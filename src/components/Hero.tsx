@@ -250,8 +250,8 @@ export function Hero() {
           </motion.div>
 
           <motion.p {...rise(0.14)} className="mt-6 max-w-[34rem] text-[17px] leading-relaxed text-pretty text-muted md:text-lg">
-            {studio.name} is an independent studio in {studio.city}. We make Android apps that do one job well, ask only
-            for what they need and stay out of your way.
+            {studio.name} is an independent studio in {studio.city}. We make apps that do one job well, ask only for
+            what they need and stay out of your way.
           </motion.p>
           <motion.div {...rise(0.18)} className="mt-8">
             <AnimatePresence mode="wait" initial={false}>

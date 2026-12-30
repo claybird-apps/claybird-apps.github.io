@@ -127,6 +127,62 @@
   color-scheme: dark;
 }
 
+/* SMS Space's own colours, copied from the app's theme, for the phone mockups only. */
+.smsapp {
+  --app-canvas: #f6f7fb;
+  --app-head: #ffffff;
+  --app-card: #ffffff;
+  --app-round: #ffffff;
+  --app-bar: #ffffff;
+  --app-field: #f6f7fb;
+  --app-panel: #eef1f7;
+  --app-unread: #ecf3fe;
+  --app-hero: #dbeafe;
+  --app-selected: #eff6ff;
+  --app-line: #e2e8f0;
+  --app-line-strong: #dbe2ec;
+  --app-text: #0f172a;
+  --app-text-2: #475569;
+  --app-text-3: #5b6a80;
+  --app-primary: #1964eb;
+  --app-link: #1964eb;
+  --app-finance: #047857;
+  --app-services: #6d28d9;
+  --app-orders: #0f766e;
+  --app-travel: #0369a1;
+  --app-offers: #b45309;
+  background: var(--app-canvas);
+  color: var(--app-text);
+}
+.dark .smsapp {
+  --app-canvas: #0b0e14;
+  --app-head: #1b2230;
+  --app-card: #131822;
+  --app-round: #131822;
+  --app-bar: #1b2230;
+  --app-field: #0b0e14;
+  --app-panel: #1e2636;
+  --app-unread: #14243f;
+  --app-hero: #1a2840;
+  --app-selected: #1b2f54;
+  --app-line: #263042;
+  --app-line-strong: #2d384c;
+  --app-text: #f1f5f9;
+  --app-text-2: #a9b6c8;
+  --app-text-3: #8a9ab0;
+  --app-primary: #1f6feb;
+  --app-link: #5b9bff;
+  --app-finance: #34d399;
+  --app-services: #a78bfa;
+  --app-orders: #2dd4bf;
+  --app-travel: #38bdf8;
+  --app-offers: #fbbf24;
+}
+
+/* The strip behind the status bar is the app's header. */
+.smsapp-screen { background: #ffffff; }
+.dark .smsapp-screen { background: #1b2230; }
+
 @theme inline {
   --font-display: 'Outfit Variable', ui-sans-serif, system-ui, sans-serif;
   --font-sans: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;

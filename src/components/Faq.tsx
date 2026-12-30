@@ -20,11 +20,15 @@ const FAQS = [
   },
   {
     q: 'How does SMS Space sort SMS with zero internet?',
-    a: 'It uses rules that live inside the app. TRAI sender headers say who sent a message and what kind it is, and patterns pick out OTPs, amounts, bills and links. All of that runs on your phone, so there is nothing to look up online.',
+    a: 'It uses rules that live inside the app. TRAI sender headers say who sent a message and what kind it is, and patterns pick out OTPs, amounts, bills and links. All of that runs on your phone, so there is nothing to look up online. If one lands in the wrong place, move it and SMS Space can remember that for the sender.',
   },
   {
     q: 'How do SMS Space backups work without cloud sync?',
-    a: 'You export a .smsbak file and save it wherever you choose, such as your phone storage, a USB drive or a cloud folder you already use. The file is encrypted with your own passphrase before it leaves the app. Android cloud backup is turned off for app data, so nothing is copied without you.',
+    a: 'You export a .smsbak file and save it wherever you choose, such as your phone storage, a USB drive or a cloud folder you already use. The file is encrypted with your own passphrase before it leaves the app. If you turn on automatic backup, SMS Space makes one by itself, every day or week, in a folder you pick. Android cloud backup is turned off for app data, so nothing is copied without you.',
+  },
+  {
+    q: 'Do picture and group messages work without internet?',
+    a: 'Yes. Android’s own MMS service fetches and sends them over your SIM’s mobile data, so SMS Space itself stays offline. Location and other details are removed from photos you send. Your carrier may charge for MMS.',
   },
   {
     q: 'Where can I try Wandrly?',
