@@ -101,15 +101,15 @@ function Permissions() {
   return (
     <ul className="divide-y divide-hairline overflow-hidden rounded-[28px] border border-hairline bg-card">
       {ASKS.map(({ icon: Icon, label, asks, note }) => (
-        <li key={label} className="flex min-h-[74px] items-center gap-4 px-4">
+        <li key={label} className="flex min-h-[74px] items-center gap-4 px-4 py-3.5 max-[359px]:gap-3">
           <span className="grid size-11 shrink-0 place-items-center rounded-full bg-canvas-2 text-ink-2" aria-hidden>
             <Icon className="size-5" />
           </span>
           <span className="min-w-0 flex-1">
-            <span className="block text-[17px] font-semibold text-ink">{label}</span>
-            <span className="block text-[14px] text-muted">{note}</span>
+            <span className="block text-[17px] leading-snug font-semibold text-ink">{label}</span>
+            <span className="mt-0.5 block text-[14px] leading-snug text-muted">{note}</span>
           </span>
-          <span className={`grid size-8 place-items-center rounded-full ${asks ? 'bg-cobalt-soft text-cobalt-text' : 'bg-success-soft text-success'}`} aria-hidden>
+          <span className={`grid size-8 shrink-0 place-items-center rounded-full ${asks ? 'bg-cobalt-soft text-cobalt-text' : 'bg-success-soft text-success'}`} aria-hidden>
             {asks ? <Check className="size-4" strokeWidth={2.6} /> : <X className="size-4" strokeWidth={2.6} />}
           </span>
         </li>

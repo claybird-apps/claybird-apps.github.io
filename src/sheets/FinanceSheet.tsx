@@ -213,7 +213,7 @@ type SheetTab = 'Dashboard' | 'Category Summary' | 'Transactions'
 
 function PdfPreview() {
   return (
-    <div className="rounded-2xl border border-hairline bg-white p-5 text-[#0F172A] shadow-card">
+    <div className="rounded-2xl border border-hairline bg-white p-5 text-[#0F172A] shadow-card max-[359px]:p-4">
       <div className="flex items-start justify-between border-b border-[#E2E8F0] pb-3">
         <div>
           <p className="font-display text-base font-semibold">Finance report</p>
@@ -221,11 +221,11 @@ function PdfPreview() {
         </div>
         <span className="rounded-md bg-[#E6EFFF] px-2 py-0.5 font-mono text-[10px] text-[#1659D1]">PDF</span>
       </div>
-      <div className="mt-4 grid grid-cols-[auto_1fr] items-center gap-5">
+      <div className="mt-4 grid grid-cols-[auto_minmax(0,1fr)] items-center gap-5 max-[359px]:grid-cols-1 max-[359px]:justify-items-center max-[359px]:gap-4">
         <div className="[--canvas-3:#EEF1F8] [--ink:#0A2540] [--muted-2:#566478]">
           <SpendDonut size={120} interactive={false} />
         </div>
-        <ul className="space-y-1.5 text-[11px]">
+        <ul className="w-full space-y-1.5 text-[11px] max-[359px]:text-[13px]">
           {spendCategories.map((c) => (
             <li key={c.id} className="flex items-center justify-between gap-3">
               <span className="flex items-center gap-1.5">
