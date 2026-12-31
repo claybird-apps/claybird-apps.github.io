@@ -3,7 +3,7 @@ import { FramedIcon } from './FramedIcon'
 import { ClaybirdMark, Eyebrow } from './ui'
 import { STUDIO_APPS, studio } from '../data/studio'
 
-const FACTS = [
+export const FACTS = [
   { icon: User, title: 'One person, start to finish', body: 'Design, code, testing and every email come from the same desk.' },
   { icon: HeartHandshake, title: 'Free wherever possible', body: `Both apps are free and carry no ads. Anything paid later stays fair and low-cost.` },
   { icon: MapPinned, title: `Made in ${studio.city}`, body: 'For everyday life in India first, and useful anywhere.' },

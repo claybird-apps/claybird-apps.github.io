@@ -77,7 +77,7 @@ function OtpPill({ code, onCopy }: { code: string; onCopy?: (code: string) => vo
   return (
     <button
       type="button"
-      className={`${look} active:scale-95`}
+      className={`${look} hit active:scale-95`}
       style={style}
       aria-label={`Copy OTP ${code}`}
       onClick={() => {
@@ -93,7 +93,7 @@ function OtpPill({ code, onCopy }: { code: string; onCopy?: (code: string) => vo
 }
 
 /** One chat: name, unread count and time, the message, then its kind as a word and the code to copy. */
-function MessageCard({ m, onCopy, quietKind }: { m: DemoMessage; onCopy?: (code: string) => void; quietKind?: boolean }) {
+export function MessageCard({ m, onCopy, quietKind }: { m: DemoMessage; onCopy?: (code: string) => void; quietKind?: boolean }) {
   const { icon: Icon, hue } = KIND[m.kind]
   const showKind = m.kind !== 'Personal' && !quietKind
   return (
@@ -153,7 +153,7 @@ function DayLine({ children }: { children: ReactNode }) {
   )
 }
 
-function FinancePage() {
+export function FinancePage() {
   const top = spendCategories.slice(0, 4)
   return (
     <div className="space-y-2 pt-2">
@@ -269,7 +269,7 @@ export function SmsSpaceApp({ interactive = false, height, className = '' }: { i
                 : { background: 'var(--app-field)', borderColor: 'var(--app-line)', color: 'var(--app-text-2)' }
               if (interactive && works.includes(chip)) {
                 return (
-                  <button key={chip} type="button" aria-pressed={active} onClick={() => setFilter(chip)} className={look} style={style}>
+                  <button key={chip} type="button" aria-pressed={active} onClick={() => setFilter(chip)} className={`${look} hit`} style={style}>
                     {chip}
                   </button>
                 )

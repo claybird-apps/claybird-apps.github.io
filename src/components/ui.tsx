@@ -62,7 +62,7 @@ export function Highlights({ items, accent }: { items: ReactNode[]; accent?: 'em
   return (
     <ul className="grid gap-3">
       {items.map((item, index) => (
-        <li key={index} className="flex gap-3 text-[15px] leading-relaxed text-ink-2">
+        <li key={index} className="flex gap-3 text-[16px] md:text-[15px] leading-relaxed text-ink-2">
           <span
             className={`mt-1 grid size-[18px] shrink-0 place-items-center rounded-full ${
               accent === 'emerald' ? 'bg-emerald-soft text-emerald-text' : 'bg-indigo-soft text-indigo-text'
@@ -80,7 +80,7 @@ export function Highlights({ items, accent }: { items: ReactNode[]; accent?: 'em
 /** The closing line of every SMS Space sheet. */
 export function FeedbackLine({ href }: { href: string }) {
   return (
-    <p className="mt-8 flex flex-wrap items-center gap-x-2 border-t border-hairline pt-5 text-[15px] text-muted">
+    <p className="mt-8 flex flex-wrap items-center gap-x-2 border-t border-hairline pt-5 text-[17px] text-muted md:text-[15px]">
       Something wrong, or missing?
       <a href={href} className="inline-flex min-h-11 items-center font-semibold text-indigo-text underline decoration-1 underline-offset-4">
         Give feedback
@@ -109,9 +109,9 @@ const TINTS: Record<Tint, string> = {
 
 export function StatCard({ value, label, tint = 'indigo' }: { value: ReactNode; label: string; tint?: Tint }) {
   return (
-    <div className="rounded-2xl border border-hairline bg-card px-4 py-4 shadow-edge">
+    <div className="max-md:col-span-full max-md:grid max-md:grid-cols-subgrid max-md:items-center max-md:border-b max-md:border-hairline max-md:py-3.5 md:rounded-2xl md:border md:border-hairline md:bg-card md:px-4 md:py-4 md:shadow-edge">
       <p className={`font-display text-2xl font-semibold tracking-tight tabular ${VALUE_TINTS[tint]}`}>{value}</p>
-      <p className="mt-1 text-[13px] leading-snug text-muted">{label}</p>
+      <p className="text-[16px] leading-snug text-muted md:mt-1 md:text-[13px]">{label}</p>
     </div>
   )
 }
@@ -139,15 +139,15 @@ export function SheetOverview({
   accent?: 'emerald'
 }) {
   return (
-    <div className="grid gap-6 md:grid-cols-2 md:gap-10">
-      <div>
-        <Eyebrow accent={accent}>{eyebrow}</Eyebrow>
-        <p className="mt-3 font-display text-2xl font-semibold tracking-tight text-balance text-ink md:text-[30px] md:leading-tight">
+    <div className="max-md:contents md:grid md:grid-cols-2 md:gap-10">
+      <div className="max-md:order-1">
+        <Eyebrow accent={accent} className="max-md:hidden">{eyebrow}</Eyebrow>
+        <p className="font-display text-[30px] leading-[1.12] md:mt-3 font-semibold tracking-tight text-balance text-ink md:text-[30px] md:leading-tight">
           {title}
         </p>
-        <div className="mt-3 space-y-3 text-[15px] leading-relaxed text-muted">{body}</div>
+        <div className="mt-3 space-y-3 text-[17px] leading-relaxed text-muted md:text-[15px]">{body}</div>
       </div>
-      <div className="md:pt-7">
+      <div className="max-md:order-3 md:pt-7">
         <Highlights items={highlights} accent={accent} />
       </div>
     </div>

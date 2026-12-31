@@ -347,7 +347,7 @@ export function FinanceSheet() {
   const reduced = useReducedMotion()
   const pillId = useId()
   return (
-    <div className="space-y-8">
+    <div className="sheet-flow">
       <SheetOverview
         eyebrow="Offline finance · PDF and Excel"
         title="Your bank SMS become a monthly ledger, with no account to sign in to."
@@ -365,11 +365,11 @@ export function FinanceSheet() {
           'Optional payment alerts catch small payments that banks may stop texting about.',
         ]}
       />
-      <div className="grid gap-6 lg:grid-cols-[0.9fr_1.1fr]">
-        <div className="stage lumen rounded-3xl border border-hairline p-5 md:p-7">
+      <div className="grid gap-4 md:gap-6 lg:grid-cols-[0.9fr_1.1fr]">
+        <div className="stage lumen rounded-3xl border border-hairline p-3 md:p-7">
           <SpendDonut />
         </div>
-        <div className="stage lumen rounded-3xl border border-hairline p-5 md:p-7">
+        <div className="stage lumen rounded-3xl border border-hairline p-3 md:p-7">
           <div className="mb-4 inline-flex rounded-xl border border-hairline bg-card p-1" role="tablist" aria-label="Export format">
             {(
               [
@@ -405,11 +405,11 @@ export function FinanceSheet() {
       </div>
       <div className="grid gap-3 md:grid-cols-[1.4fr_1fr_1fr]">
         <div className="rounded-2xl border border-hairline bg-card p-5">
-          <p className="flex items-center gap-2 font-display text-base font-semibold text-ink">
-            <span className="rounded-md bg-amber-soft px-1.5 py-0.5 font-mono text-[11px] text-amber">1 Jan 2027</span>
+          <p className="flex items-center gap-2 font-display text-[19px] max-md:flex-wrap font-semibold text-ink md:text-base">
+            <span className="rounded-md bg-amber-soft px-1.5 py-0.5 font-mono text-[13px] text-amber max-md:whitespace-nowrap md:text-[11px]">1 Jan 2027</span>
             Small UPI payments may go quiet
           </p>
-          <p className="mt-2 text-[14px] leading-relaxed text-muted">
+          <p className="mt-2 text-[16px] leading-relaxed text-muted md:text-[14px]">
             From 1 January 2027, RBI's rules let banks skip SMS alerts for payments of ₹500 or less. If you turn it on,
             SMS Space reads payment alerts of any amount from bank, card, UPI and wallet apps, on your phone, so those
             payments still reach your ledger. WhatsApp receipts, bank emails and any other app each have their own switch. All of it is off
@@ -419,7 +419,7 @@ export function FinanceSheet() {
         <StatCard value="3" label="Excel sheets: Dashboard, Category Summary, Transactions" tint="success" />
         <div className="rounded-2xl border border-hairline bg-card px-4 py-4 text-indigo-text shadow-edge">
           <Lock className="size-5" aria-hidden />
-          <p className="mt-2 text-[13px] leading-snug text-muted">
+          <p className="mt-2 text-[16px] leading-snug text-muted md:text-[13px]">
             Shared copies are deleted from SMS Space after about an hour. The file you saved stays where you put it.
           </p>
         </div>

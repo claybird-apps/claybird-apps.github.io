@@ -28,6 +28,13 @@
     });
   }
 
+  // On a phone the contents start folded, and fold again once a part was picked.
+  var toc = document.querySelector('.toc details');
+  if (toc && window.matchMedia('(max-width: 640px)').matches) {
+    toc.open = false;
+    toc.addEventListener('click', function (event) { if (event.target.closest('a')) toc.open = false; });
+  }
+
   function copy(text) {
     if (navigator.clipboard && window.isSecureContext) {
       return navigator.clipboard.writeText(text).then(function () { return true; }, function () { return legacy(text); });

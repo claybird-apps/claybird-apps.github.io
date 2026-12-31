@@ -3,7 +3,7 @@ import { SmsSpaceApp } from '../components/SmsSpaceApp'
 
 export function SmsSpacePhone({ compact = false }: { compact?: boolean }) {
   return (
-    <PhoneFrame width={compact ? 292 : 304} screen="smsapp-screen">
+    <PhoneFrame width={compact ? 292 : 330} className={compact ? '' : 'md:!max-w-[304px]'} screen="smsapp-screen">
       <SmsSpaceApp interactive height={compact ? 404 : 520} />
     </PhoneFrame>
   )
@@ -11,7 +11,7 @@ export function SmsSpacePhone({ compact = false }: { compact?: boolean }) {
 
 export function InboxSheet() {
   return (
-    <div className="space-y-8">
+    <div className="sheet-flow">
       <SheetOverview
         eyebrow="Smart Inbox · 1-tap OTPs"
         title="Every SMS lands in the right place, on your phone."
@@ -36,11 +36,11 @@ export function InboxSheet() {
         ]}
       />
       <div className="grid gap-6 md:grid-cols-2 md:items-center">
-        <div className="stage lumen rounded-3xl border border-hairline p-5 md:p-8">
+        <div className="stage lumen rounded-3xl border border-hairline p-3 md:p-8">
           <SmsSpacePhone />
           <p className="mt-4 text-center text-[13px] text-muted-2">Try the tabs and filters, and tap a code to copy it. Made-up messages only.</p>
         </div>
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid gap-0 max-md:grid-cols-[auto_1fr] max-md:gap-x-6 md:grid-cols-2 md:gap-3">
           <StatCard value="5" label="Categories, sorted on the phone" />
           <StatCard value="8" label="Notification types you can turn off one by one" tint="cobalt" />
           <StatCard value="0" label="Network calls to sort a message" tint="success" />

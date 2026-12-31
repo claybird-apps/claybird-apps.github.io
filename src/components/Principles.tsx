@@ -12,7 +12,7 @@ interface Row {
   link?: { href: string; label: string }
 }
 
-const ROWS: Row[] = [
+export const ROWS: Row[] = [
   {
     label: 'Design & flow',
     icon: Palette,

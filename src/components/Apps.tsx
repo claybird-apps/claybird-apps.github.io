@@ -124,7 +124,7 @@ function AppStrip({ app, actions }: { app: StudioApp; actions: ReactNode }) {
   )
 }
 
-const FLOW = [
+export const FLOW = [
   { icon: Download, title: 'Install from a trusted place', body: 'Google Play or GitHub Releases, once it is out.' },
   { icon: ShieldCheck, title: 'Agree, then set as default', body: 'Nothing is read before you agree to the short notice.' },
   { icon: Smartphone, title: 'Sorted on the phone', body: 'Your messages are sorted on the device, never uploaded.' },

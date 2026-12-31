@@ -5,7 +5,7 @@ import { SectionHeading } from './ui'
 import { apps, privacy, studio } from '../data/studio'
 import { EASE } from '../lib/motion'
 
-const FAQS = [
+export const FAQS = [
   {
     q: 'What is Claybird?',
     a: `An independent, one-person app studio in ${studio.city}. It makes apps for everyday problems, starting with SMS Space, an offline SMS organizer and expense tracker for Android, and Wandrly, a group road trip planner and expense splitter.`,
@@ -40,7 +40,7 @@ const FAQS = [
   },
 ]
 
-function FaqRow({ q, a, open, onToggle }: { q: string; a: string; open: boolean; onToggle: () => void }) {
+export function FaqRow({ q, a, open, onToggle }: { q: string; a: string; open: boolean; onToggle: () => void }) {
   const id = useId()
   const reduced = useReducedMotion()
   return (
@@ -51,7 +51,7 @@ function FaqRow({ q, a, open, onToggle }: { q: string; a: string; open: boolean;
           onClick={onToggle}
           aria-expanded={open}
           aria-controls={id}
-          className="flex w-full items-center justify-between gap-6 py-5 text-left font-display text-[17px] font-medium tracking-tight text-ink md:text-lg"
+          className="flex w-full items-center justify-between gap-6 py-5 text-left font-display text-[17px] max-md:min-h-16 font-medium tracking-tight text-ink md:text-lg"
         >
           {q}
           <Plus
