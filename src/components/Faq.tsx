@@ -28,7 +28,7 @@ export const FAQS = [
   },
   {
     q: 'Do picture and group messages work without internet?',
-    a: 'Yes. Android’s own MMS service fetches and sends them over your SIM’s mobile data, so SMS Space itself stays offline. Location and other details are removed from photos you send. Your carrier may charge for MMS.',
+    a: 'Yes. They use your SIM’s mobile data, while SMS Space itself stays offline. Location and other details are removed from photos you send. Your carrier may charge for MMS.',
   },
   {
     q: 'Where can I try Wandrly?',

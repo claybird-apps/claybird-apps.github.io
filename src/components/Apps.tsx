@@ -227,7 +227,7 @@ function SmsSpaceModule({ onOpen }: { onOpen: (id: SheetId) => void }) {
         <BentoCard
           id="privacy-proof"
           title="Zero internet, by design"
-          blurb="The permission to go online was never declared."
+          blurb="It never asks to go online. See what it does ask for."
           icon={WifiOff}
           tone="indigo"
           className="md:col-span-6 lg:col-span-7"
@@ -301,7 +301,7 @@ function WandrlyModule({ onOpen }: { onOpen: (id: SheetId) => void }) {
         <BentoCard
           id="wandrly-ideas"
           title="Plan with AI & route ideas"
-          blurb="Ask for a day, a drive or a stay; find real places from OpenStreetMap."
+          blurb="Ask for a day, a drive or a stay; find real places on the way."
           icon={Sparkles}
           tone="emerald"
           className="md:col-span-6 lg:col-span-7"

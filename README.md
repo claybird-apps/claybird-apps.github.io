@@ -46,7 +46,7 @@ This repository holds only the Claybird website, legal pages and release downloa
 
 | Path | What it is |
 | :--- | :--- |
-| `src/` | The studio site (Vite, React, TypeScript, Tailwind CSS, Motion). App names, links and statuses live in `src/data/studio.ts`. |
+| `src/` | The studio site. App names, links and statuses live in `src/data/studio.ts`. |
 | `sms-space/privacy.html` | The SMS Space Privacy Policy. Plain static HTML, readable without JavaScript. |
 | `sms-space/feedback.html` | The feedback form, with an email way out if it can't send. |
 | `brand/` | Official Claybird logo files and self-hosted fonts (SIL Open Font License). |

@@ -22,8 +22,8 @@ export interface DemoMessage {
 
 export const inboxMessages: DemoMessage[] = [
   { id: 'm1', sender: 'Amma', preview: 'Reached home safely. Call me when you are free.', time: '9:38 AM', kind: 'Personal', unread: 1 },
-  { id: 'm2', sender: 'Acme Bank', preview: '482913 is your OTP to add a payee in Acme NetBanking. Do not share it.', time: '9:36 AM', kind: 'OTP', otp: '482913', unread: 1 },
-  { id: 'm3', sender: 'Demo Bank', preview: 'Rs 349.00 paid to Sample Kitchen from A/c XX0000 by UPI.', time: '8:12 AM', kind: 'Finance' },
+  { id: 'm2', sender: 'Acme Bank', preview: '482913 is your OTP to add a payee. Do not share it.', time: '9:36 AM', kind: 'OTP', otp: '482913', unread: 1 },
+  { id: 'm3', sender: 'Demo Bank', preview: 'Rs 349.00 paid to Sample Kitchen by UPI.', time: '8:12 AM', kind: 'Finance' },
   { id: 'm4', sender: 'Demo Courier', preview: 'Your parcel comes tomorrow before noon.', time: '7:40 AM', kind: 'Orders' },
   { id: 'm5', sender: 'Sample Store', preview: 'Weekend sale: 20% off on shoes', time: '7:05 AM', kind: 'Offers' },
 ]

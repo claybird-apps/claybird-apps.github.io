@@ -286,7 +286,8 @@ textarea[aria-invalid='true']:focus, input[aria-invalid='true']:focus { border-c
   .fb-wrap { display: flex; flex-direction: column; gap: 0; width: 100%; padding: 32px 0 0; }
   .fb .intro { display: contents; }
   .is-sent .intro > * { display: none; }
-  .intro .eyebrow { display: none; }
+  .intro .eyebrow { margin: 0 20px 10px; font: 600 16px/1.3 var(--sans); letter-spacing: 0; text-transform: none; }
+  .facts-words > span { white-space: normal; }
   .intro h1 { margin: 0 20px; font-size: 44px; line-height: 1; letter-spacing: -0.035em; }
   .lead { margin: 14px 20px 0; font-size: 18px; line-height: 1.5; }
   .fb .stage { order: 2; margin-top: 28px; }

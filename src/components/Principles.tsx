@@ -31,8 +31,8 @@ export const ROWS: Row[] = [
     label: 'Privacy',
     icon: ShieldCheck,
     title: 'Privacy and restraint by default',
-    body: 'An app asks only for the permissions it truly needs. SMS Space goes furthest: it never declares internet access, keeps its data in an encrypted database and reads nothing before you agree.',
-    badges: ['INTERNET · absent', 'Encrypted on your phone', `DPDP Notice v${privacy.noticeVersion}`],
+    body: 'An app asks only for the permissions it truly needs. SMS Space goes furthest: it never asks to go online, keeps your data encrypted on your phone and reads nothing before you agree.',
+    badges: ['Never online', 'Encrypted on your phone', `DPDP Notice v${privacy.noticeVersion}`],
     link: { href: privacy.smsSpaceUrl, label: 'Read the SMS Space privacy policy' },
   },
   {

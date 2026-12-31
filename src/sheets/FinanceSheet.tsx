@@ -3,6 +3,7 @@ import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { EASE } from '../lib/motion'
 import { FileSpreadsheet, FileText, Lock } from 'lucide-react'
 import { SheetOverview, StatCard } from '../components/ui'
+import { PhoneFold } from '../phone/PhoneFold'
 import { RECEIVED, SPENT as TOTAL, formatInr, spendCategories, transactions } from '../data/demo'
 
 /** The file name the app gives an export of this month. */
@@ -366,7 +367,7 @@ export function FinanceSheet() {
         ]}
       />
       <div className="grid gap-4 md:gap-6 lg:grid-cols-[0.9fr_1.1fr]">
-        <div className="stage lumen rounded-3xl border border-hairline p-3 md:p-7">
+        <div className="stage lumen rounded-3xl border border-hairline p-3 max-md:hidden md:p-7">
           <SpendDonut />
         </div>
         <div className="stage lumen rounded-3xl border border-hairline p-3 md:p-7">
@@ -403,6 +404,7 @@ export function FinanceSheet() {
           {view === 'pdf' ? <PdfPreview /> : <ExcelPreview />}
         </div>
       </div>
+      <PhoneFold label="Small UPI payments and files">
       <div className="grid gap-3 md:grid-cols-[1.4fr_1fr_1fr]">
         <div className="rounded-2xl border border-hairline bg-card p-5">
           <p className="flex items-center gap-2 font-display text-[19px] max-md:flex-wrap font-semibold text-ink md:text-base">
@@ -424,6 +426,7 @@ export function FinanceSheet() {
           </p>
         </div>
       </div>
+      </PhoneFold>
     </div>
   )
 }

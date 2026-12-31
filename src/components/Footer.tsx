@@ -97,7 +97,7 @@ export function Footer() {
           <p className="mt-3 text-[13px] leading-relaxed text-muted-2">Questions, privacy requests and grievances.</p>
           <a href={privacy.feedbackUrl} className="mt-3 inline-flex items-center gap-2 rounded-full border border-hairline-strong bg-card px-3.5 py-2 text-[13px] font-semibold text-ink transition-colors hover:border-ink/30">
             <MessageSquareText className="size-4" aria-hidden />
-            Give feedback
+            SMS Space feedback
           </a>
         </div>
       </div>

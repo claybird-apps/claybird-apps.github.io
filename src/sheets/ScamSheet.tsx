@@ -2,6 +2,7 @@ import { useId, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { AlertTriangle, ShieldCheck, ShieldAlert } from 'lucide-react'
 import { Chip, SheetOverview, StatCard } from '../components/ui'
+import { PhoneFold } from '../phone/PhoneFold'
 import { EASE } from '../lib/motion'
 import { brandNames, circleCodes, operatorCodes, sampleSenders, suffixMeaning, type SampleSender } from '../data/demo'
 
@@ -47,18 +48,18 @@ function Decoded({ sender }: { sender: SampleSender }) {
           {suffix}
         </span>
       </div>
-      <dl className="grid gap-2 text-[14px] sm:grid-cols-3">
-        <div className="rounded-2xl border border-hairline bg-card p-3">
-          <dt className="font-mono text-[11px] text-muted-2">{prefix} · route</dt>
-          <dd className="mt-1 text-ink-2">{operator} network, {circle}</dd>
+      <dl className="grid text-[15px] max-md:divide-y max-md:divide-hairline max-md:rounded-2xl max-md:border max-md:border-hairline max-md:bg-card max-md:px-4 md:grid-cols-3 md:gap-2 md:text-[14px]">
+        <div className="max-md:grid max-md:grid-cols-[88px_1fr] max-md:items-baseline max-md:py-2.5 md:rounded-2xl md:border md:border-hairline md:bg-card md:p-3">
+          <dt className="font-mono text-[12px] text-muted-2 md:text-[11px]">{prefix} · route</dt>
+          <dd className="text-ink-2 md:mt-1">{operator} network, {circle}</dd>
         </div>
-        <div className="rounded-2xl border border-hairline bg-card p-3">
-          <dt className="font-mono text-[11px] text-muted-2">{brand} · sender</dt>
-          <dd className="mt-1 text-ink-2">{brandNames[brand] ?? brand}</dd>
+        <div className="max-md:grid max-md:grid-cols-[88px_1fr] max-md:items-baseline max-md:py-2.5 md:rounded-2xl md:border md:border-hairline md:bg-card md:p-3">
+          <dt className="font-mono text-[12px] text-muted-2 md:text-[11px]">{brand} · sender</dt>
+          <dd className="text-ink-2 md:mt-1">{brandNames[brand] ?? brand}</dd>
         </div>
-        <div className="rounded-2xl border border-hairline bg-card p-3">
-          <dt className="font-mono text-[11px] text-muted-2">-{suffix} · type</dt>
-          <dd className="mt-1 text-ink-2">{meaning.label}. {meaning.detail}.</dd>
+        <div className="max-md:grid max-md:grid-cols-[88px_1fr] max-md:items-baseline max-md:py-2.5 md:rounded-2xl md:border md:border-hairline md:bg-card md:p-3">
+          <dt className="font-mono text-[12px] text-muted-2 md:text-[11px]">-{suffix} · type</dt>
+          <dd className="text-ink-2 md:mt-1">{meaning.label}. {meaning.detail}.</dd>
         </div>
       </dl>
       <p className="flex flex-wrap items-center gap-2 text-[14px] text-muted">
@@ -191,10 +192,11 @@ export function ScamSheet() {
           'Warns only. A warned message is never cleaned up for you.',
         ]}
       />
-      <div className="stage lumen rounded-3xl border border-hairline p-5 md:p-8">
-        <p className="mb-3 text-[13px] text-muted-2">Pick a sample sender:</p>
+      <div className="stage lumen rounded-3xl border border-hairline p-4 md:p-8">
+        <p className="mb-3 text-[14px] text-muted-2">Pick a sample sender:</p>
         <HeaderPlayground />
       </div>
+      <PhoneFold label="What the endings mean">
       <div className="grid gap-0 max-md:grid-cols-[auto_1fr] max-md:gap-x-6 md:grid-cols-4 md:gap-3">
         <StatCard value="-P" label="Promotional: offers, kept silent" tint="amber" />
         <StatCard value="-S" label="Service: bills, codes, updates" />
@@ -205,6 +207,7 @@ export function ScamSheet() {
         The two letters before the first dash usually show the network and telecom circle the message came through.
         Sample senders are for illustration.
       </p>
+      </PhoneFold>
     </div>
   )
 }

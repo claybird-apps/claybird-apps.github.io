@@ -1,10 +1,12 @@
 import { PhoneFrame, SheetOverview, StatCard } from '../components/ui'
 import { SmsSpaceApp } from '../components/SmsSpaceApp'
+import { useMediaQuery } from '../lib/useMediaQuery'
 
 export function SmsSpacePhone({ compact = false }: { compact?: boolean }) {
+  const desktop = useMediaQuery('(min-width: 768px)')
   return (
     <PhoneFrame width={compact ? 292 : 330} className={compact ? '' : 'md:!max-w-[304px]'} screen="smsapp-screen">
-      <SmsSpaceApp interactive height={compact ? 404 : 520} />
+      <SmsSpaceApp interactive height={compact ? 404 : desktop ? 520 : 430} />
     </PhoneFrame>
   )
 }
@@ -40,7 +42,7 @@ export function InboxSheet() {
           <SmsSpacePhone />
           <p className="mt-4 text-center text-[13px] text-muted-2">Try the tabs and filters, and tap a code to copy it. Made-up messages only.</p>
         </div>
-        <div className="grid gap-0 max-md:grid-cols-[auto_1fr] max-md:gap-x-6 md:grid-cols-2 md:gap-3">
+        <div className="hidden md:grid md:grid-cols-2 md:gap-3">
           <StatCard value="5" label="Categories, sorted on the phone" />
           <StatCard value="8" label="Notification types you can turn off one by one" tint="cobalt" />
           <StatCard value="0" label="Network calls to sort a message" tint="success" />
@@ -48,7 +50,7 @@ export function InboxSheet() {
         </div>
       </div>
       <p className="text-[13px] leading-relaxed text-muted-2">
-        Picture and group messages are fetched and sent by Android over your SIM's mobile data. SMS Space itself never goes online.
+        Picture and group messages use your SIM's mobile data. SMS Space itself never goes online.
       </p>
     </div>
   )

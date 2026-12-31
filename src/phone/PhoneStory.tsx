@@ -70,11 +70,11 @@ export function PhoneFaq() {
           <FaqRow key={item.q} {...item} open={open === i} onToggle={() => setOpen(open === i ? null : i)} />
         ))}
       </div>
-      <h3 className="mt-12 font-display text-[24px] leading-[1.15] font-semibold tracking-[-0.02em] text-ink">Something wrong, or missing?</h3>
-      <p className="mt-2 text-[17px] leading-relaxed text-muted">Tell us about a bug, a message in the wrong place or an idea. It takes less than a minute.</p>
+      <h3 className="mt-12 font-display text-[24px] leading-[1.15] font-semibold tracking-[-0.02em] text-ink">Tried SMS Space?</h3>
+      <p className="mt-2 text-[17px] leading-relaxed text-muted">Tell us about a bug, a message in the wrong place or an idea. For Wandrly or anything else, write to us.</p>
       <a href={privacy.feedbackUrl} className="mt-5 flex min-h-[54px] items-center justify-center gap-2 rounded-full bg-ink text-[17px] font-semibold text-canvas">
         <MessageSquareText className="size-5" aria-hidden />
-        Give feedback
+        SMS Space feedback
       </a>
     </section>
   )
@@ -111,8 +111,8 @@ export function PhoneFooter() {
       <p className="font-display text-[30px] leading-[1.1] font-semibold tracking-[-0.025em] text-ink">Say hello.</p>
       <p className="mt-2 text-[17px] leading-relaxed text-muted">Questions, ideas, privacy requests and grievances all reach the same desk.</p>
       <div className="mt-6 flex gap-2">
-        <a href={`mailto:${studio.email}`} className="flex min-h-[54px] min-w-0 flex-1 items-center justify-center gap-2 rounded-full bg-indigo px-3 text-[clamp(15px,4.1vw,17px)] font-semibold text-on-indigo active:bg-indigo-strong">
-          <Mail className="size-5 shrink-0" aria-hidden />
+        <a href={`mailto:${studio.email}`} className="flex min-h-[54px] min-w-0 flex-1 items-center justify-center gap-2 rounded-full bg-indigo px-3 text-[clamp(14.5px,4.1vw,17px)] font-semibold text-on-indigo active:bg-indigo-strong">
+          <Mail className="size-5 shrink-0 max-[359px]:hidden" aria-hidden />
           <span className="truncate">{studio.email}</span>
         </a>
         <button type="button" onClick={copy} aria-label={`Copy ${studio.email}`} className="grid size-[54px] shrink-0 place-items-center rounded-full border border-hairline-strong bg-card text-ink active:bg-canvas-3">
