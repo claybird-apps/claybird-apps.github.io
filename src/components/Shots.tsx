@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useReducedMotion } from 'motion/react'
-import { ChevronLeft, ChevronRight } from 'lucide-react'
+import { ChevronLeft, ChevronRight, Play } from 'lucide-react'
 import calm from '../shots/1-calm.webp'
 import otp from '../shots/2-otp.webp'
 import offline from '../shots/3-private.webp'
@@ -9,6 +9,7 @@ import scam from '../shots/5-scam.webp'
 import day from '../shots/6-day.webp'
 import languages from '../shots/7-languages.webp'
 import dark from '../shots/8-dark.webp'
+import video from '../shots/video.webp'
 
 /** The pictures SMS Space has on Google Play, in the same order. Their big words are part of the picture, so `alt` says them. */
 const SHOTS = [
@@ -24,6 +25,25 @@ const SHOTS = [
 
 const ARROW =
   'grid size-11 place-items-center rounded-full border border-hairline-strong bg-card text-ink transition-[opacity,border-color,transform] duration-200 hover:border-ink/30 active:scale-95 disabled:pointer-events-none disabled:opacity-35'
+
+/** Our own picture that opens YouTube, so the page itself asks nothing of Google until someone taps. */
+function Video({ className }: { className: string }) {
+  return (
+    <a
+      href="https://www.youtube.com/watch?v=Hrh02MvuuvI"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Watch the SMS Space video on YouTube, 30 seconds"
+      className={`group relative block overflow-hidden rounded-[22px] border border-hairline ${className}`}
+    >
+      <img src={video} alt="" width={1280} height={720} loading="lazy" decoding="async" draggable={false} className="block size-full object-cover" />
+      <span className="absolute bottom-3 left-3 inline-flex max-md:pr-3.5 items-center gap-2 rounded-full bg-white py-1.5 pl-1.5 md:pr-4 text-[14px] font-semibold text-[#0b1f4b] shadow-lg transition-transform duration-200 group-hover:scale-[1.03] group-active:scale-95">
+        <span className="grid size-8 place-items-center rounded-full bg-[#1964eb] text-white"><Play className="ml-0.5 size-4 fill-current" aria-hidden /></span>
+        <span><span className="max-md:hidden">Watch the video · </span>30 s</span>
+      </span>
+    </a>
+  )
+}
 
 /** One row of store pictures to swipe; arrows on a wider screen. */
 export function Shots({ bleed = false }: { bleed?: boolean }) {
@@ -55,6 +75,7 @@ export function Shots({ bleed = false }: { bleed?: boolean }) {
           <button type="button" className={ARROW} onClick={() => move(1)} disabled={edge.end} aria-label="More pictures"><ChevronRight className="size-5" aria-hidden /></button>
         </div>
       </div>
+      <Video className="mt-5 aspect-video w-full md:hidden" />
       <ul
         ref={track}
         onScroll={measure}
@@ -62,6 +83,8 @@ export function Shots({ bleed = false }: { bleed?: boolean }) {
         aria-label="Pictures of SMS Space"
         className={`no-scrollbar mt-5 flex snap-x snap-proximity gap-3 overflow-x-auto rounded-[22px] pb-1 md:gap-4 ${bleed ? '-mx-5 scroll-px-5 rounded-none px-5' : ''}`}
       >
+        {/* As tall as the pictures beside it. */}
+        <li className="hidden shrink-0 snap-start md:block"><Video className="aspect-video h-[370px]" /></li>
         {SHOTS.map((s) => (
           <li key={s.src} className="w-[62vw] max-w-[250px] shrink-0 snap-start md:w-[208px]">
             <img src={s.src} alt={s.alt} width={648} height={1152} loading="lazy" decoding="async" draggable={false} className="block aspect-[9/16] w-full rounded-[22px] border border-hairline object-cover" />
