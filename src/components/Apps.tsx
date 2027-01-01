@@ -20,6 +20,7 @@ import {
 } from 'lucide-react'
 import { SectionHeading } from './ui'
 import { AppIcon } from './AppIcon'
+import { RoundAppIcon } from './RoundAppIcon'
 import { Shots } from './Shots'
 import { FramedIcon } from './FramedIcon'
 import { BentoCard, CardDeck } from './CardDeck'
@@ -77,7 +78,7 @@ function AppSwitcher({ value, onChange, panelId }: { value: AppId; onChange: (id
               aria-controls={panelId}
               tabIndex={active ? 0 : -1}
               onClick={() => onChange(id)}
-              className={`relative inline-flex items-center gap-2 rounded-full py-2 pr-4 pl-2 text-[14px] font-semibold transition-[color,transform] duration-200 active:scale-[0.97] ${
+              className={`relative inline-flex items-center gap-2 rounded-full py-1 pr-4 pl-1 text-[14px] font-semibold transition-[color,transform] duration-200 active:scale-[0.97] ${
                 active ? 'text-white' : 'text-muted hover:text-ink'
               }`}
             >
@@ -89,7 +90,7 @@ function AppSwitcher({ value, onChange, panelId }: { value: AppId; onChange: (id
                   aria-hidden
                 />
               )}
-              <AppIcon id={id} className={`relative size-6 ${active ? 'ring-[1.5px] ring-white/80' : ''}`} />
+              <RoundAppIcon id={id} active={active} className="size-8" />
               <span className="relative">{app.name}</span>
             </button>
           )

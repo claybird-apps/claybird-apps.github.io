@@ -2,6 +2,7 @@ import { useId, useState, type ReactNode } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { ArrowRight, ArrowUpRight, Check, Globe, KeyRound, Layers, MessageSquareText, PersonStanding, ReceiptText, ShieldAlert, Tag, User, Wallet, X, type LucideIcon } from 'lucide-react'
 import { AppIcon } from '../components/AppIcon'
+import { RoundAppIcon } from '../components/RoundAppIcon'
 import { FLOW } from '../components/Apps'
 import { PaymentsPage } from '../components/PaymentsPage'
 import { Shots } from '../components/Shots'
@@ -246,11 +247,11 @@ export function PhoneApps({ onOpen }: { onOpen: (id: SheetId) => void }) {
                   setApp(other)
                   document.getElementById(`tab-${other}`)?.focus()
                 }}
-                className={`relative flex min-h-12 items-center justify-center gap-2 rounded-full text-[16px] font-semibold ${active ? 'text-white' : 'text-muted'}`}
+                className={`relative flex min-h-12 items-center gap-1 rounded-full p-1.5 pr-3.5 text-[16px] max-[359px]:pr-2.5 max-[359px]:text-[14.5px] font-semibold ${active ? 'text-white' : 'text-muted'}`}
               >
                 {active && <motion.span layoutId={pill} className={`absolute inset-0 rounded-full ${FILL[id]}`} transition={reduced ? { duration: 0 } : { duration: 0.32, ease: EASE }} aria-hidden />}
-                <AppIcon id={id} className={`relative size-7 ${active ? 'ring-[1.5px] ring-white/80' : ''}`} />
-                <span className="relative">{apps[id].name}</span>
+                <RoundAppIcon id={id} active={active} className="size-9" />
+                <span className="relative flex-1 text-center whitespace-nowrap">{apps[id].name}</span>
               </button>
             )
           })}

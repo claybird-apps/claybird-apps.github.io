@@ -1,10 +1,9 @@
-import { useEffect, useId, useRef, useState, type ReactNode } from 'react'
-import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from 'motion/react'
-import { ArrowDown, ArrowUpRight, Package, Plus } from 'lucide-react'
+import { useId, useRef, useState, type ReactNode } from 'react'
+import { AnimatePresence, motion, useAnimationFrame, useMotionValue, useReducedMotion, useScroll, useTransform } from 'motion/react'
+import { ArrowDown, ArrowUpRight, Package } from 'lucide-react'
 import { Threads } from './Threads'
 import { HeroStage } from './HeroStage'
-import { SmsSpaceIcon } from './ui'
-import { WandrlyIcon } from './WandrlyIcon'
+import { RoundAppIcon } from './RoundAppIcon'
 import { ROADMAP_SLOT, STUDIO_APPS, apps, studio, type AppId } from '../data/studio'
 import { selectApp } from '../lib/appTab'
 import { EASE } from '../lib/motion'
@@ -29,12 +28,6 @@ const SLIDES: Slide[] = [
   { id: ROADMAP_SLOT.id, pill: ROADMAP_SLOT.name, word: ROADMAP_SLOT.heroWord, ...TONES.indigo },
 ]
 const CYCLE_MS = 5200
-
-function PillGlyph({ id, active }: { id: string; active: boolean }) {
-  if (id === 'sms-space') return <SmsSpaceIcon className={`size-5 !rounded-[6px] ${active ? 'ring-[1.5px] ring-white/80' : ''}`} />
-  if (id === 'wandrly') return <WandrlyIcon className={`size-5 !rounded-[6px] ${active ? 'ring-[1.5px] ring-white/80' : ''}`} />
-  return <Plus className="size-3.5" aria-hidden />
-}
 
 const PRIMARY =
   'group inline-flex items-center gap-2 rounded-full px-5 py-3 text-[15px] font-semibold text-white transition-[background-color,transform] duration-200 active:scale-[0.97]'
@@ -96,8 +89,8 @@ export function Hero() {
   const [picked, setPicked] = useState(false)
   const slide = SLIDES[index]
 
-  // The showcase moves on by itself, with nothing on screen that counts. Hovering or focusing holds it, a click stops it for
-  // good, and reduced motion turns it off.
+  // The showcase moves on by itself, and the ring round the chosen icon fills up to that moment. Hovering or focusing holds
+  // both, a click stops them for good, and reduced motion turns them off.
   const holds = useRef(new Set<string>())
   const heldRef = useRef(false)
   const hold = (key: string, on: boolean) => {
@@ -107,13 +100,15 @@ export function Hero() {
   }
   const cycling = !reduced && !picked
 
-  useEffect(() => {
-    if (!cycling) return
-    const timer = window.setInterval(() => {
-      if (!heldRef.current && !document.hidden) setIndex((i) => (i + 1) % SLIDES.length)
-    }, CYCLE_MS)
-    return () => window.clearInterval(timer)
-  }, [cycling])
+  // One clock for the ring and the change, so that they always agree.
+  const progress = useMotionValue(0)
+  useAnimationFrame((_, delta) => {
+    if (!cycling || heldRef.current) return
+    // Coming back to the tab is one very long frame: it must not skip an app.
+    const next = progress.get() + Math.min(delta, 600) / CYCLE_MS
+    progress.set(next >= 1 ? 0 : next)
+    if (next >= 1) setIndex((i) => (i + 1) % SLIDES.length)
+  })
 
   const holdProps = (key: string) => ({
     onPointerEnter: (e: React.PointerEvent) => e.pointerType !== 'touch' && hold(key, true),
@@ -195,7 +190,7 @@ export function Hero() {
                   type="button"
                   aria-pressed={active}
                   onClick={() => pick(i)}
-                  className={`relative inline-flex items-center gap-1.5 rounded-full px-2 py-1.5 text-[13px] min-[380px]:px-2.5 font-semibold whitespace-nowrap sm:px-3.5 transition-[color,transform] duration-200 active:scale-[0.97] ${
+                  className={`relative inline-flex items-center gap-1.5 rounded-full py-1 pr-2.5 pl-1 text-[13px] font-semibold whitespace-nowrap sm:pr-3.5 transition-[color,transform] duration-200 active:scale-[0.97] ${
                     active ? 'text-white' : 'text-muted hover:text-ink'
                   }`}
                 >
@@ -208,9 +203,7 @@ export function Hero() {
                     >
                     </motion.span>
                   )}
-                  <span className="relative grid size-5 place-items-center">
-                    <PillGlyph id={s.id} active={active} />
-                  </span>
+                  <RoundAppIcon id={s.id} active={active} progress={cycling ? progress : undefined} />
                   <span className="relative">{s.pill}</span>
                 </button>
               )
