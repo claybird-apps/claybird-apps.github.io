@@ -59,6 +59,7 @@ export function SpendDonut({
               style={{ transition: 'opacity 200ms cubic-bezier(0.22,1,0.36,1), stroke-width 200ms cubic-bezier(0.22,1,0.36,1)', cursor: interactive ? 'pointer' : undefined }}
               onMouseEnter={interactive ? () => setActive(arc.id) : undefined}
               onMouseLeave={interactive ? () => setActive(null) : undefined}
+              data-own-tap={interactive ? '' : undefined}
               onClick={interactive ? () => setActive((prev) => (prev === arc.id ? null : arc.id)) : undefined}
             />
           ))}

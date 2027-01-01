@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, type ReactNode } from 'react'
-import { AnimatePresence, motion, useDragControls, useReducedMotion, type PanInfo } from 'motion/react'
+import { AnimatePresence, motion, useDragControls, useIsPresent, useReducedMotion, type PanInfo } from 'motion/react'
 import { ArrowRight, X } from 'lucide-react'
 import { useMediaQuery } from '../lib/useMediaQuery'
 import { OverlayScrollbar } from './OverlayScrollbar'
@@ -22,6 +22,12 @@ interface SheetProps {
 
 const FOCUSABLE =
   'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+
+/** Everything of an open sheet. While it slides away it lets taps through, so the next card opens at once. */
+function Layer({ children }: { children: ReactNode }) {
+  const present = useIsPresent()
+  return <div className={`fixed inset-0 z-[60] ${present ? '' : 'pointer-events-none **:pointer-events-none'}`}>{children}</div>
+}
 
 /**
  * Bottom sheet. On screens 768px and wider it rises as a centred, rounded panel; below that it is a
@@ -100,7 +106,7 @@ export function Sheet({ open, onClose, title, short, next, icon, tone = 'indigo'
   return (
     <AnimatePresence>
       {open && (
-        <div className="fixed inset-0 z-[60]" key="sheet-root">
+        <Layer key="sheet-root">
           <motion.div
             className="absolute inset-0 bg-[var(--scrim)]"
             initial={{ opacity: 0 }}
@@ -186,7 +192,7 @@ export function Sheet({ open, onClose, title, short, next, icon, tone = 'indigo'
               )}
             </motion.div>
           </div>
-        </div>
+        </Layer>
       )}
     </AnimatePresence>
   )
