@@ -117,7 +117,7 @@ export const RIDERS: { id: Person['id']; state: 'sharing' | 'waiting' | 'off'; k
 
 /** Places near Panjim from OpenStreetMap, as the demo's route ideas show them. OSM has no ratings, so none are claimed. */
 export const NEARBY = [
-  { name: 'Fort Aguada', kind: 'Fort', where: 'Candolim', note: 'Heritage site with a Wikipedia page' },
+  { name: 'Fort Aguada', kind: 'Fort', where: 'Candolim', note: 'Heritage site above the bay' },
   { name: 'Viva Panjim', kind: 'Goan restaurant', where: 'Fontainhas', note: 'Open 12 to 3 and 7 to 11' },
   { name: 'Panjim Inn', kind: 'Guest house', where: 'Fontainhas', note: 'Heritage stay in the old quarter' },
 ] as const

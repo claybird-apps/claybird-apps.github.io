@@ -180,6 +180,8 @@
 }
 
 /* The strip behind the status bar is the app's header. */
+.smsapp { --app-debit: #b91c1c; }
+.dark .smsapp { --app-debit: #ff8a80; }
 .smsapp-screen { background: #ffffff; }
 .dark .smsapp-screen { background: #1b2230; }
 
@@ -659,5 +661,18 @@ body {
   }
   .tile-row::before {
     display: none;
+  }
+}
+
+/* The narrowest phones: the app's screen is drawn a little smaller instead of losing its words. */
+@media (max-width: 359px) {
+  .smsapp:not(.message-large, .finance-large) {
+    zoom: 0.86;
+  }
+  .message-large {
+    zoom: 1.08;
+  }
+  .finance-large {
+    zoom: 1.08;
   }
 }

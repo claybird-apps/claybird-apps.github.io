@@ -27,7 +27,7 @@
 | | |
 | :--- | :--- |
 | **Smart Inbox and OTPs** | Sorts SMS into Personal, OTP, Finance, Offers and Services (Bills, Subscriptions, Travel, Bookings, Orders, Govt and Account). OTPs copy in one tap and are marked sensitive, so keyboards and clipboard previews hide them. |
-| **Offline finance** | Bank SMS become a monthly ledger with categories, a budget and Auto-Pays. Export a PDF report, a 3-sheet Excel workbook or CSV. |
+| **Offline finance** | Bank SMS become a monthly ledger with categories, a budget and Auto-Pays. Filter payments by any combination. Export a PDF report (with a password if you like), a 3-sheet Excel workbook or CSV. |
 | **Sender ID guide and Scam Guard** | Explains who a business SMS is from, and warns about likely scams and risky links. |
 | **A full SMS app** | Picture and group messages (through Android's own MMS service), scheduled sending, reminders and search. |
 | **Hidden Vault and App Lock** | Private threads behind your fingerprint or screen lock. |
@@ -46,7 +46,7 @@ This repository holds only the Claybird website, legal pages and release downloa
 
 | Path | What it is |
 | :--- | :--- |
-| `src/` | The studio site (Vite, React, TypeScript, Tailwind CSS, Motion). App names, links and statuses live in `src/data/studio.ts`. |
+| `src/` | The studio site. App names, links and statuses live in `src/data/studio.ts`. |
 | `sms-space/privacy.html` | The SMS Space Privacy Policy. Plain static HTML, readable without JavaScript. |
 | `sms-space/feedback.html` | The feedback form, with an email way out if it can't send. |
 | `brand/` | Official Claybird logo files and self-hosted fonts (SIL Open Font License). |

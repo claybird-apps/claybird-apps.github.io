@@ -169,13 +169,13 @@ export function TripDays({ compact = false, start = 3 }: { compact?: boolean; st
                   </span>
                   <div className="min-w-0 flex-1">
                     <p className="flex items-baseline justify-between gap-2 text-[16px] md:text-[13.5px]">
-                      <span className="truncate font-medium text-ink">{s.name}</span>
+                      <span className="font-medium text-ink md:truncate">{s.name}</span>
                       <span className="shrink-0 font-mono text-[11px] text-muted-2">{s.time}</span>
                     </p>
                     {(!compact || i === 0) && (s.note || by) && (
-                      <p className="mt-0.5 flex items-center gap-1.5 truncate text-[14px] text-muted md:text-[12px]">
+                      <p className="mt-0.5 flex items-center gap-1.5 text-[14px] md:truncate text-muted md:text-[12px]">
                         {by && <Face who={by} className="size-4 text-[8px]" />}
-                        <span className="truncate">{s.note ?? `Added by ${by?.short}`}</span>
+                        <span className="md:truncate">{s.note ?? `Added by ${by?.short}`}</span>
                       </p>
                     )}
                   </div>
@@ -250,7 +250,7 @@ export function ConvoyBoard({ compact = false }: { compact?: boolean }) {
               >
                 {r.state === 'sharing' ? 'Sharing' : r.state === 'waiting' ? 'Waiting for position' : 'Not sharing'}
               </span>
-              {r.status && <span className="ml-auto truncate text-[13px] text-ink-2 md:text-[12px]">{r.status}</span>}
+              {r.status && <span className="ml-auto text-right text-[13px] leading-snug text-ink-2 md:truncate md:text-[12px]">{r.status}</span>}
             </li>
           )
         })}
@@ -312,7 +312,7 @@ export function SettleUp({ compact = false }: { compact?: boolean }) {
               </span>
               <span className="min-w-0 flex-1">
                 <span className={`block font-display text-[19px] leading-tight font-semibold text-ink tabular md:text-[16px] ${settled ? 'line-through decoration-1' : ''}`}>{inr(p.amount)}</span>
-                <span className="block truncate text-[14px] text-muted md:text-[11.5px]">
+                <span className="block text-[14px] leading-snug text-muted md:truncate md:text-[11.5px]">
                   {from.short} {p.from === 'you' ? 'pay' : 'pays'} {to.short}
                 </span>
               </span>
@@ -441,14 +441,14 @@ export function AiPlanner({ compact = false }: { compact?: boolean }) {
       </div>
       <div className={`mt-3 flex-1 rounded-xl border border-hairline bg-card px-3.5 py-3 ${compact ? 'md:min-h-[132px]' : 'min-h-[160px]'}`} aria-live="polite">
         <Swap k={ask}>
-          <p className="text-[10.5px] font-semibold tracking-[0.08em] text-muted-2 uppercase">{ask === 'near' ? 'From OpenStreetMap' : 'Sample plan'}</p>
+          <p className="text-[10.5px] font-semibold tracking-[0.08em] text-muted-2 uppercase">{ask === 'near' ? '© OpenStreetMap' : 'Sample plan'}</p>
           <ul className="mt-2 space-y-2">
             {current.lines.map(([when, what, note]) => (
               <li key={what} className="grid gap-x-2 text-[16px] md:grid-cols-[88px_1fr] md:text-[12.5px]">
                 <span className="font-mono text-[13px] text-muted-2 md:text-[11px]">{when}</span>
                 <span className="min-w-0">
                   <span className="block font-medium text-ink">{what}</span>
-                  <span className="block truncate text-[14px] text-muted md:text-[11.5px]">{note}</span>
+                  <span className="block text-[14px] text-muted md:truncate md:text-[11.5px]">{note}</span>
                 </span>
               </li>
             ))}

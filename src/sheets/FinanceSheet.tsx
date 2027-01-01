@@ -1,8 +1,10 @@
 import { useId, useMemo, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { EASE } from '../lib/motion'
-import { FileSpreadsheet, FileText, Lock } from 'lucide-react'
+import { FileSpreadsheet, FileText, Lock, LockKeyhole } from 'lucide-react'
 import { SheetOverview, StatCard } from '../components/ui'
+import { PaymentsPage } from '../components/PaymentsPage'
+import { PhoneFold } from '../phone/PhoneFold'
 import { RECEIVED, SPENT as TOTAL, formatInr, spendCategories, transactions } from '../data/demo'
 
 /** The file name the app gives an export of this month. */
@@ -210,9 +212,56 @@ export function ExportFormats() {
 }
 type SheetTab = 'Dashboard' | 'Category Summary' | 'Transactions'
 
+/** A PDF with its own password: shut until it is typed, in any PDF app. */
+function PdfWithPassword() {
+  const [locked, setLocked] = useState(false)
+  const reduced = useReducedMotion()
+  return (
+    <>
+      <div className="relative">
+        <div className={`transition-[filter,opacity] duration-300 ${locked ? 'opacity-60 blur-[7px]' : ''}`} aria-hidden={locked}>
+          <PdfPreview />
+        </div>
+        <AnimatePresence>
+          {locked && (
+            <motion.div
+              initial={reduced ? { opacity: 0 } : { opacity: 0, scale: 0.94 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.24, ease: EASE }}
+              className="absolute inset-0 grid place-items-center"
+            >
+              <div className="w-[min(260px,86%)] rounded-2xl border border-[#E2E8F0] bg-white p-5 text-center text-[#0F172A] shadow-float">
+                <LockKeyhole className="mx-auto size-6 text-[#1659D1]" aria-hidden />
+                <p className="mt-2 font-display text-[17px] font-semibold">This PDF has a password</p>
+                <p className="mt-1 text-[13px] leading-snug text-[#475569]">It opens only for someone who knows it. SMS Space does not keep it.</p>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>
+      <button
+        type="button"
+        role="switch"
+        aria-checked={locked}
+        onClick={() => setLocked(!locked)}
+        className="mt-3 flex min-h-12 w-full items-center justify-between gap-4 rounded-2xl border border-hairline bg-card px-4 py-2.5 text-left"
+      >
+        <span>
+          <span className="block text-[16px] font-semibold text-ink md:text-[14px]">Password on the PDF</span>
+          <span className="block text-[14px] text-muted md:text-[12.5px]">Optional, and yours to choose</span>
+        </span>
+        <span className={`relative h-6 w-10 shrink-0 rounded-full transition-colors duration-200 ${locked ? 'bg-cobalt' : 'bg-hairline-strong'}`} aria-hidden>
+          <span className={`absolute top-0.5 left-0.5 size-5 rounded-full bg-white shadow-sm transition-transform duration-200 ${locked ? 'translate-x-4' : ''}`} />
+        </span>
+      </button>
+    </>
+  )
+}
+
 function PdfPreview() {
   return (
-    <div className="rounded-2xl border border-hairline bg-white p-5 text-[#0F172A] shadow-card">
+    <div className="rounded-2xl border border-hairline bg-white p-5 text-[#0F172A] shadow-card max-[359px]:p-4">
       <div className="flex items-start justify-between border-b border-[#E2E8F0] pb-3">
         <div>
           <p className="font-display text-base font-semibold">Finance report</p>
@@ -220,11 +269,11 @@ function PdfPreview() {
         </div>
         <span className="rounded-md bg-[#E6EFFF] px-2 py-0.5 font-mono text-[10px] text-[#1659D1]">PDF</span>
       </div>
-      <div className="mt-4 grid grid-cols-[auto_1fr] items-center gap-5">
+      <div className="mt-4 grid grid-cols-[auto_minmax(0,1fr)] items-center gap-5 max-[359px]:grid-cols-1 max-[359px]:justify-items-center max-[359px]:gap-4">
         <div className="[--canvas-3:#EEF1F8] [--ink:#0A2540] [--muted-2:#566478]">
           <SpendDonut size={120} interactive={false} />
         </div>
-        <ul className="space-y-1.5 text-[11px]">
+        <ul className="w-full space-y-1.5 text-[11px] max-[359px]:text-[13px]">
           {spendCategories.map((c) => (
             <li key={c.id} className="flex items-center justify-between gap-3">
               <span className="flex items-center gap-1.5">
@@ -361,13 +410,20 @@ export function FinanceSheet() {
           'Categories, merchants and monthly totals are worked out on your phone.',
           'Set a monthly budget, name your own categories and see each Auto-Pay before it is charged.',
           'PDF and Excel files are made on the phone too. Nothing is uploaded to build them.',
-          'Exports are plain files you choose to save or share, so they are not encrypted. App Lock asks first if it is on.',
+          'Combine any filters on your payments: type, category, who, date and amount. The sum follows, and your last combinations stay one tap away.',
+          'You can put a password on a PDF. Excel, CSV and a PDF without one are plain files. App Lock asks first if it is on.',
           'Optional payment alerts catch small payments that banks may stop texting about.',
         ]}
       />
       <div className="grid gap-4 md:gap-6 lg:grid-cols-[0.9fr_1.1fr]">
-        <div className="stage lumen rounded-3xl border border-hairline p-3 md:p-7">
+        <div className="stage lumen rounded-3xl border border-hairline p-3 max-md:hidden md:p-7">
           <SpendDonut />
+          <div className="smsapp mt-6 rounded-3xl border border-hairline px-4 pt-3 pb-4">
+            <p className="font-display text-[17px] font-semibold">All payments</p>
+            <div className="no-scrollbar -mx-2 h-[290px] overflow-y-auto px-2" tabIndex={0} role="region" aria-label="Sample payments">
+              <PaymentsPage />
+            </div>
+          </div>
         </div>
         <div className="stage lumen rounded-3xl border border-hairline p-3 md:p-7">
           <div className="mb-4 inline-flex rounded-xl border border-hairline bg-card p-1" role="tablist" aria-label="Export format">
@@ -400,9 +456,10 @@ export function FinanceSheet() {
               </button>
             ))}
           </div>
-          {view === 'pdf' ? <PdfPreview /> : <ExcelPreview />}
+          {view === 'pdf' ? <PdfWithPassword /> : <ExcelPreview />}
         </div>
       </div>
+      <PhoneFold label="Small UPI payments and files">
       <div className="grid gap-3 md:grid-cols-[1.4fr_1fr_1fr]">
         <div className="rounded-2xl border border-hairline bg-card p-5">
           <p className="flex items-center gap-2 font-display text-[19px] max-md:flex-wrap font-semibold text-ink md:text-base">
@@ -424,6 +481,7 @@ export function FinanceSheet() {
           </p>
         </div>
       </div>
+      </PhoneFold>
     </div>
   )
 }

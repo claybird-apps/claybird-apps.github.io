@@ -2,7 +2,10 @@ import { useId, useState, type ReactNode } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { ArrowRight, ArrowUpRight, Check, Globe, KeyRound, Layers, MessageSquareText, PersonStanding, ReceiptText, ShieldAlert, Tag, User, Wallet, X, type LucideIcon } from 'lucide-react'
 import { AppIcon } from '../components/AppIcon'
+import { RoundAppIcon } from '../components/RoundAppIcon'
 import { FLOW } from '../components/Apps'
+import { PaymentsPage } from '../components/PaymentsPage'
+import { Shots } from '../components/Shots'
 import { FinancePage, MessageCard } from '../components/SmsSpaceApp'
 import { inboxMessages, serviceMessages, type DemoMessage } from '../data/demo'
 import { APP_IDS, ROADMAP_SLOT, apps, privacy, studio, type AppId } from '../data/studio'
@@ -101,15 +104,15 @@ function Permissions() {
   return (
     <ul className="divide-y divide-hairline overflow-hidden rounded-[28px] border border-hairline bg-card">
       {ASKS.map(({ icon: Icon, label, asks, note }) => (
-        <li key={label} className="flex min-h-[74px] items-center gap-4 px-4">
+        <li key={label} className="flex min-h-[74px] items-center gap-4 px-4 py-3.5 max-[359px]:gap-3">
           <span className="grid size-11 shrink-0 place-items-center rounded-full bg-canvas-2 text-ink-2" aria-hidden>
             <Icon className="size-5" />
           </span>
           <span className="min-w-0 flex-1">
-            <span className="block text-[17px] font-semibold text-ink">{label}</span>
-            <span className="block text-[14px] text-muted">{note}</span>
+            <span className="block text-[17px] leading-snug font-semibold text-ink">{label}</span>
+            <span className="mt-0.5 block text-[14px] leading-snug text-muted">{note}</span>
           </span>
-          <span className={`grid size-8 place-items-center rounded-full ${asks ? 'bg-cobalt-soft text-cobalt-text' : 'bg-success-soft text-success'}`} aria-hidden>
+          <span className={`grid size-8 shrink-0 place-items-center rounded-full ${asks ? 'bg-cobalt-soft text-cobalt-text' : 'bg-success-soft text-success'}`} aria-hidden>
             {asks ? <Check className="size-4" strokeWidth={2.6} /> : <X className="size-4" strokeWidth={2.6} />}
           </span>
         </li>
@@ -139,13 +142,23 @@ function Sms({ open }: { open: (id: SheetId) => void }) {
           <a href={privacy.feedbackUrl} className="inline-flex min-h-12 items-center">Feedback</a>
         </p>
       </Intro>
+      <div className="pt-12">
+        <Shots bleed />
+      </div>
       <Feature title="Every SMS in its place" body="People, codes, money, bills and offers, sorted on your phone. Tap a kind, then copy the code." more="See the inbox" onMore={() => open('inbox')}>
         <Sorter />
       </Feature>
-      <Feature title="See where your money goes" body="Bank messages become a monthly picture with a budget. Save it as PDF, Excel or CSV." more="See Finance" onMore={() => open('finance')}>
+      <Feature title="See where your money goes" body="Bank messages become a monthly picture with a budget. Save it as PDF, Excel or CSV, with a password on the PDF if you like." more="See Finance" onMore={() => open('finance')}>
         <div className="stage rounded-[28px] border border-hairline px-3 pt-1 pb-3">
           <div className="smsapp finance-large !bg-transparent">
             <FinancePage />
+          </div>
+        </div>
+      </Feature>
+      <Feature title="Find any payment" body="Combine type, category and name. The sum follows, and the filters you use come back with one tap." more="See Finance" onMore={() => open('finance')}>
+        <div className="stage overflow-hidden rounded-[28px] border border-hairline px-0.5 pt-1">
+          <div className="smsapp finance-large no-scrollbar h-[330px] overflow-y-auto !bg-transparent px-2.5" tabIndex={0} role="region" aria-label="Sample payments">
+            <PaymentsPage />
           </div>
         </div>
       </Feature>
@@ -234,11 +247,11 @@ export function PhoneApps({ onOpen }: { onOpen: (id: SheetId) => void }) {
                   setApp(other)
                   document.getElementById(`tab-${other}`)?.focus()
                 }}
-                className={`relative flex min-h-12 items-center justify-center gap-2 rounded-full text-[16px] font-semibold ${active ? 'text-white' : 'text-muted'}`}
+                className={`relative flex min-h-12 items-center gap-1 rounded-full p-1.5 pr-3.5 text-[16px] max-[359px]:pr-2.5 max-[359px]:text-[14.5px] font-semibold ${active ? 'text-white' : 'text-muted'}`}
               >
                 {active && <motion.span layoutId={pill} className={`absolute inset-0 rounded-full ${FILL[id]}`} transition={reduced ? { duration: 0 } : { duration: 0.32, ease: EASE }} aria-hidden />}
-                <AppIcon id={id} className={`relative size-7 ${active ? 'ring-[1.5px] ring-white/80' : ''}`} />
-                <span className="relative">{apps[id].name}</span>
+                <RoundAppIcon id={id} active={active} className="size-9" />
+                <span className="relative flex-1 text-center whitespace-nowrap">{apps[id].name}</span>
               </button>
             )
           })}

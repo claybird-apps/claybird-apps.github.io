@@ -3,6 +3,7 @@ import { ArrowUpRight, Bell, Camera, Coins, KeyRound, ListChecks, Map, MapPinned
 import { SheetOverview, StatCard } from '../../components/ui'
 import { AndroidFrame, WandrlyTrip } from '../../components/Device'
 import { FramedIcon } from '../../components/FramedIcon'
+import { PhoneFold } from '../../phone/PhoneFold'
 import { WandrlyIcon } from '../../components/WandrlyIcon'
 import { apps, statusLabel } from '../../data/studio'
 import { NEARBY, SPENT, inr } from '../../data/wandrly'
@@ -30,12 +31,12 @@ function Tiles({ items }: { items: { icon: LucideIcon; title: string; body: stri
 /** The closing strip on every Wandrly sheet: open the real app, and a plain note on what the screens show. */
 function OpenWandrly({ children }: { children?: ReactNode }) {
   return (
-    <div className="stage-emerald lumen flex flex-col gap-4 rounded-3xl border border-hairline p-6 md:flex-row md:items-center md:justify-between md:p-7" data-tone="emerald">
-      <div className="flex items-start gap-4">
+    <div className="gap-4 max-md:contents stage-emerald lumen md:flex md:rounded-3xl md:border md:border-hairline md:items-center md:justify-between md:p-7" data-tone="emerald">
+      <div className="flex items-start gap-4 max-md:hidden">
         <WandrlyIcon className="size-12" />
         <div>
           <p className="font-display text-lg font-semibold tracking-tight text-ink">Wandrly is a live web app.</p>
-          <p className="mt-1 max-w-xl text-[14px] leading-relaxed text-muted">
+          <p className="mt-1 max-w-xl text-[14px] leading-relaxed text-muted max-md:hidden">
             {children ?? 'Sign in with Google and start a trip. The Android app is in progress. The screens here use the demo trip’s sample data.'}
           </p>
         </div>
@@ -45,7 +46,7 @@ function OpenWandrly({ children }: { children?: ReactNode }) {
           href={wandrly.webUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="group inline-flex shrink-0 items-center gap-2 self-start rounded-full bg-emerald px-5 py-3 text-[15px] font-semibold text-white transition-[background-color,transform] duration-200 hover:bg-emerald-strong active:scale-[0.97] md:self-auto"
+          className="group inline-flex shrink-0 items-center gap-2 self-start rounded-full bg-emerald px-5 py-3 text-[15px] max-md:order-5 max-md:min-h-[54px] max-md:w-full max-md:justify-center max-md:text-[17px] font-semibold text-white transition-[background-color,transform] duration-200 hover:bg-emerald-strong active:scale-[0.97] md:self-auto"
         >
           Open Wandrly
           <ArrowUpRight className="size-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden />
@@ -71,20 +72,21 @@ export function WandrlyPlanSheet() {
           </p>
         }
         highlights={[
-          'Invite people with a link or a code; admins manage roles, and a trip always keeps one admin.',
+          'Invite people with a link or a code; admins choose who can do what.',
           'A day-by-day itinerary anyone can add stops to.',
           'A cost planner for fuel, tolls, food and stay.',
           'Polls, a shared packing list, trip chat and a journal.',
         ]}
       />
       <div className="grid gap-6 md:grid-cols-[0.85fr_1.15fr] md:items-stretch">
-        <div className="stage-emerald lumen grid place-items-center rounded-3xl border border-hairline p-5 md:p-8" data-tone="emerald">
+        <div className="stage-emerald lumen grid place-items-center rounded-3xl border border-hairline p-5 max-md:hidden md:p-8" data-tone="emerald">
           <AndroidFrame width={280}>
             <WandrlyTrip />
           </AndroidFrame>
         </div>
         <TripDays start={2} />
       </div>
+      <PhoneFold label="Polls, packing and more">
       <div className="grid gap-6 md:grid-cols-2">
         <TripPoll />
         <PackingList />
@@ -96,6 +98,7 @@ export function WandrlyPlanSheet() {
           { icon: ListChecks, title: 'Afterwards', body: 'A trip memory and replay, and a PDF summary of the whole trip.' },
         ]}
       />
+      </PhoneFold>
       <OpenWandrly />
     </div>
   )
@@ -123,19 +126,21 @@ export function WandrlyConvoySheet() {
       />
       <div className="grid gap-6 md:grid-cols-[1.15fr_0.85fr] md:items-stretch">
         <ConvoyBoard />
-        <div className="grid gap-0 max-md:grid-cols-[auto_1fr] max-md:gap-x-6 md:gap-3">
+        <div className="hidden gap-0 md:grid md:gap-3">
           <StatCard value="148 km" label="Today’s route in the demo, Goa to Gokarna" tint="emerald" />
           <StatCard value="2 of 4" label="People sharing their position" tint="cobalt" />
           <StatCard value="7" label="One-tap statuses for the convoy" tint="amber" />
         </div>
       </div>
+      <PhoneFold label="Route, asking and alerts">
       <Tiles
         items={[
-          { icon: Map, title: 'Today’s route', body: 'The line joins the day’s stops, with road length where the phone knows it.' },
+          { icon: Map, title: 'Today’s route', body: 'The day’s stops on one line, so everyone sees what is ahead.' },
           { icon: Users, title: 'Ask to share', body: 'See who isn’t sharing and ask them with one tap.' },
           { icon: Bell, title: 'Alerts', body: 'Turn on alerts once sharing is on, so the group hears about a stop.' },
         ]}
       />
+      </PhoneFold>
       <OpenWandrly />
     </div>
   )
@@ -150,21 +155,22 @@ export function WandrlySplitSheet() {
         title="One shared expense list, settled in a few payments."
         body={
           <p>
-            Everyone adds what they paid to one list. Wandrly works out the balances and the fewest payments that settle
-            them, and anyone can mark a payment settled when it's done.
+            Everyone adds what they paid to one list. Wandrly shows who owes whom in the
+            fewest payments, and anyone can mark one settled.
           </p>
         }
         highlights={[
           'Uneven splits: share a bill between only the people it was for.',
           '14 currencies; a bill paid in dollars is converted to the trip’s rupees.',
           'Paste a bank or UPI message, scan a receipt, or say it out loud.',
-          'Entries made without a connection are queued and sent later.',
+          'Add an expense without a connection; the group sees it once you are back online.',
         ]}
       />
       <div className="grid gap-6 md:grid-cols-[1.15fr_0.85fr] md:items-stretch">
         <SettleUp />
         <PasteToAdd />
       </div>
+      <PhoneFold label="Receipts, voice and numbers">
       <div className="grid gap-0 max-md:grid-cols-[auto_1fr] max-md:gap-x-6 md:grid-cols-4 md:gap-3">
         <StatCard value={inr(SPENT)} label="Spent on the demo trip" tint="emerald" />
         <StatCard value="9" label="Expenses, one paid in dollars" />
@@ -173,11 +179,12 @@ export function WandrlySplitSheet() {
       </div>
       <Tiles
         items={[
-          { icon: Receipt, title: 'Scan receipts', body: 'The receipt is read on the phone; the reader needs a connection once, then works offline.' },
+          { icon: Receipt, title: 'Scan receipts', body: 'Take a picture of a receipt, check the amount and save.' },
           { icon: Mic, title: 'Say it', body: 'Add an expense by voice when your hands are full.' },
           { icon: Scale, title: 'Who pays whom', body: 'Balances first, then the payments that settle them.' },
         ]}
       />
+      </PhoneFold>
       <OpenWandrly />
     </div>
   )
@@ -192,14 +199,14 @@ export function WandrlyIdeasSheet() {
         title="Plan with AI, and find real places on the way."
         body={
           <p>
-            The AI trip planner knows your route, dates, vehicle and group, and drafts days, drives and stays when you
-            ask. Route ideas come from OpenStreetMap: real places near your stops, with no invented ratings.
+            Ask for a day, a drive or a stay and get a plan that fits your trip. Route ideas are real places near your
+            stops.
           </p>
         }
         highlights={[
           'Nothing goes to the AI until you press Send.',
           'A daily allowance of AI uses, shown before you send.',
-          'Places near each stop from OpenStreetMap: food, stays and sights.',
+          'Places near each stop: food, stays and sights.',
           'Weather along the route, and hotel and food suggestions.',
         ]}
       />
@@ -208,7 +215,7 @@ export function WandrlyIdeasSheet() {
         <div className="glass flex flex-col rounded-2xl border border-hairline p-5 md:p-6">
           <p className="flex items-center gap-2 text-[11px] font-semibold tracking-[0.08em] text-muted-2 uppercase">
             <MapPinned className="size-3.5 text-emerald-text" aria-hidden />
-            Near Panjim · OpenStreetMap
+            Near Panjim · © OpenStreetMap
           </p>
           <ul className="mt-3 divide-y divide-hairline">
             {NEARBY.map((n) => (
@@ -223,16 +230,17 @@ export function WandrlyIdeasSheet() {
               </li>
             ))}
           </ul>
-          <p className="mt-auto pt-3 text-[12px] text-muted">OpenStreetMap has no star ratings, so Wandrly doesn’t show any.</p>
         </div>
       </div>
+      <PhoneFold label="Photos and ideas on the go">
       <Tiles
         items={[
           { icon: Sparkles, title: 'Suggestions', body: 'Start from a suggested ask, change it, or write your own.' },
-          { icon: Camera, title: 'Real photos', body: 'Places with a Wikipedia page show a photo with its credit.' },
+          { icon: Camera, title: 'Real photos', body: 'See photos of many places before you go.' },
           { icon: Smartphone, title: 'Ideas on the go', body: 'Find fuel and places near where the group is right now.' },
         ]}
       />
+      </PhoneFold>
       <OpenWandrly />
     </div>
   )

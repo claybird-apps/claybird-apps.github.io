@@ -22,8 +22,8 @@ export interface DemoMessage {
 
 export const inboxMessages: DemoMessage[] = [
   { id: 'm1', sender: 'Amma', preview: 'Reached home safely. Call me when you are free.', time: '9:38 AM', kind: 'Personal', unread: 1 },
-  { id: 'm2', sender: 'Acme Bank', preview: '482913 is your OTP to add a payee in Acme NetBanking. Do not share it.', time: '9:36 AM', kind: 'OTP', otp: '482913', unread: 1 },
-  { id: 'm3', sender: 'Demo Bank', preview: 'Rs 349.00 paid to Sample Kitchen from A/c XX0000 by UPI.', time: '8:12 AM', kind: 'Finance' },
+  { id: 'm2', sender: 'Acme Bank', preview: '482913 is your OTP to add a payee. Do not share it.', time: '9:36 AM', kind: 'OTP', otp: '482913', unread: 1 },
+  { id: 'm3', sender: 'Demo Bank', preview: 'Rs 349.00 paid to Sample Kitchen by UPI.', time: '8:12 AM', kind: 'Finance' },
   { id: 'm4', sender: 'Demo Courier', preview: 'Your parcel comes tomorrow before noon.', time: '7:40 AM', kind: 'Orders' },
   { id: 'm5', sender: 'Sample Store', preview: 'Weekend sale: 20% off on shoes', time: '7:05 AM', kind: 'Offers' },
 ]
@@ -71,6 +71,34 @@ export const transactions = [
   { date: '17 Dec', iso: '2026-12-17', time: '18:31', merchant: 'Demo Cabs', category: 'Travel', amount: 142 },
   { date: '16 Dec', iso: '2026-12-16', time: '13:40', merchant: 'Sample Store', category: 'Shopping', amount: 1180 },
   { date: '15 Dec', iso: '2026-12-15', time: '17:22', merchant: 'Demo Tea House', category: 'Food', amount: 60 },
+]
+
+export interface Payment {
+  id: string
+  merchant: string
+  category: string
+  date: string
+  amount: number
+  credit?: boolean
+}
+
+/** Every payment of the month, newest first. The categories add up to `spendCategories`. */
+export const payments: Payment[] = [
+  { id: 'p1', merchant: 'Sample Kitchen', category: 'Food', date: '19 Dec', amount: 349 },
+  { id: 'p2', merchant: 'Acme Fiber', category: 'Bills', date: '18 Dec', amount: 599 },
+  { id: 'p3', merchant: 'Demo Cabs', category: 'Travel', date: '17 Dec', amount: 142 },
+  { id: 'p4', merchant: 'Sample Store', category: 'Shopping', date: '16 Dec', amount: 1180 },
+  { id: 'p5', merchant: 'Demo Tea House', category: 'Food', date: '15 Dec', amount: 60 },
+  { id: 'p6', merchant: 'Sample Kitchen', category: 'Food', date: '12 Dec', amount: 1000 },
+  { id: 'p7', merchant: 'Demo Bus', category: 'Travel', date: '11 Dec', amount: 1118 },
+  { id: 'p8', merchant: 'Acme Fashion', category: 'Shopping', date: '9 Dec', amount: 970 },
+  { id: 'p9', merchant: 'Demo Power', category: 'Bills', date: '8 Dec', amount: 640 },
+  { id: 'p10', merchant: 'Demo Pizza', category: 'Food', date: '6 Dec', amount: 800 },
+  { id: 'p11', merchant: 'Sample Friend', category: 'Other', date: '5 Dec', amount: 980 },
+  { id: 'p12', merchant: 'Demo Insurance', category: 'Bills', date: '4 Dec', amount: 2651 },
+  { id: 'p13', merchant: 'Sample Rail', category: 'Travel', date: '3 Dec', amount: 1500 },
+  { id: 'p14', merchant: 'Sample Grocers', category: 'Food', date: '2 Dec', amount: 4211 },
+  { id: 'p15', merchant: 'Demo Employer', category: 'Salary', date: '1 Dec', amount: 45000, credit: true },
 ]
 
 export function formatInr(amount: number): string {

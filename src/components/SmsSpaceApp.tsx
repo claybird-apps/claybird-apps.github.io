@@ -9,6 +9,7 @@ import {
   ChevronDown,
   ChevronLeft,
   ChevronRight,
+  ChartColumn,
   Copy,
   Inbox,
   KeyRound,
@@ -24,9 +25,10 @@ import {
   Wallet,
   type LucideIcon,
 } from 'lucide-react'
-import { BUDGET, RECEIVED, SPENT, formatInr, inboxMessages, offerMessages, otpMessages, serviceMessages, spendCategories, type AppTab, type DemoMessage, type Kind } from '../data/demo'
+import { BUDGET, RECEIVED, SPENT, formatInr, inboxMessages, offerMessages, otpMessages, payments, serviceMessages, spendCategories, type AppTab, type DemoMessage, type Kind } from '../data/demo'
 import { copyText } from '../lib/clipboard'
 import { EASE } from '../lib/motion'
+import { PaymentsPage } from './PaymentsPage'
 import { useToast } from '../lib/toast'
 
 /** Icon and colour of each kind of message, as in the app. A person shows a letter instead. */
@@ -48,10 +50,10 @@ const TABS: { id: AppTab; label: string; icon: LucideIcon }[] = [
   { id: 'offers', label: 'Offers', icon: Tag },
 ]
 
-const HEAD: Record<AppTab, { title: string; sub: string; search: string | null; chips: string[]; icons: LucideIcon[] }> = {
-  inbox: { title: 'SMS Space', sub: '2 unread · Personal and OTPs', search: 'Search messages, amounts, dates', chips: ['All', 'Unread', 'OTPs', 'More'], icons: [Archive, Settings] },
+const HEAD: Record<AppTab, { title: string; sub: string; subLink?: string; search: string | null; chips: string[]; icons: LucideIcon[] }> = {
+  inbox: { title: 'SMS Space', sub: '2 unread', subLink: '1 scheduled', search: 'Search messages, amounts, dates', chips: ['All', 'Unread', 'OTPs', 'More'], icons: [Archive, Settings] },
   finance: { title: 'Finance', sub: 'Dec 2026 · SMS ledger', search: null, chips: [], icons: [Settings] },
-  services: { title: 'Services', sub: '4 items · Bills, trips and govt', search: 'Search messages, amounts, dates', chips: ['All', 'Reminders', 'Bills', 'More'], icons: [Bell, Settings] },
+  services: { title: 'Services', sub: '4 upcoming · 1 today', search: 'Search messages, amounts, dates', chips: ['All', 'Reminders', 'Bills', 'More'], icons: [Bell, Settings] },
   offers: { title: 'Offers', sub: 'Muted · No unread badges', search: 'Search offers and brands…', chips: [], icons: [Settings] },
 }
 
@@ -153,10 +155,35 @@ function DayLine({ children }: { children: ReactNode }) {
   )
 }
 
-export function FinancePage() {
+export function FinancePage({ onAllPayments }: { onAllPayments?: () => void }) {
   const top = spendCategories.slice(0, 4)
+  const look = 'flex items-center gap-2 rounded-[14px] border px-2.5 py-[7px] text-left'
+  const style = { background: 'var(--app-card)', borderColor: 'var(--app-line)' }
+  const all = (
+    <>
+      <ReceiptText className="size-4 shrink-0" style={{ color: 'var(--app-link)' }} aria-hidden />
+      <span className="min-w-0">
+        <span className="block text-[11.5px] leading-tight font-semibold">All payments</span>
+        <span className="block text-[10px] leading-tight" style={{ color: 'var(--app-text-2)' }}>{payments.length} payments</span>
+      </span>
+    </>
+  )
   return (
     <div className="space-y-2 pt-2">
+      <div className="grid grid-cols-2 gap-2">
+        {onAllPayments ? (
+          <button type="button" onClick={onAllPayments} className={`${look} hit transition-transform duration-200 active:scale-[0.97]`} style={style}>{all}</button>
+        ) : (
+          <div className={look} style={style}>{all}</div>
+        )}
+        <div className={look} style={style}>
+          <ChartColumn className="size-4 shrink-0" style={{ color: 'var(--app-link)' }} aria-hidden />
+          <span className="min-w-0">
+            <span className="block text-[11.5px] leading-tight font-semibold">Analytics</span>
+            <span className="block text-[10px] leading-tight" style={{ color: 'var(--app-text-2)' }}>Dec 2026</span>
+          </span>
+        </div>
+      </div>
       <div className="rounded-[16px] border px-3 pt-2 pb-2.5" style={{ background: 'linear-gradient(var(--app-hero), var(--app-card))', borderColor: 'var(--app-line)' }}>
         <div className="flex items-center justify-between text-[11px] font-semibold">
           <ChevronLeft className="size-3.5" style={{ color: 'var(--app-link)' }} aria-hidden />
@@ -215,11 +242,13 @@ export function FinancePage() {
 export function SmsSpaceApp({ interactive = false, height, className = '' }: { interactive?: boolean; height: number; className?: string }) {
   const [tab, setTab] = useState<AppTab>('inbox')
   const [filter, setFilter] = useState('All')
+  const [allPayments, setAllPayments] = useState(false)
   const toast = useToast()
   const reduced = useReducedMotion()
   const pillId = useId()
   const panelId = useId()
-  const head = HEAD[tab]
+  const inPayments = tab === 'finance' && allPayments
+  const head = inPayments ? { ...HEAD.finance, title: 'All payments', sub: 'Dec 2026' } : HEAD[tab]
 
   const copyOtp = async (code: string) => {
     const ok = await copyText(code)
@@ -243,9 +272,14 @@ export function SmsSpaceApp({ interactive = false, height, className = '' }: { i
     <div className={`smsapp relative flex flex-col overflow-hidden ${className}`} style={{ height }}>
       <div className="relative z-10 rounded-b-[20px] px-3.5 pb-3 shadow-[0_6px_16px_-10px_rgba(25,100,235,0.35)] dark:shadow-none" style={{ background: 'var(--app-head)' }}>
         <div className="flex items-center gap-1.5 pt-1.5">
+          {inPayments && (
+            <button type="button" aria-label="Back to Finance" onClick={() => setAllPayments(false)} className="hit mr-1 grid size-8 shrink-0 place-items-center rounded-full border" style={{ background: 'var(--app-round)', borderColor: 'var(--app-line)' }}>
+              <ChevronLeft className="size-3.5" aria-hidden />
+            </button>
+          )}
           <div className="min-w-0 flex-1">
             <p className="font-display text-[19px] leading-tight font-semibold tracking-tight">{head.title}</p>
-            <p className="truncate text-[10px]" style={{ color: 'var(--app-text-2)' }}>{head.sub}</p>
+            <p className="truncate text-[10px]" style={{ color: 'var(--app-text-2)' }}>{head.sub}{head.subLink && <> · <span className="font-semibold" style={{ color: 'var(--app-link)' }}>{head.subLink}</span></>}</p>
           </div>
           {head.icons.map((Icon, i) => (
             <span key={i} className="grid size-8 place-items-center rounded-full border" style={{ background: 'var(--app-round)', borderColor: 'var(--app-line)' }} aria-hidden>
@@ -285,17 +319,19 @@ export function SmsSpaceApp({ interactive = false, height, className = '' }: { i
         )}
       </div>
 
-      <div id={panelId} role={interactive ? 'tabpanel' : undefined} aria-label={interactive ? head.title : undefined} className="min-h-0 flex-1 px-2.5">
+      <div id={panelId} role={interactive ? 'tabpanel' : undefined} aria-label={interactive ? head.title : undefined} tabIndex={interactive && inPayments ? 0 : undefined} className={`min-h-0 flex-1 px-2.5 ${inPayments ? 'no-scrollbar overflow-y-auto pb-[76px]' : ''}`}>
         <AnimatePresence mode="wait" initial={false}>
           <motion.div
-            key={tab + filter}
+            key={tab + filter + inPayments}
             initial={reduced ? { opacity: 0 } : { opacity: 0, y: 6 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2, ease: EASE }}
           >
-            {tab === 'finance' ? (
-              <FinancePage />
+            {inPayments ? (
+              <PaymentsPage />
+            ) : tab === 'finance' ? (
+              <FinancePage onAllPayments={interactive ? () => setAllPayments(true) : undefined} />
             ) : (
               <>
                 {tab === 'inbox' ? <DayLine>TODAY</DayLine> : <div className="h-2" />}
@@ -348,6 +384,7 @@ export function SmsSpaceApp({ interactive = false, height, className = '' }: { i
                 onClick={() => {
                   setTab(id)
                   setFilter('All')
+                  setAllPayments(false)
                 }}
               >
                 {inner}

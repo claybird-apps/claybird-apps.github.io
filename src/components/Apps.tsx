@@ -20,6 +20,8 @@ import {
 } from 'lucide-react'
 import { SectionHeading } from './ui'
 import { AppIcon } from './AppIcon'
+import { RoundAppIcon } from './RoundAppIcon'
+import { Shots } from './Shots'
 import { FramedIcon } from './FramedIcon'
 import { BentoCard, CardDeck } from './CardDeck'
 import { SmsSpacePhone } from '../sheets/InboxSheet'
@@ -76,7 +78,7 @@ function AppSwitcher({ value, onChange, panelId }: { value: AppId; onChange: (id
               aria-controls={panelId}
               tabIndex={active ? 0 : -1}
               onClick={() => onChange(id)}
-              className={`relative inline-flex items-center gap-2 rounded-full py-2 pr-4 pl-2 text-[14px] font-semibold transition-[color,transform] duration-200 active:scale-[0.97] ${
+              className={`relative inline-flex items-center gap-2 rounded-full py-1 pr-4 pl-1 text-[14px] font-semibold transition-[color,transform] duration-200 active:scale-[0.97] ${
                 active ? 'text-white' : 'text-muted hover:text-ink'
               }`}
             >
@@ -88,7 +90,7 @@ function AppSwitcher({ value, onChange, panelId }: { value: AppId; onChange: (id
                   aria-hidden
                 />
               )}
-              <AppIcon id={id} className={`relative size-6 ${active ? 'ring-[1.5px] ring-white/80' : ''}`} />
+              <RoundAppIcon id={id} active={active} className="size-8" />
               <span className="relative">{app.name}</span>
             </button>
           )
@@ -196,7 +198,7 @@ function SmsSpaceModule({ onOpen }: { onOpen: (id: SheetId) => void }) {
         <BentoCard
           id="finance"
           title="Offline finance, PDF & Excel"
-          blurb="Bank alerts become a monthly ledger, with a budget and exports."
+          blurb="Bank alerts become a monthly ledger you can filter any way, with a budget and exports."
           icon={PieChart}
           tone="indigo"
           className="md:col-span-6 lg:col-span-5"
@@ -227,7 +229,7 @@ function SmsSpaceModule({ onOpen }: { onOpen: (id: SheetId) => void }) {
         <BentoCard
           id="privacy-proof"
           title="Zero internet, by design"
-          blurb="The permission to go online was never declared."
+          blurb="It never asks to go online. See what it does ask for."
           icon={WifiOff}
           tone="indigo"
           className="md:col-span-6 lg:col-span-7"
@@ -238,6 +240,9 @@ function SmsSpaceModule({ onOpen }: { onOpen: (id: SheetId) => void }) {
           </div>
         </BentoCard>
       </CardDeck>
+      <div className="pt-6">
+        <Shots />
+      </div>
       <FlowStrip />
     </div>
   )
@@ -301,7 +306,7 @@ function WandrlyModule({ onOpen }: { onOpen: (id: SheetId) => void }) {
         <BentoCard
           id="wandrly-ideas"
           title="Plan with AI & route ideas"
-          blurb="Ask for a day, a drive or a stay; find real places from OpenStreetMap."
+          blurb="Ask for a day, a drive or a stay; find real places on the way."
           icon={Sparkles}
           tone="emerald"
           className="md:col-span-6 lg:col-span-7"
