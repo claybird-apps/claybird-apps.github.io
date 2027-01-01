@@ -24,8 +24,8 @@ export const ROWS: Row[] = [
     label: 'Value',
     icon: Gauge,
     title: 'Value over noise',
-    body: 'Free-first utility with no ad clutter and no dark patterns. If anything is ever paid, it is optional, fair and low-cost.',
-    badges: ['No ads', 'No trackers'],
+    body: 'Free-first utility with no clutter and no dark patterns. If anything is ever paid, it is optional, fair and low-cost.',
+    badges: ['Free first', 'No trackers'],
   },
   {
     label: 'Privacy',

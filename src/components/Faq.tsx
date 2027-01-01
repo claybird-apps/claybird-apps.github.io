@@ -12,7 +12,7 @@ export const FAQS = [
   },
   {
     q: 'Are Claybird apps free? How is that sustainable?',
-    a: 'Both apps are free and carry no ads. The studio is small and self-funded, which keeps costs low. If a feature is ever paid, it will be optional, fair and low-cost, with the value first, and never ads or dark patterns.',
+    a: 'Both apps are free. The studio is small and self-funded, which keeps costs low. If a feature is ever paid, it will be optional, fair and low-cost, with the value first, and never dark patterns.',
   },
   {
     q: 'What’s coming next?',

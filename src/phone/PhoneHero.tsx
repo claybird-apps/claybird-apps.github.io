@@ -60,7 +60,7 @@ export function PhoneHero() {
 
 const FACTS = [
   { value: '0', label: 'internet permission' },
-  { value: '0', label: 'ads or trackers' },
+  { value: '0', label: 'trackers' },
   { value: '5', label: 'app languages' },
 ]
 
