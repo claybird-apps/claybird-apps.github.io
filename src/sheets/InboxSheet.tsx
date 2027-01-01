@@ -32,7 +32,7 @@ export function InboxSheet() {
         highlights={[
           'OTPs show up front with a one-tap Copy button.',
           'Copied codes are marked sensitive, so keyboards and clipboard previews hide them.',
-          'Codes, amounts and balances stay hidden on the lock screen by default.',
+          'Codes, amounts and balances can be kept off the lock screen.',
           'Bills, trips and bookings gather under Upcoming, with a reminder if you want one.',
           'If a scheduled message could not go, its alert says why and can send it from your other SIM.',
           'Offers stay silent, so only messages that matter make a sound.',
