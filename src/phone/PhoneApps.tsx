@@ -10,6 +10,7 @@ import { FinancePage, MessageCard } from '../components/SmsSpaceApp'
 import { inboxMessages, serviceMessages, type DemoMessage } from '../data/demo'
 import { APP_IDS, ROADMAP_SLOT, apps, privacy, studio, type AppId } from '../data/studio'
 import { useAppTab } from '../lib/appTab'
+import { cardTap } from '../lib/cardTap'
 import { copyText } from '../lib/clipboard'
 import { EASE } from '../lib/motion'
 import type { SheetId } from '../lib/sheets'
@@ -22,7 +23,7 @@ function Feature({ title, body, more, onMore, children }: { title: string; body:
     <article className="pt-14">
       <h3 className="font-display text-[28px] leading-[1.1] font-semibold tracking-[-0.02em] text-balance text-ink">{title}</h3>
       <p className="mt-2.5 text-[17px] leading-relaxed text-pretty text-muted">{body}</p>
-      <div className="mt-6">{children}</div>
+      <div className="mt-6 cursor-pointer" onClick={cardTap(onMore)}>{children}</div>
       <button type="button" onClick={onMore} className="mt-3 flex min-h-[52px] w-full items-center justify-between rounded-full bg-canvas-2 pr-4 pl-5 text-[16px] font-semibold text-ink active:bg-canvas-3">
         {more}
         <ArrowRight className="size-5" aria-hidden />
