@@ -6,7 +6,7 @@ const ITEMS = [
   { icon: Smartphone, label: 'Android 16 ready' },
   { icon: FileSpreadsheet, label: 'PDF · XLSX · CSV' },
   { icon: Languages, label: '5 app languages' },
-  { icon: ShieldOff, label: 'No ads or trackers' },
+  { icon: ShieldOff, label: 'No trackers' },
 ]
 
 export function TrustStrip() {

@@ -21,7 +21,7 @@
 **A calm, 100% offline SMS organizer and on-device expense tracker for Android, made for India.**
 
 - **Zero internet permission.** The app cannot go online, so your messages never leave your phone unless you send, share or export them yourself.
-- **No servers, ads, analytics or trackers.** Claybird never collects, sees or sells your data.
+- **No servers, analytics or trackers.** Claybird never collects, sees or sells your data.
 - **Built for India's DPDP Act, 2023 and DPDP Rules, 2025.** Clear consent, easy withdrawal and one-tap erase.
 
 | | |
@@ -58,7 +58,7 @@ npm run dev     # local preview at http://localhost:5173/
 npm run build   # production build in dist/
 ```
 
-Every push to `main` builds the site and publishes it with GitHub Pages (`.github/workflows/deploy-pages.yml`). The site has no cookies, analytics or ad scripts, and loads nothing from other servers. The feedback form sends what you write to a Google service when you press Send.
+Every push to `main` builds the site and publishes it with GitHub Pages (`.github/workflows/deploy-pages.yml`). The site has no cookies or analytics, and loads nothing from other servers. The feedback form sends what you write to a Google service when you press Send.
 
 ## Contact
 

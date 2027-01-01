@@ -5,7 +5,7 @@ import { STUDIO_APPS, studio } from '../data/studio'
 
 export const FACTS = [
   { icon: User, title: 'One person, start to finish', body: 'Design, code, testing and every email come from the same desk.' },
-  { icon: HeartHandshake, title: 'Free wherever possible', body: `Both apps are free and carry no ads. Anything paid later stays fair and low-cost.` },
+  { icon: HeartHandshake, title: 'Free wherever possible', body: `Both apps are free. Anything paid later stays fair and low-cost.` },
   { icon: MapPinned, title: `Made in ${studio.city}`, body: 'For everyday life in India first, and useful anywhere.' },
 ]
 
@@ -27,13 +27,13 @@ export function Studio() {
               including the small ones most people have quietly learned to live with.
             </p>
             <p className="text-muted">
-              Most free utility apps ask for a bad trade. They are packed with ads, clumsy to use, or locked behind a
+              Most free utility apps ask for a bad trade. They are cluttered, clumsy to use, or locked behind a
               subscription that still doesn't feel good to use.
             </p>
             <p>
               {studio.name} is here to raise that bar: fast, thoughtful apps with clean screens, smooth flows and real
               use. Free wherever possible. If a feature is ever paid, it will be fair, low-cost and worth it first, and
-              never ad clutter or dark patterns.
+              never clutter or dark patterns.
             </p>
           </div>
           {founder.showPublicly && (
