@@ -27,7 +27,7 @@
 | | |
 | :--- | :--- |
 | **Smart Inbox and OTPs** | Sorts SMS into Personal, OTP, Finance, Offers and Services (Bills, Subscriptions, Travel, Bookings, Orders, Govt and Account). OTPs copy in one tap and are marked sensitive, so keyboards and clipboard previews hide them. |
-| **Offline finance** | Bank SMS become a monthly ledger with categories, a budget and Auto-Pays. Export a PDF report, a 3-sheet Excel workbook or CSV. |
+| **Offline finance** | Bank SMS become a monthly ledger with categories, a budget and Auto-Pays. Filter payments by any combination. Export a PDF report (with a password if you like), a 3-sheet Excel workbook or CSV. |
 | **Sender ID guide and Scam Guard** | Explains who a business SMS is from, and warns about likely scams and risky links. |
 | **A full SMS app** | Picture and group messages (through Android's own MMS service), scheduled sending, reminders and search. |
 | **Hidden Vault and App Lock** | Private threads behind your fingerprint or screen lock. |

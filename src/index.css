@@ -180,6 +180,8 @@
 }
 
 /* The strip behind the status bar is the app's header. */
+.smsapp { --app-debit: #b91c1c; }
+.dark .smsapp { --app-debit: #ff8a80; }
 .smsapp-screen { background: #ffffff; }
 .dark .smsapp-screen { background: #1b2230; }
 

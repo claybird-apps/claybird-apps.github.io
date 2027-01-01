@@ -3,6 +3,8 @@ import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { ArrowRight, ArrowUpRight, Check, Globe, KeyRound, Layers, MessageSquareText, PersonStanding, ReceiptText, ShieldAlert, Tag, User, Wallet, X, type LucideIcon } from 'lucide-react'
 import { AppIcon } from '../components/AppIcon'
 import { FLOW } from '../components/Apps'
+import { PaymentsPage } from '../components/PaymentsPage'
+import { Shots } from '../components/Shots'
 import { FinancePage, MessageCard } from '../components/SmsSpaceApp'
 import { inboxMessages, serviceMessages, type DemoMessage } from '../data/demo'
 import { APP_IDS, ROADMAP_SLOT, apps, privacy, studio, type AppId } from '../data/studio'
@@ -139,13 +141,23 @@ function Sms({ open }: { open: (id: SheetId) => void }) {
           <a href={privacy.feedbackUrl} className="inline-flex min-h-12 items-center">Feedback</a>
         </p>
       </Intro>
+      <div className="pt-12">
+        <Shots bleed />
+      </div>
       <Feature title="Every SMS in its place" body="People, codes, money, bills and offers, sorted on your phone. Tap a kind, then copy the code." more="See the inbox" onMore={() => open('inbox')}>
         <Sorter />
       </Feature>
-      <Feature title="See where your money goes" body="Bank messages become a monthly picture with a budget. Save it as PDF, Excel or CSV." more="See Finance" onMore={() => open('finance')}>
+      <Feature title="See where your money goes" body="Bank messages become a monthly picture with a budget. Save it as PDF, Excel or CSV, with a password on the PDF if you like." more="See Finance" onMore={() => open('finance')}>
         <div className="stage rounded-[28px] border border-hairline px-3 pt-1 pb-3">
           <div className="smsapp finance-large !bg-transparent">
             <FinancePage />
+          </div>
+        </div>
+      </Feature>
+      <Feature title="Find any payment" body="Combine type, category and name. The sum follows, and the filters you use come back with one tap." more="See Finance" onMore={() => open('finance')}>
+        <div className="stage overflow-hidden rounded-[28px] border border-hairline px-0.5 pt-1">
+          <div className="smsapp finance-large no-scrollbar h-[330px] overflow-y-auto !bg-transparent px-2.5" tabIndex={0} role="region" aria-label="Sample payments">
+            <PaymentsPage />
           </div>
         </div>
       </Feature>

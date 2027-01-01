@@ -73,6 +73,34 @@ export const transactions = [
   { date: '15 Dec', iso: '2026-12-15', time: '17:22', merchant: 'Demo Tea House', category: 'Food', amount: 60 },
 ]
 
+export interface Payment {
+  id: string
+  merchant: string
+  category: string
+  date: string
+  amount: number
+  credit?: boolean
+}
+
+/** Every payment of the month, newest first. The categories add up to `spendCategories`. */
+export const payments: Payment[] = [
+  { id: 'p1', merchant: 'Sample Kitchen', category: 'Food', date: '19 Dec', amount: 349 },
+  { id: 'p2', merchant: 'Acme Fiber', category: 'Bills', date: '18 Dec', amount: 599 },
+  { id: 'p3', merchant: 'Demo Cabs', category: 'Travel', date: '17 Dec', amount: 142 },
+  { id: 'p4', merchant: 'Sample Store', category: 'Shopping', date: '16 Dec', amount: 1180 },
+  { id: 'p5', merchant: 'Demo Tea House', category: 'Food', date: '15 Dec', amount: 60 },
+  { id: 'p6', merchant: 'Sample Kitchen', category: 'Food', date: '12 Dec', amount: 1000 },
+  { id: 'p7', merchant: 'Demo Bus', category: 'Travel', date: '11 Dec', amount: 1118 },
+  { id: 'p8', merchant: 'Acme Fashion', category: 'Shopping', date: '9 Dec', amount: 970 },
+  { id: 'p9', merchant: 'Demo Power', category: 'Bills', date: '8 Dec', amount: 640 },
+  { id: 'p10', merchant: 'Demo Pizza', category: 'Food', date: '6 Dec', amount: 800 },
+  { id: 'p11', merchant: 'Sample Friend', category: 'Other', date: '5 Dec', amount: 980 },
+  { id: 'p12', merchant: 'Demo Insurance', category: 'Bills', date: '4 Dec', amount: 2651 },
+  { id: 'p13', merchant: 'Sample Rail', category: 'Travel', date: '3 Dec', amount: 1500 },
+  { id: 'p14', merchant: 'Sample Grocers', category: 'Food', date: '2 Dec', amount: 4211 },
+  { id: 'p15', merchant: 'Demo Employer', category: 'Salary', date: '1 Dec', amount: 45000, credit: true },
+]
+
 export function formatInr(amount: number): string {
   return `₹${amount.toLocaleString('en-IN')}`
 }

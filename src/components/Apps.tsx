@@ -20,6 +20,7 @@ import {
 } from 'lucide-react'
 import { SectionHeading } from './ui'
 import { AppIcon } from './AppIcon'
+import { Shots } from './Shots'
 import { FramedIcon } from './FramedIcon'
 import { BentoCard, CardDeck } from './CardDeck'
 import { SmsSpacePhone } from '../sheets/InboxSheet'
@@ -196,7 +197,7 @@ function SmsSpaceModule({ onOpen }: { onOpen: (id: SheetId) => void }) {
         <BentoCard
           id="finance"
           title="Offline finance, PDF & Excel"
-          blurb="Bank alerts become a monthly ledger, with a budget and exports."
+          blurb="Bank alerts become a monthly ledger you can filter any way, with a budget and exports."
           icon={PieChart}
           tone="indigo"
           className="md:col-span-6 lg:col-span-5"
@@ -238,6 +239,9 @@ function SmsSpaceModule({ onOpen }: { onOpen: (id: SheetId) => void }) {
           </div>
         </BentoCard>
       </CardDeck>
+      <div className="pt-6">
+        <Shots />
+      </div>
       <FlowStrip />
     </div>
   )

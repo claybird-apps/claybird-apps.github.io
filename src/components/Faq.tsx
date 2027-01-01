@@ -24,7 +24,7 @@ export const FAQS = [
   },
   {
     q: 'How do SMS Space backups work without cloud sync?',
-    a: 'You export a .smsbak file and save it wherever you choose, such as your phone storage, a USB drive or a cloud folder you already use. The file is encrypted with your own passphrase before it leaves the app. If you turn on automatic backup, SMS Space makes one by itself, every day or week, in a folder you pick. Android cloud backup is turned off for app data, so nothing is copied without you.',
+    a: 'You export a .smsbak file. It goes to the SMS Space folder in your phone’s Documents, or wherever you choose, such as a USB drive or a cloud folder you already use. That folder stays if you remove the app, so you can find your backup again. The file is encrypted with your own passphrase before it leaves the app. If you turn on automatic backup, SMS Space makes one by itself, every day or week, in the same folder. Android cloud backup is turned off for app data, so nothing is copied without you.',
   },
   {
     q: 'Do picture and group messages work without internet?',

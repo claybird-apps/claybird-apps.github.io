@@ -121,7 +121,8 @@ export function PrivacySheet() {
               .smsbak backups
             </p>
             <p className="mt-2 text-[14px] leading-relaxed text-muted">
-              Encrypted with a passphrase only you know, and saved where you choose. Nobody can open one without it, not
+              Encrypted with a passphrase only you know. They go to one SMS Space folder on your phone, or where you choose, and the
+              folder stays if you remove the app. Nobody can open one without it, not
               even Claybird, so keep it safe.
             </p>
           </div>

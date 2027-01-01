@@ -34,6 +34,7 @@ export function InboxSheet() {
           'Copied codes are marked sensitive, so keyboards and clipboard previews hide them.',
           'Codes, amounts and balances stay hidden on the lock screen by default.',
           'Bills, trips and bookings gather under Upcoming, with a reminder if you want one.',
+          'If a scheduled message could not go, its alert says why and can send it from your other SIM.',
           'Offers stay silent, so only messages that matter make a sound.',
         ]}
       />
