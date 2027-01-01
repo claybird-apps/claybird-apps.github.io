@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
 import { motion, useReducedMotion } from 'motion/react'
 import { ArrowUpRight, ChevronLeft, ChevronRight, type LucideIcon } from 'lucide-react'
 import { FramedIcon, type FrameTone } from './FramedIcon'
+import { cardTap } from '../lib/cardTap'
 import type { SheetId } from '../lib/sheets'
 import { EASE } from '../lib/motion'
 
@@ -21,7 +22,8 @@ export function BentoCard({ id, title, blurb, icon, tone, className = '', onOpen
     <article
       data-card
       data-tone={tone === 'clay' || tone === 'emerald' ? tone : undefined}
-      className={`glass lumen tilt group flex w-[86vw] max-w-[360px] shrink-0 snap-center flex-col rounded-[22px] border border-hairline md:w-auto md:max-w-none ${className}`}
+      onClick={cardTap(() => onOpen(id))}
+      className={`glass lumen tilt group flex cursor-pointer w-[86vw] max-w-[360px] shrink-0 snap-center flex-col rounded-[22px] border border-hairline md:w-auto md:max-w-none ${className}`}
     >
       <div className="flex items-start justify-between gap-4 p-6 pb-5">
         <div className="flex min-w-0 gap-3.5">
@@ -31,7 +33,7 @@ export function BentoCard({ id, title, blurb, icon, tone, className = '', onOpen
               <button
                 type="button"
                 onClick={() => onOpen(id)}
-                className="text-left after:absolute after:inset-0 after:z-0 after:rounded-[22px] after:content-['']"
+                className="cursor-pointer text-left"
               >
                 {title}
               </button>
