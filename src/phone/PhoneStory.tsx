@@ -20,7 +20,7 @@ export function PhoneStudio() {
         {studio.name} is one person in {studio.city}, making apps for the small problems most people have quietly learned to live with.
       </p>
       <p className="mt-4 text-[17px] leading-relaxed text-pretty text-muted">
-        Most free apps are packed with ads, clumsy to use, or locked behind a subscription. These are here to raise that bar: clean screens, smooth flows, real use.
+        Most free apps are cluttered, clumsy to use, or locked behind a subscription. These are here to raise that bar: clean screens, smooth flows, real use.
       </p>
       <ul className="mt-10 border-t border-hairline-strong">
         {FACTS.map(({ icon: Icon, title, body }) => (
@@ -137,7 +137,7 @@ export function PhoneFooter() {
         ))}
       </div>
       <p className="mt-10 border-t border-hairline pt-5 text-[14px] leading-relaxed text-muted">
-        © {studio.year} {studio.name}. No cookies, no analytics, no ads.
+        © {studio.year} {studio.name}. No cookies, no analytics.
       </p>
     </footer>
   )

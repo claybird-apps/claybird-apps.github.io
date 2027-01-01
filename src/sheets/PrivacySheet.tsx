@@ -94,7 +94,7 @@ export function PrivacySheet() {
         body={
           <>
             <p>
-              SMS Space does not ask Android for the internet permission. There are no servers, no accounts, no ads and no
+              SMS Space does not ask Android for the internet permission. There are no servers, no accounts and no
               analytics. Your messages, categories and ledger stay on your phone, encrypted.
             </p>
             <p className="max-md:hidden">
@@ -144,7 +144,7 @@ export function PrivacySheet() {
         </p>
       <div className="grid gap-0 max-md:grid-cols-[auto_1fr] max-md:gap-x-6 md:grid-cols-4 md:gap-3">
         <StatCard value="0" label="Servers run by Claybird" tint="success" />
-        <StatCard value="0" label="Analytics, ad or crash SDKs" tint="success" />
+        <StatCard value="0" label="Analytics or crash SDKs" tint="success" />
         <StatCard value="Any time" label="Withdraw consent and erase everything, from Settings" />
         <StatCard value={`v${privacy.noticeVersion}`} label="Current privacy notice version" tint="cobalt" />
       </div>

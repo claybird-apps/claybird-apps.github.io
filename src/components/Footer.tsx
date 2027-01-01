@@ -104,7 +104,7 @@ export function Footer() {
       <div className="border-t border-hairline">
         <div className="mx-auto flex w-[min(1200px,calc(100%-32px))] flex-wrap items-center justify-between gap-3 py-6 text-[13px] text-muted-2 md:w-[min(1200px,calc(100%-48px))]">
           <p>© {studio.year} {studio.name}. All rights reserved.</p>
-          <p className="font-mono text-[11px]">No cookies · No analytics · No ad scripts</p>
+          <p className="font-mono text-[11px]">No cookies · No analytics</p>
         </div>
       </div>
     </footer>
