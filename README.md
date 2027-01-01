@@ -58,7 +58,7 @@ npm run dev     # local preview at http://localhost:5173/
 npm run build   # production build in dist/
 ```
 
-Every push to `main` builds the site and publishes it with GitHub Pages (`.github/workflows/deploy-pages.yml`). The site has no cookies or analytics, and loads nothing from other servers. The feedback form sends what you write to a Google service when you press Send.
+Every push to `main` builds the site and publishes it with GitHub Pages (`.github/workflows/deploy-pages.yml`). The site has no cookies or analytics, and loads nothing from other servers until someone plays the video, which comes from YouTube. The feedback form sends what you write to a Google service when you press Send.
 
 ## Contact
 
