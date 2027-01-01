@@ -1,7 +1,6 @@
 /**
- * Wandrly's sample trip, copied from the app's own demo (roadtrip-nest src/demo/seed.ts and
- * src/demo/external.ts, as shown on wandrly-demo.vercel.app): "Goa Coastal Run", Mumbai to Goa to
- * Gokarna, four friends in an SUV. Nothing here is real data about anyone.
+ * Wandrly's sample trip, "Goa Coastal Run": Mumbai to Goa to Gokarna, four friends in an SUV. Nothing here is real data
+ * about anyone.
  */
 export const TRIP = {
   name: 'Goa Coastal Run',
@@ -118,7 +117,7 @@ export const RIDERS: { id: Person['id']; state: 'sharing' | 'waiting' | 'off'; k
 
 /** Places near Panjim from OpenStreetMap, as the demo's route ideas show them. OSM has no ratings, so none are claimed. */
 export const NEARBY = [
-  { name: 'Fort Aguada', kind: 'Fort', where: 'Candolim', note: 'Heritage site with a Wikipedia page' },
+  { name: 'Fort Aguada', kind: 'Fort', where: 'Candolim', note: 'Heritage site above the bay' },
   { name: 'Viva Panjim', kind: 'Goan restaurant', where: 'Fontainhas', note: 'Open 12 to 3 and 7 to 11' },
   { name: 'Panjim Inn', kind: 'Guest house', where: 'Fontainhas', note: 'Heritage stay in the old quarter' },
 ] as const

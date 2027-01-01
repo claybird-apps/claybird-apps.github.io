@@ -8,6 +8,7 @@
   An independent app studio in Hyderabad, making calm, offline-first apps.<br>
   <a href="https://claybird-apps.github.io/">Website</a> ·
   <a href="https://claybird-apps.github.io/sms-space/privacy.html">SMS Space Privacy Policy</a> ·
+  <a href="https://claybird-apps.github.io/sms-space/feedback.html">Feedback</a> ·
   <a href="mailto:claybird.apps@gmail.com">claybird.apps@gmail.com</a>
 </p>
 
@@ -25,11 +26,12 @@
 
 | | |
 | :--- | :--- |
-| **Smart Inbox and OTPs** | Sorts SMS into Personal, OTP, Finance, Offers and Services (Bills, Govt, Bookings, Account and more). OTPs copy in one tap and are marked sensitive, so keyboards and clipboard previews hide them. |
-| **Offline finance** | Bank SMS become a monthly ledger with categories. Export a visual PDF, a 3-sheet Excel workbook or CSV. |
-| **TRAI DLT decoder and Scam Guard** | Reads sender headers and warns about spoofed links, `.apk` downloads and personal numbers posing as brands. |
+| **Smart Inbox and OTPs** | Sorts SMS into Personal, OTP, Finance, Offers and Services (Bills, Subscriptions, Travel, Bookings, Orders, Govt and Account). OTPs copy in one tap and are marked sensitive, so keyboards and clipboard previews hide them. |
+| **Offline finance** | Bank SMS become a monthly ledger with categories, a budget and Auto-Pays. Filter payments by any combination. Export a PDF report (with a password if you like), a 3-sheet Excel workbook or CSV. |
+| **Sender ID guide and Scam Guard** | Explains who a business SMS is from, and warns about likely scams and risky links. |
+| **A full SMS app** | Picture and group messages (through Android's own MMS service), scheduled sending, reminders and search. |
 | **Hidden Vault and App Lock** | Private threads behind your fingerprint or screen lock. |
-| **Encrypted backups** | `.smsbak` files encrypted with AES-256-GCM and your own passphrase. |
+| **Encrypted backups** | `.smsbak` files encrypted with your own passphrase, made by hand or automatically. |
 
 | Where | Status |
 | :--- | :--- |
@@ -44,10 +46,9 @@ This repository holds only the Claybird website, legal pages and release downloa
 
 | Path | What it is |
 | :--- | :--- |
-| `src/` | The studio site (Vite, React, TypeScript, Tailwind CSS, Motion). App names, links and statuses live in `src/data/studio.ts`. |
+| `src/` | The studio site. App names, links and statuses live in `src/data/studio.ts`. |
 | `sms-space/privacy.html` | The SMS Space Privacy Policy. Plain static HTML, readable without JavaScript. |
-| `sms-space/feedback.html` | The feedback form. It sends to our own Google Apps Script, with up to three screenshots redrawn in the browser, and has an email way out if that fails. |
-| `feedback-script/` | That script, and how to set it up. Not part of the published site. |
+| `sms-space/feedback.html` | The feedback form, with an email way out if it can't send. |
 | `brand/` | Official Claybird logo files and self-hosted fonts (SIL Open Font License). |
 | `404.html` | Branded not-found page. |
 
@@ -57,7 +58,7 @@ npm run dev     # local preview at http://localhost:5173/
 npm run build   # production build in dist/
 ```
 
-Every push to `main` builds the site and publishes it with GitHub Pages (`.github/workflows/deploy-pages.yml`). The site has no cookies, analytics or ad scripts, and loads nothing from other servers. The feedback form sends what you write to Google Apps Script when you press Send.
+Every push to `main` builds the site and publishes it with GitHub Pages (`.github/workflows/deploy-pages.yml`). The site has no cookies, analytics or ad scripts, and loads nothing from other servers. The feedback form sends what you write to a Google service when you press Send.
 
 ## Contact
 

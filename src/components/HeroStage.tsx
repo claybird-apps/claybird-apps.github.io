@@ -1,24 +1,11 @@
 import type { ReactNode } from 'react'
 import { motion, useReducedMotion, type MotionValue } from 'motion/react'
 import { Copy, Fuel, Package } from 'lucide-react'
-import { AndroidFrame, SmsSpaceInbox, StudioShelf, WandrlyTrip } from './Device'
+import { AndroidFrame, StudioShelf, WandrlyTrip } from './Device'
+import { SmsSpaceApp } from './SmsSpaceApp'
+import { SmsSpaceIcon } from './ui'
 import { STUDIO_APPS, studio } from '../data/studio'
-import { spendCategories } from '../data/demo'
-
-const TOTAL = spendCategories.reduce((sum, c) => sum + c.amount, 0)
-const FOOD = spendCategories[0]
-const FOOD_SHARE = Math.round((FOOD.amount / TOTAL) * 100)
-
-function MiniRing() {
-  const r = 15
-  const c = 2 * Math.PI * r
-  return (
-    <svg viewBox="0 0 40 40" className="size-10 shrink-0 -rotate-90" aria-hidden>
-      <circle cx="20" cy="20" r={r} fill="none" stroke="var(--canvas-3)" strokeWidth="6" />
-      <circle cx="20" cy="20" r={r} fill="none" stroke={FOOD.color} strokeWidth="6" strokeDasharray={`${(FOOD_SHARE / 100) * c} ${c}`} />
-    </svg>
-  )
-}
+import { BUDGET, SPENT, formatInr } from '../data/demo'
 
 const FLOAT = 'glass lumen absolute rounded-2xl border border-hairline p-3.5'
 
@@ -52,13 +39,16 @@ function Avatars() {
 }
 
 const LEFT = 'top-[118px] left-0 w-[220px] sm:-left-2 lg:-left-10'
+/** SMS Space's screen has more on it, so its cards keep clear of the filters and the New SMS button. */
+const SMS_LEFT = 'top-[372px] -left-1 w-[206px] sm:top-[250px] sm:-left-2 lg:top-[112px] lg:-left-14 xl:-left-24'
+const SMS_RIGHT = 'right-0 bottom-[112px] hidden w-[196px] sm:-right-2 sm:block lg:right-2 xl:-right-14'
 const RIGHT = 'right-0 bottom-[70px] w-[214px] sm:-right-2 lg:-right-10'
 
 /** The right side of the hero for one app. Unknown ids get a plain card from STUDIO_APPS. */
-function Device({ y, children }: { y: MotionValue<number>; children: ReactNode }) {
+function Device({ y, screen, children }: { y: MotionValue<number>; screen?: string; children: ReactNode }) {
   return (
     <motion.div style={{ y }} className="absolute top-2 left-1/2 -translate-x-1/2">
-      <AndroidFrame width={292}>{children}</AndroidFrame>
+      <AndroidFrame width={292} screen={screen}>{children}</AndroidFrame>
     </motion.div>
   )
 }
@@ -77,26 +67,32 @@ export function HeroStage({
   if (id === 'sms-space') {
     return (
       <>
-        <Device y={device}>
-          <SmsSpaceInbox />
+        <Device y={device} screen="smsapp-screen">
+          <SmsSpaceApp height={512} />
         </Device>
-        <Floating y={near} className={LEFT}>
-          <p className="text-[11px] font-medium text-muted-2">HDFC Bank · One-time code</p>
-          <div className="mt-1.5 flex items-center justify-between gap-2">
-            <span className="font-mono text-[22px] font-semibold tracking-[0.06em] text-ink tabular">482 913</span>
-            <span className="inline-flex items-center gap-1 rounded-full bg-cobalt px-2 py-1 text-[11px] font-semibold text-white">
-              <Copy className="size-3" aria-hidden />
-              Copied
+        {/* The app's own OTP alert. */}
+        <Floating y={near} className={SMS_LEFT}>
+          <div className="flex items-start gap-2.5">
+            <SmsSpaceIcon className="mt-0.5 size-5" />
+            <div className="min-w-0 flex-1">
+              <p className="text-[10.5px] text-muted-2">SMS Space · now</p>
+              <p className="mt-0.5 text-[11.5px] text-ink">Acme Bank</p>
+              <p className="text-[21px] leading-tight font-medium tracking-[0.04em] text-ink tabular">482 913</p>
+              <p className="text-[11.5px] font-medium text-ink">To add a payee</p>
+            </div>
+            <span className="grid size-9 shrink-0 place-items-center self-center rounded-full bg-cobalt text-white" aria-hidden>
+              <Copy className="size-4" />
             </span>
           </div>
-          <p className="mt-1.5 text-[11px] text-muted">Auto-clears in 30 s</p>
         </Floating>
-        <Floating y={far} className={`${RIGHT} flex items-center gap-3`}>
-          <MiniRing />
-          <div className="min-w-0">
-            <p className="text-[11px] font-medium text-muted-2">December spend</p>
-            <p className="font-display text-[20px] leading-tight font-semibold tracking-tight text-ink tabular">₹{TOTAL.toLocaleString('en-IN')}</p>
-            <p className="text-[11px] text-muted tabular">Food {FOOD_SHARE}% of spend</p>
+        <Floating y={far} className={SMS_RIGHT}>
+          <p className="text-[11px] font-medium text-muted-2">Spent in December</p>
+          <p className="mt-0.5 flex items-baseline gap-1.5">
+            <span className="font-display text-[20px] leading-tight font-semibold tracking-tight text-ink tabular">{formatInr(SPENT)}</span>
+            <span className="text-[11px] text-muted tabular">of {formatInr(BUDGET)}</span>
+          </p>
+          <div className="mt-2 h-1 rounded-full bg-canvas-3">
+            <div className="h-full rounded-full bg-cobalt" style={{ width: `${(SPENT / BUDGET) * 100}%` }} />
           </div>
         </Floating>
       </>

@@ -1,4 +1,4 @@
-// The feedback form. It sends to our own Google Apps Script (feedback-script/Code.gs) and nowhere else.
+// The feedback form. It sends only when the person presses Send.
 (function () {
   var form = document.getElementById('feedback');
   if (!form) return;

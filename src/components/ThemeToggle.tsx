@@ -10,7 +10,7 @@ const OPTIONS: { id: ThemeChoice; label: string; icon: typeof Sun }[] = [
   { id: 'system', label: 'System', icon: Laptop },
 ]
 
-export function ThemeToggle() {
+export function ThemeToggle({ big = false }: { big?: boolean }) {
   const { choice, setChoice } = useTheme()
   const reduced = useReducedMotion()
   const pillId = useId()
@@ -27,7 +27,7 @@ export function ThemeToggle() {
             aria-label={label}
             title={label}
             onClick={() => setChoice(id)}
-            className={`group relative grid size-8 place-items-center rounded-full transition-[color,background-color,transform] duration-200 active:scale-[0.96] ${
+            className={`group relative grid ${big ? 'size-11' : 'size-8'} place-items-center rounded-full transition-[color,background-color,transform] duration-200 active:scale-[0.96] ${
               active ? 'text-indigo-text' : 'text-muted-2 hover:bg-ink/[0.05] hover:text-ink dark:hover:bg-white/[0.08]'
             }`}
           >

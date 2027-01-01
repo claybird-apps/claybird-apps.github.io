@@ -1,6 +1,6 @@
 import { useEffect, useId, useRef, type ReactNode } from 'react'
 import { AnimatePresence, motion, useDragControls, useReducedMotion, type PanInfo } from 'motion/react'
-import { X } from 'lucide-react'
+import { ArrowRight, X } from 'lucide-react'
 import { useMediaQuery } from '../lib/useMediaQuery'
 import { OverlayScrollbar } from './OverlayScrollbar'
 import { FramedIcon, type FrameTone } from './FramedIcon'
@@ -11,6 +11,10 @@ interface SheetProps {
   open: boolean
   onClose: () => void
   title: string
+  /** Two or three words for a phone, where the long title stands in the text below. */
+  short?: string
+  /** The next feature of the same app, one tap away at the foot of a phone. */
+  next?: { label: string; onNext: () => void }
   icon?: LucideIcon
   tone?: FrameTone
   children: ReactNode
@@ -24,7 +28,7 @@ const FOCUSABLE =
  * full-width drawer with a grab handle that can be dragged down to close. Locks page scroll, traps focus, closes on Esc or a backdrop
  * click, and gives focus back to whatever opened it.
  */
-export function Sheet({ open, onClose, title, icon, tone = 'indigo', children }: SheetProps) {
+export function Sheet({ open, onClose, title, short, next, icon, tone = 'indigo', children }: SheetProps) {
   const desktop = useMediaQuery('(min-width: 768px)')
   const reduced = useReducedMotion()
   const titleId = useId()
@@ -80,6 +84,11 @@ export function Sheet({ open, onClose, title, icon, tone = 'indigo', children }:
     return () => document.removeEventListener('keydown', onKey)
   }, [open, onClose])
 
+  // A new feature starts at its top.
+  useEffect(() => {
+    scrollRef.current?.scrollTo({ top: 0 })
+  }, [title])
+
   const onDragEnd = (_: unknown, info: PanInfo) => {
     if (info.offset.y > 120 || info.velocity.y > 600) onClose()
   }
@@ -108,7 +117,7 @@ export function Sheet({ open, onClose, title, icon, tone = 'indigo', children }:
               aria-modal="true"
               aria-labelledby={titleId}
               tabIndex={-1}
-              className="pointer-events-auto relative flex max-h-[92dvh] w-full flex-col overflow-hidden rounded-t-[28px] border border-b-0 border-hairline bg-canvas shadow-sheet outline-none md:max-h-[88dvh] md:max-w-[1080px] md:rounded-t-[32px]"
+              className="pointer-events-auto relative flex max-h-[95dvh] w-full flex-col overflow-hidden rounded-t-[28px] border border-b-0 border-hairline bg-canvas shadow-sheet outline-none md:max-h-[88dvh] md:max-w-[1080px] md:rounded-t-[32px]"
               initial={reduced ? { opacity: 0 } : { y: '100%' }}
               animate={reduced ? { opacity: 1 } : { y: 0 }}
               exit={reduced ? { opacity: 0 } : { y: '100%' }}
@@ -130,21 +139,21 @@ export function Sheet({ open, onClose, title, icon, tone = 'indigo', children }:
                 </div>
               )}
               <div
-                className="flex shrink-0 items-center justify-between gap-4 border-b border-hairline px-5 pt-2 pb-3 md:px-8 md:pt-5 md:pb-4"
+                className="flex shrink-0 items-center justify-between gap-4 border-b border-hairline py-1.5 pr-2.5 pl-5 md:px-8 md:pt-5 md:pb-4"
                 onPointerDown={desktop ? undefined : (event) => dragControls.start(event)}
                 style={desktop ? undefined : { touchAction: 'none' }}
               >
                 <div className="flex min-w-0 items-center gap-3">
                   {icon && <FramedIcon icon={icon} tone={tone} />}
                   <h2 id={titleId} className="truncate font-display text-lg font-semibold tracking-tight text-ink md:text-xl">
-                    {title}
+                    {desktop ? title : (short ?? title)}
                   </h2>
                 </div>
                 <button
                   type="button"
                   onClick={onClose}
                   onPointerDown={(event) => event.stopPropagation()}
-                  className="grid size-9 shrink-0 place-items-center rounded-full border border-hairline bg-card text-muted transition-[color,border-color,transform] duration-200 hover:border-hairline-strong hover:text-ink active:scale-[0.94]"
+                  className="grid size-12 shrink-0 place-items-center rounded-full border max-md:border-transparent max-md:bg-transparent md:size-9 border-hairline bg-card text-muted transition-[color,border-color,transform] duration-200 hover:border-hairline-strong hover:text-ink active:scale-[0.94]"
                   aria-label="Close"
                 >
                   <X className="size-[18px]" aria-hidden />
@@ -160,6 +169,21 @@ export function Sheet({ open, onClose, title, icon, tone = 'indigo', children }:
                 </div>
                 <OverlayScrollbar target={scrollRef} className="overlay-rail--inset" />
               </div>
+              {!desktop && next && (
+                <div className="shrink-0 border-t border-hairline bg-canvas px-5 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
+                  <button
+                    type="button"
+                    onClick={next.onNext}
+                    className="flex min-h-[52px] w-full items-center justify-between rounded-full bg-canvas-2 pr-4 pl-5 text-[16px] font-semibold text-ink active:bg-canvas-3"
+                  >
+                    <span className="truncate">
+                      <span className="font-normal text-muted">Next: </span>
+                      {next.label}
+                    </span>
+                    <ArrowRight className="size-5 shrink-0" aria-hidden />
+                  </button>
+                </div>
+              )}
             </motion.div>
           </div>
         </div>

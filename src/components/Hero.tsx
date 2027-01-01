@@ -1,10 +1,9 @@
-import { useEffect, useId, useRef, useState, type ReactNode } from 'react'
-import { AnimatePresence, motion, useMotionValue, useReducedMotion, useScroll, useTransform } from 'motion/react'
-import { ArrowDown, ArrowUpRight, Package, Plus } from 'lucide-react'
+import { useId, useRef, useState, type ReactNode } from 'react'
+import { AnimatePresence, motion, useAnimationFrame, useMotionValue, useReducedMotion, useScroll, useTransform } from 'motion/react'
+import { ArrowDown, ArrowUpRight, Package } from 'lucide-react'
 import { Threads } from './Threads'
 import { HeroStage } from './HeroStage'
-import { SmsSpaceIcon } from './ui'
-import { WandrlyIcon } from './WandrlyIcon'
+import { RoundAppIcon } from './RoundAppIcon'
 import { ROADMAP_SLOT, STUDIO_APPS, apps, studio, type AppId } from '../data/studio'
 import { selectApp } from '../lib/appTab'
 import { EASE } from '../lib/motion'
@@ -29,12 +28,6 @@ const SLIDES: Slide[] = [
   { id: ROADMAP_SLOT.id, pill: ROADMAP_SLOT.name, word: ROADMAP_SLOT.heroWord, ...TONES.indigo },
 ]
 const CYCLE_MS = 5200
-
-function PillGlyph({ id, active }: { id: string; active: boolean }) {
-  if (id === 'sms-space') return <SmsSpaceIcon className="size-4 !rounded-[5px]" />
-  if (id === 'wandrly') return <WandrlyIcon className={`size-4 !rounded-[5px] ${active ? 'ring-1 ring-white/50' : ''}`} />
-  return <Plus className="size-3.5" aria-hidden />
-}
 
 const PRIMARY =
   'group inline-flex items-center gap-2 rounded-full px-5 py-3 text-[15px] font-semibold text-white transition-[background-color,transform] duration-200 active:scale-[0.97]'
@@ -96,42 +89,26 @@ export function Hero() {
   const [picked, setPicked] = useState(false)
   const slide = SLIDES[index]
 
-  // Auto-advance, with a thin bar filling under the active pill so the showcase reads as live.
-  // Hovering or focusing the switcher or the stage holds the bar where it is; a click stops the
-  // cycle for good, so it never fights the visitor; reduced motion turns it off entirely.
-  const progress = useMotionValue(0)
+  // The showcase moves on by itself, and the ring round the chosen icon fills up to that moment. Hovering or focusing holds
+  // both, a click stops them for good, and reduced motion turns them off.
   const holds = useRef(new Set<string>())
-  const [held, setHeld] = useState(false)
+  const heldRef = useRef(false)
   const hold = (key: string, on: boolean) => {
     if (on) holds.current.add(key)
     else holds.current.delete(key)
-    setHeld(holds.current.size > 0)
+    heldRef.current = holds.current.size > 0
   }
-  const heldRef = useRef(held)
-  heldRef.current = held
   const cycling = !reduced && !picked
 
-  useEffect(() => {
-    if (!cycling) return
-    let frame = 0
-    let last = performance.now()
-    const tick = (now: number) => {
-      const step = Math.min(now - last, 100)
-      last = now
-      if (!heldRef.current && !document.hidden) {
-        const next = progress.get() + step / CYCLE_MS
-        if (next >= 1) {
-          progress.set(0)
-          setIndex((i) => (i + 1) % SLIDES.length)
-        } else {
-          progress.set(next)
-        }
-      }
-      frame = requestAnimationFrame(tick)
-    }
-    frame = requestAnimationFrame(tick)
-    return () => cancelAnimationFrame(frame)
-  }, [cycling, progress])
+  // One clock for the ring and the change, so that they always agree.
+  const progress = useMotionValue(0)
+  useAnimationFrame((_, delta) => {
+    if (!cycling || heldRef.current) return
+    // Coming back to the tab is one very long frame: it must not skip an app.
+    const next = progress.get() + Math.min(delta, 600) / CYCLE_MS
+    progress.set(next >= 1 ? 0 : next)
+    if (next >= 1) setIndex((i) => (i + 1) % SLIDES.length)
+  })
 
   const holdProps = (key: string) => ({
     onPointerEnter: (e: React.PointerEvent) => e.pointerType !== 'touch' && hold(key, true),
@@ -152,7 +129,6 @@ export function Hero() {
 
   const pick = (i: number) => {
     setPicked(true)
-    progress.set(0)
     setIndex(i)
   }
 
@@ -202,7 +178,7 @@ export function Hero() {
           <motion.div
             {...rise(0.1)}
             {...holdProps('switcher')}
-            className="mt-6 inline-flex max-w-full flex-wrap gap-1 rounded-full border border-hairline bg-card p-1 shadow-edge"
+            className="mt-6 inline-flex max-w-full gap-0.5 rounded-full sm:gap-1 border border-hairline bg-card p-1 shadow-edge"
             role="group"
             aria-label={cycling ? 'Claybird apps, showing each in turn' : 'Claybird apps'}
           >
@@ -214,7 +190,7 @@ export function Hero() {
                   type="button"
                   aria-pressed={active}
                   onClick={() => pick(i)}
-                  className={`relative inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[13px] font-semibold transition-[color,transform] duration-200 active:scale-[0.97] ${
+                  className={`relative inline-flex items-center gap-1.5 rounded-full py-1 pr-2.5 pl-1 text-[13px] font-semibold whitespace-nowrap sm:pr-3.5 transition-[color,transform] duration-200 active:scale-[0.97] ${
                     active ? 'text-white' : 'text-muted hover:text-ink'
                   }`}
                 >
@@ -225,24 +201,9 @@ export function Hero() {
                       transition={reduced ? { duration: 0 } : { duration: 0.36, ease: EASE }}
                       aria-hidden
                     >
-                      <AnimatePresence>
-                        {cycling && (
-                          <motion.span
-                            className="absolute inset-x-3.5 bottom-[3px] h-[2px] overflow-hidden rounded-full bg-white/30"
-                            initial={{ opacity: 0 }}
-                            animate={{ opacity: 1 }}
-                            exit={{ opacity: 0 }}
-                            transition={{ duration: 0.25 }}
-                          >
-                            <motion.span className="absolute inset-0 origin-left rounded-full bg-white" style={{ scaleX: progress }} />
-                          </motion.span>
-                        )}
-                      </AnimatePresence>
                     </motion.span>
                   )}
-                  <span className="relative grid size-4 place-items-center">
-                    <PillGlyph id={s.id} active={active} />
-                  </span>
+                  <RoundAppIcon id={s.id} active={active} progress={cycling ? progress : undefined} />
                   <span className="relative">{s.pill}</span>
                 </button>
               )
@@ -250,8 +211,8 @@ export function Hero() {
           </motion.div>
 
           <motion.p {...rise(0.14)} className="mt-6 max-w-[34rem] text-[17px] leading-relaxed text-pretty text-muted md:text-lg">
-            {studio.name} is an independent studio in {studio.city}. We make Android apps that do one job well, ask only
-            for what they need and stay out of your way.
+            {studio.name} is an independent studio in {studio.city}. We make apps that do one job well, ask only for
+            what they need and stay out of your way.
           </motion.p>
           <motion.div {...rise(0.18)} className="mt-8">
             <AnimatePresence mode="wait" initial={false}>

@@ -1,11 +1,14 @@
 import { useId, useMemo, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { EASE } from '../lib/motion'
-import { FileSpreadsheet, FileText, Lock } from 'lucide-react'
+import { FileSpreadsheet, FileText, Lock, LockKeyhole } from 'lucide-react'
 import { SheetOverview, StatCard } from '../components/ui'
-import { formatInr, spendCategories, transactions } from '../data/demo'
+import { PaymentsPage } from '../components/PaymentsPage'
+import { PhoneFold } from '../phone/PhoneFold'
+import { RECEIVED, SPENT as TOTAL, formatInr, spendCategories, transactions } from '../data/demo'
 
-const TOTAL = spendCategories.reduce((sum, c) => sum + c.amount, 0)
+/** The file name the app gives an export of this month. */
+const FILE = 'SMS-Space-Finance-2026-12-01-to-2026-12-19'
 
 /** Donut chart of the sample month. Hover, focus or tap a slice to see it in the centre. */
 export function SpendDonut({
@@ -96,7 +99,7 @@ export function SpendDonut({
                 }`}
               >
                 <span className="size-2 shrink-0 rounded-full" style={{ background: c.color }} />
-                {c.name.split(' ')[0]}
+                {c.name}
               </button>
             </li>
           ))}
@@ -174,9 +177,9 @@ export function ExportFormats() {
           >
             {format === 'PDF' && (
               <>
-                <p className="font-mono text-[11px] text-muted-2">statement-dec-2026.pdf</p>
-                <p className="mt-1.5 text-[13px] font-semibold text-ink">Expense statement</p>
-                <p className="text-[12px] text-muted">Donut chart, category totals and every transaction.</p>
+                <p className="truncate font-mono text-[11px] text-muted-2">{FILE}.pdf</p>
+                <p className="mt-1.5 text-[13px] font-semibold text-ink">Finance report</p>
+                <p className="text-[12px] text-muted">Spending breakdown, category totals and every transaction.</p>
                 <div className="mt-2 flex gap-1" aria-hidden>
                   {spendCategories.map((c) => (
                     <span key={c.id} className="h-1.5 rounded-full" style={{ background: c.color, flexGrow: c.amount }} />
@@ -186,8 +189,8 @@ export function ExportFormats() {
             )}
             {format === 'XLSX' && (
               <>
-                <p className="font-mono text-[11px] text-muted-2">ledger-dec-2026.xlsx</p>
-                <p className="mt-1.5 truncate font-mono text-[11px] text-success">=SUMIF(C:C,"Food",D:D)</p>
+                <p className="truncate font-mono text-[11px] text-muted-2">{FILE}.xlsx</p>
+                <p className="mt-1.5 text-[13px] font-semibold text-ink">Finance report</p>
                 <ul className="mt-1.5 space-y-0.5 text-[12px] text-muted">
                   <li>Dashboard</li>
                   <li>Category Summary</li>
@@ -197,8 +200,8 @@ export function ExportFormats() {
             )}
             {format === 'CSV' && (
               <pre className="font-mono text-[11px] leading-[1.55] whitespace-pre text-muted">
-                <span className="text-muted-2">date,merchant,amount</span>
-                {transactions.slice(0, 4).map((t) => `\n${t.date},${t.merchant},${t.amount}.00`).join('')}
+                <span className="text-muted-2">Date,Time,Merchant,Category,…</span>
+                {transactions.slice(0, 4).map((t) => `\n${t.iso},${t.time},${t.merchant},${t.category},…`).join('')}
               </pre>
             )}
           </motion.div>
@@ -209,21 +212,68 @@ export function ExportFormats() {
 }
 type SheetTab = 'Dashboard' | 'Category Summary' | 'Transactions'
 
+/** A PDF with its own password: shut until it is typed, in any PDF app. */
+function PdfWithPassword() {
+  const [locked, setLocked] = useState(false)
+  const reduced = useReducedMotion()
+  return (
+    <>
+      <div className="relative">
+        <div className={`transition-[filter,opacity] duration-300 ${locked ? 'opacity-60 blur-[7px]' : ''}`} aria-hidden={locked}>
+          <PdfPreview />
+        </div>
+        <AnimatePresence>
+          {locked && (
+            <motion.div
+              initial={reduced ? { opacity: 0 } : { opacity: 0, scale: 0.94 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.24, ease: EASE }}
+              className="absolute inset-0 grid place-items-center"
+            >
+              <div className="w-[min(260px,86%)] rounded-2xl border border-[#E2E8F0] bg-white p-5 text-center text-[#0F172A] shadow-float">
+                <LockKeyhole className="mx-auto size-6 text-[#1659D1]" aria-hidden />
+                <p className="mt-2 font-display text-[17px] font-semibold">This PDF has a password</p>
+                <p className="mt-1 text-[13px] leading-snug text-[#475569]">It opens only for someone who knows it. SMS Space does not keep it.</p>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>
+      <button
+        type="button"
+        role="switch"
+        aria-checked={locked}
+        onClick={() => setLocked(!locked)}
+        className="mt-3 flex min-h-12 w-full items-center justify-between gap-4 rounded-2xl border border-hairline bg-card px-4 py-2.5 text-left"
+      >
+        <span>
+          <span className="block text-[16px] font-semibold text-ink md:text-[14px]">Password on the PDF</span>
+          <span className="block text-[14px] text-muted md:text-[12.5px]">Optional, and yours to choose</span>
+        </span>
+        <span className={`relative h-6 w-10 shrink-0 rounded-full transition-colors duration-200 ${locked ? 'bg-cobalt' : 'bg-hairline-strong'}`} aria-hidden>
+          <span className={`absolute top-0.5 left-0.5 size-5 rounded-full bg-white shadow-sm transition-transform duration-200 ${locked ? 'translate-x-4' : ''}`} />
+        </span>
+      </button>
+    </>
+  )
+}
+
 function PdfPreview() {
   return (
-    <div className="rounded-2xl border border-hairline bg-white p-5 text-[#0F172A] shadow-card">
+    <div className="rounded-2xl border border-hairline bg-white p-5 text-[#0F172A] shadow-card max-[359px]:p-4">
       <div className="flex items-start justify-between border-b border-[#E2E8F0] pb-3">
         <div>
-          <p className="font-display text-base font-semibold">Expense statement</p>
-          <p className="text-[11px] text-[#475569]">December 2026 · Made on this phone by SMS Space</p>
+          <p className="font-display text-base font-semibold">Finance report</p>
+          <p className="text-[11px] text-[#475569]">1 Dec 2026 – 19 Dec 2026 · SMS Space by Claybird</p>
         </div>
         <span className="rounded-md bg-[#E6EFFF] px-2 py-0.5 font-mono text-[10px] text-[#1659D1]">PDF</span>
       </div>
-      <div className="mt-4 grid grid-cols-[auto_1fr] items-center gap-5">
+      <div className="mt-4 grid grid-cols-[auto_minmax(0,1fr)] items-center gap-5 max-[359px]:grid-cols-1 max-[359px]:justify-items-center max-[359px]:gap-4">
         <div className="[--canvas-3:#EEF1F8] [--ink:#0A2540] [--muted-2:#566478]">
           <SpendDonut size={120} interactive={false} />
         </div>
-        <ul className="space-y-1.5 text-[11px]">
+        <ul className="w-full space-y-1.5 text-[11px] max-[359px]:text-[13px]">
           {spendCategories.map((c) => (
             <li key={c.id} className="flex items-center justify-between gap-3">
               <span className="flex items-center gap-1.5">
@@ -262,30 +312,30 @@ function ExcelPreview() {
   const tabs: SheetTab[] = ['Dashboard', 'Category Summary', 'Transactions']
   return (
     <div className="overflow-hidden rounded-2xl border border-hairline bg-white text-[#0F172A] shadow-card">
-      <div className="flex items-center gap-2 border-b border-[#E2E8F0] bg-[#F6F8FC] px-3 py-2 font-mono text-[11px]">
-        <span className="rounded bg-[#E3F6EC] px-1.5 py-0.5 text-[#0B7A4B]">fx</span>
-        <span className="truncate text-[#334155]">
-          {tab === 'Dashboard'
-            ? '=SUMIF(Transactions!C:C,"Food and dining",Transactions!D:D)'
-            : tab === 'Category Summary'
-              ? '=D2/SUM(D:D)'
-              : 'Transactions!D2'}
-        </span>
-      </div>
       <div className="min-h-[188px] p-3 font-mono text-[11px]">
         {tab === 'Dashboard' && (
           <table className="w-full">
             <tbody>
               <tr className="text-[#475569]">
-                <td className="py-1">Total spent</td>
-                <td className="py-1 text-right font-semibold text-[#0F172A] tabular">{formatInr(16200)}</td>
+                <td className="py-1">Spent</td>
+                <td className="py-1 text-right font-semibold text-[#0F172A] tabular">{formatInr(TOTAL)}</td>
               </tr>
-              {spendCategories.slice(0, 4).map((c) => (
-                <tr key={c.id} className="border-t border-[#F1F5F9]">
-                  <td className="py-1">{c.name}</td>
-                  <td className="py-1 text-right tabular">{formatInr(c.amount)}</td>
-                </tr>
-              ))}
+              <tr className="border-t border-[#F1F5F9]">
+                <td className="py-1">Received</td>
+                <td className="py-1 text-right tabular">{formatInr(RECEIVED)}</td>
+              </tr>
+              <tr className="border-t border-[#F1F5F9]">
+                <td className="py-1">Net</td>
+                <td className="py-1 text-right tabular">{formatInr(RECEIVED - TOTAL)}</td>
+              </tr>
+              <tr className="border-t border-[#F1F5F9]">
+                <td className="py-1">Top category</td>
+                <td className="py-1 text-right tabular">{spendCategories[0].name}, {formatInr(spendCategories[0].amount)}</td>
+              </tr>
+              <tr className="border-t border-[#F1F5F9]">
+                <td className="py-1">Daily average</td>
+                <td className="py-1 text-right tabular">{formatInr(Math.round(TOTAL / 19))}</td>
+              </tr>
             </tbody>
           </table>
         )}
@@ -294,7 +344,7 @@ function ExcelPreview() {
             <thead className="text-[#475569]">
               <tr>
                 <th className="py-1 text-left font-medium">Category</th>
-                <th className="py-1 text-right font-medium">Share</th>
+                <th className="py-1 text-right font-medium">Share of spending</th>
               </tr>
             </thead>
             <tbody>
@@ -346,32 +396,40 @@ export function FinanceSheet() {
   const reduced = useReducedMotion()
   const pillId = useId()
   return (
-    <div className="space-y-8">
+    <div className="sheet-flow">
       <SheetOverview
         eyebrow="Offline finance · PDF and Excel"
         title="Your bank SMS become a monthly ledger, with no account to sign in to."
         body={
           <p>
             SMS Space turns debit and credit alerts into a ledger with merchants and categories. When you want a copy,
-            export it as a visual PDF statement, a 3-sheet Excel workbook with live formulas, or CSV.
+            export it as a PDF report, a 3-sheet Excel workbook, or CSV.
           </p>
         }
         highlights={[
           'Categories, merchants and monthly totals are worked out on your phone.',
+          'Set a monthly budget, name your own categories and see each Auto-Pay before it is charged.',
           'PDF and Excel files are made on the phone too. Nothing is uploaded to build them.',
-          'Exports are plain files you choose to save or share, so they are not encrypted. App Lock asks first if it is on.',
-          'Optional UPI alert reading catches small payments that banks may stop texting about.',
+          'Combine any filters on your payments: type, category, who, date and amount. The sum follows, and your last combinations stay one tap away.',
+          'You can put a password on a PDF. Excel, CSV and a PDF without one are plain files. App Lock asks first if it is on.',
+          'Optional payment alerts catch small payments that banks may stop texting about.',
         ]}
       />
-      <div className="grid gap-6 lg:grid-cols-[0.9fr_1.1fr]">
-        <div className="stage lumen rounded-3xl border border-hairline p-5 md:p-7">
+      <div className="grid gap-4 md:gap-6 lg:grid-cols-[0.9fr_1.1fr]">
+        <div className="stage lumen rounded-3xl border border-hairline p-3 max-md:hidden md:p-7">
           <SpendDonut />
+          <div className="smsapp mt-6 rounded-3xl border border-hairline px-4 pt-3 pb-4">
+            <p className="font-display text-[17px] font-semibold">All payments</p>
+            <div className="no-scrollbar -mx-2 h-[290px] overflow-y-auto px-2" tabIndex={0} role="region" aria-label="Sample payments">
+              <PaymentsPage />
+            </div>
+          </div>
         </div>
-        <div className="stage lumen rounded-3xl border border-hairline p-5 md:p-7">
+        <div className="stage lumen rounded-3xl border border-hairline p-3 md:p-7">
           <div className="mb-4 inline-flex rounded-xl border border-hairline bg-card p-1" role="tablist" aria-label="Export format">
             {(
               [
-                ['pdf', 'Visual PDF', FileText],
+                ['pdf', 'PDF report', FileText],
                 ['excel', '3-sheet Excel', FileSpreadsheet],
               ] as const
             ).map(([id, label, Icon]) => (
@@ -398,29 +456,32 @@ export function FinanceSheet() {
               </button>
             ))}
           </div>
-          {view === 'pdf' ? <PdfPreview /> : <ExcelPreview />}
+          {view === 'pdf' ? <PdfWithPassword /> : <ExcelPreview />}
         </div>
       </div>
+      <PhoneFold label="Small UPI payments and files">
       <div className="grid gap-3 md:grid-cols-[1.4fr_1fr_1fr]">
         <div className="rounded-2xl border border-hairline bg-card p-5">
-          <p className="flex items-center gap-2 font-display text-base font-semibold text-ink">
-            <span className="rounded-md bg-amber-soft px-1.5 py-0.5 font-mono text-[11px] text-amber">1 Jan 2027</span>
+          <p className="flex items-center gap-2 font-display text-[19px] max-md:flex-wrap font-semibold text-ink md:text-base">
+            <span className="rounded-md bg-amber-soft px-1.5 py-0.5 font-mono text-[13px] text-amber max-md:whitespace-nowrap md:text-[11px]">1 Jan 2027</span>
             Small UPI payments may go quiet
           </p>
-          <p className="mt-2 text-[14px] leading-relaxed text-muted">
+          <p className="mt-2 text-[16px] leading-relaxed text-muted md:text-[14px]">
             From 1 January 2027, RBI's rules let banks skip SMS alerts for payments of ₹500 or less. If you turn it on,
-            SMS Space can read payment alerts of any amount, mainly from UPI and bank apps, on your phone, so those
-            payments still reach your ledger. It is off by default.
+            SMS Space reads payment alerts of any amount from bank, card, UPI and wallet apps, on your phone, so those
+            payments still reach your ledger. WhatsApp receipts, bank emails and any other app each have their own switch. All of it is off
+            by default.
           </p>
         </div>
         <StatCard value="3" label="Excel sheets: Dashboard, Category Summary, Transactions" tint="success" />
         <div className="rounded-2xl border border-hairline bg-card px-4 py-4 text-indigo-text shadow-edge">
           <Lock className="size-5" aria-hidden />
-          <p className="mt-2 text-[13px] leading-snug text-muted">
+          <p className="mt-2 text-[16px] leading-snug text-muted md:text-[13px]">
             Shared copies are deleted from SMS Space after about an hour. The file you saved stays where you put it.
           </p>
         </div>
       </div>
+      </PhoneFold>
     </div>
   )
 }

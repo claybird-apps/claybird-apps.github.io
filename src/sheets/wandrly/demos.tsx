@@ -123,7 +123,7 @@ export function TripDays({ compact = false, start = 3 }: { compact?: boolean; st
         <span className="rounded-full bg-card px-2.5 py-1 font-mono text-[11px] font-semibold whitespace-nowrap text-ink shadow-edge">
           {TRIP.route.join(' → ')}
         </span>
-        <div className="flex gap-1" role="radiogroup" aria-label="Day of the trip">
+        <div className="flex gap-1 max-md:w-full max-md:justify-between" role="radiogroup" aria-label="Day of the trip">
           {DAYS.map((d) => (
             <button
               key={d.day}
@@ -132,7 +132,7 @@ export function TripDays({ compact = false, start = 3 }: { compact?: boolean; st
               aria-checked={d.day === day}
               aria-label={`Day ${d.day}`}
               onClick={() => setDay(d.day)}
-              className={`relative grid size-7 place-items-center rounded-full font-mono text-[11px] font-semibold transition-colors duration-200 ${
+              className={`relative grid size-11 place-items-center rounded-full font-mono text-[14px] font-semibold transition transition-colors md:size-7 md:text-[11px] duration-200 ${
                 d.day === day ? 'text-white' : 'bg-card text-muted hover:text-ink'
               }`}
             >
@@ -149,7 +149,7 @@ export function TripDays({ compact = false, start = 3 }: { compact?: boolean; st
           ))}
         </div>
       </div>
-      <div className={`mt-4 flex-1 ${compact ? 'min-h-[150px]' : 'min-h-[220px]'}`} aria-live="polite">
+      <div className={`mt-4 flex-1 ${compact ? 'md:min-h-[150px]' : 'min-h-[220px]'}`} aria-live="polite">
         <Swap k={day}>
           <p className="flex items-baseline justify-between gap-2 text-[12px] text-muted-2">
             <span className="font-semibold tracking-[0.06em] text-emerald-text uppercase">
@@ -168,14 +168,14 @@ export function TripDays({ compact = false, start = 3 }: { compact?: boolean; st
                     <Icon className="size-3.5" />
                   </span>
                   <div className="min-w-0 flex-1">
-                    <p className="flex items-baseline justify-between gap-2 text-[13.5px]">
-                      <span className="truncate font-medium text-ink">{s.name}</span>
+                    <p className="flex items-baseline justify-between gap-2 text-[16px] md:text-[13.5px]">
+                      <span className="font-medium text-ink md:truncate">{s.name}</span>
                       <span className="shrink-0 font-mono text-[11px] text-muted-2">{s.time}</span>
                     </p>
                     {(!compact || i === 0) && (s.note || by) && (
-                      <p className="mt-0.5 flex items-center gap-1.5 truncate text-[12px] text-muted">
+                      <p className="mt-0.5 flex items-center gap-1.5 text-[14px] md:truncate text-muted md:text-[12px]">
                         {by && <Face who={by} className="size-4 text-[8px]" />}
-                        <span className="truncate">{s.note ?? `Added by ${by?.short}`}</span>
+                        <span className="md:truncate">{s.note ?? `Added by ${by?.short}`}</span>
                       </p>
                     )}
                   </div>
@@ -185,7 +185,7 @@ export function TripDays({ compact = false, start = 3 }: { compact?: boolean; st
           </ol>
         </Swap>
       </div>
-      <p className="mt-4 flex items-center justify-between gap-2 border-t border-hairline pt-3 text-[13px]">
+      <p className="mt-4 flex items-center justify-between gap-2 border-t border-hairline pt-3 text-[14px] md:text-[13px]">
         <span className="text-muted">
           {TRIP.vehicle} · {TRIP.people} people
         </span>
@@ -240,7 +240,7 @@ export function ConvoyBoard({ compact = false }: { compact?: boolean }) {
         {[{ id: 'you' as const, state: mine ? ('sharing' as const) : ('off' as const), status: mine ?? undefined }, ...(compact ? RIDERS.slice(0, 1) : RIDERS)].map((r) => {
           const who = person(r.id)
           return (
-            <li key={r.id} className="flex items-center gap-2.5 text-[13px]">
+            <li key={r.id} className="flex items-center gap-2.5 text-[15px] max-md:min-h-9 md:text-[13px]">
               <Face who={who} />
               <span className={`font-semibold ${r.id === 'you' ? 'text-emerald-text' : 'text-ink'}`}>{who.short}</span>
               <span
@@ -250,14 +250,14 @@ export function ConvoyBoard({ compact = false }: { compact?: boolean }) {
               >
                 {r.state === 'sharing' ? 'Sharing' : r.state === 'waiting' ? 'Waiting for position' : 'Not sharing'}
               </span>
-              {r.status && <span className="ml-auto truncate text-[12px] text-ink-2">{r.status}</span>}
+              {r.status && <span className="ml-auto text-right text-[13px] leading-snug text-ink-2 md:truncate md:text-[12px]">{r.status}</span>}
             </li>
           )
         })}
       </ul>
 
       <div className="mt-4 border-t border-hairline pt-3">
-        <p className="text-[12px] font-semibold text-ink">Tell the convoy</p>
+        <p className="text-[15px] font-semibold text-ink md:text-[12px]">Tell the convoy</p>
         <div className="mt-2 flex flex-wrap gap-1.5" role="group" aria-label="Tell the convoy">
           {shown.map((s) => (
             <button
@@ -265,7 +265,7 @@ export function ConvoyBoard({ compact = false }: { compact?: boolean }) {
               type="button"
               aria-pressed={mine === s}
               onClick={() => setMine(mine === s ? null : s)}
-              className={`rounded-full border px-2.5 py-1 text-[11.5px] font-semibold transition-[background-color,color,border-color,transform] duration-200 active:scale-[0.96] ${
+              className={`rounded-full border px-3.5 py-1 text-[14px] font-semibold max-md:min-h-11 md:px-2.5 md:text-[11.5px] transition-[background-color,color,border-color,transform] duration-200 active:scale-[0.96] ${
                 mine === s ? 'border-emerald bg-emerald text-white' : 'border-hairline bg-card text-ink-2 hover:border-hairline-strong'
               }`}
             >
@@ -273,7 +273,7 @@ export function ConvoyBoard({ compact = false }: { compact?: boolean }) {
             </button>
           ))}
         </div>
-        {!compact && <p className="mt-2 text-[12px] text-muted">One tap. It ends when you tap Back on the road, or after 2 hours.</p>}
+        {!compact && <p className="mt-2 text-[14px] text-muted md:text-[12px]">One tap. It ends when you tap Back on the road, or after 2 hours.</p>}
       </div>
     </div>
   )
@@ -307,12 +307,12 @@ export function SettleUp({ compact = false }: { compact?: boolean }) {
             <li key={i} className={`flex items-center gap-3 rounded-xl border border-hairline bg-card px-3 py-2.5 transition-opacity duration-200 ${settled ? 'opacity-60' : ''}`}>
               <span className="flex items-center gap-1" aria-hidden>
                 <Face who={from} />
-                <ArrowRight className="size-3 text-muted-2" />
+                <ArrowRight className="size-3 text-muted-2 max-md:hidden" />
                 <Face who={to} />
               </span>
               <span className="min-w-0 flex-1">
-                <span className={`block font-display text-[16px] leading-tight font-semibold text-ink tabular ${settled ? 'line-through decoration-1' : ''}`}>{inr(p.amount)}</span>
-                <span className="block truncate text-[11.5px] text-muted">
+                <span className={`block font-display text-[19px] leading-tight font-semibold text-ink tabular md:text-[16px] ${settled ? 'line-through decoration-1' : ''}`}>{inr(p.amount)}</span>
+                <span className="block text-[14px] leading-snug text-muted md:truncate md:text-[11.5px]">
                   {from.short} {p.from === 'you' ? 'pay' : 'pays'} {to.short}
                 </span>
               </span>
@@ -320,21 +320,21 @@ export function SettleUp({ compact = false }: { compact?: boolean }) {
                 type="button"
                 onClick={() => toggle(i)}
                 aria-pressed={settled}
-                className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11.5px] font-semibold transition-[background-color,color,transform] duration-200 active:scale-[0.96] ${
+                className={`inline-flex items-center gap-1 rounded-full px-3.5 py-1 text-[14px] font-semibold transition-[background-color,color,transform] max-md:min-h-11 md:px-2.5 md:text-[11.5px] duration-200 active:scale-[0.96] ${
                   settled ? 'bg-emerald-soft text-emerald-text' : 'bg-emerald-strong text-white dark:bg-emerald'
                 }`}
               >
                 {settled ? <Check className="size-3" aria-hidden /> : null}
-                {settled ? 'Settled' : 'Mark settled'}
+                {settled ? 'Settled' : (<><span className="max-md:sr-only">Mark settled</span><span className="md:hidden" aria-hidden>Settle</span></>)}
               </button>
             </li>
           )
         })}
       </ul>
       {!compact && (
-        <p className="mt-3 text-[12px] text-muted">On the payment that is yours, Wandrly also offers Pay with UPI. Settled payments sync to everyone on the trip.</p>
+        <p className="mt-3 text-[14px] text-muted md:text-[12px]">On the payment that is yours, Wandrly also offers Pay with UPI. Settled payments sync to everyone on the trip.</p>
       )}
-      <p className="mt-auto flex items-center justify-between gap-2 border-t border-hairline pt-3 text-[13px]">
+      <p className="mt-auto flex items-center justify-between gap-2 border-t border-hairline pt-3 text-[14px] md:text-[13px]">
         <span className="text-muted">Spent on the trip</span>
         <span className="font-semibold text-ink tabular">₹19,000 · 9 expenses</span>
       </p>
@@ -350,7 +350,7 @@ export function PasteToAdd() {
       <p className="font-display text-[17px] font-semibold tracking-tight text-ink">Add from payment messages</p>
       <p className="mt-1 text-[13px] text-muted">Copy the bank or UPI message, then paste it below.</p>
       <p className="mt-4 rounded-xl border border-hairline bg-canvas-2 px-3 py-2.5 font-mono text-[12px] leading-relaxed text-ink-2">
-        Rs.450 debited from A/c XX1234 to Swiggy…
+        Rs.450 debited from A/c XX1234 to Sample Kitchen…
       </p>
       <div className="mt-3 min-h-[76px]" aria-live="polite">
         <Swap k={read ? 'read' : 'idle'}>
@@ -360,15 +360,15 @@ export function PasteToAdd() {
                 <Utensils className="size-4" />
               </span>
               <span className="min-w-0 flex-1 text-[13px]">
-                <span className="block font-semibold text-ink">₹450 · Swiggy</span>
-                <span className="block text-[12px] text-muted">Added to your list. Check it, then save.</span>
+                <span className="block font-semibold text-ink">₹450 · Sample Kitchen</span>
+                <span className="block text-[14px] text-muted md:text-[12px]">Added to your list. Check it, then save.</span>
               </span>
             </div>
           ) : (
             <button
               type="button"
               onClick={() => setRead(true)}
-              className="inline-flex items-center gap-2 rounded-full bg-emerald-strong px-4 py-2 text-[13px] font-semibold text-white transition-transform active:scale-[0.97] dark:bg-emerald"
+              className="inline-flex items-center gap-2 rounded-full bg-emerald-strong px-5 py-2 text-[15px] font-semibold max-md:min-h-12 md:px-4 md:text-[13px] text-white transition-transform active:scale-[0.97] dark:bg-emerald"
             >
               Paste and read
             </button>
@@ -416,8 +416,8 @@ export function AiPlanner({ compact = false }: { compact?: boolean }) {
   return (
     <div className={`flex flex-1 flex-col rounded-2xl border border-hairline ${compact ? 'stage-emerald p-4' : 'glass p-5 md:p-6'}`}>
       <div className="flex flex-wrap items-center gap-1.5">
-        {['Mumbai → Goa → Gokarna', '6 days', 'SUV', '4 people'].map((f) => (
-          <span key={f} className="rounded-full border border-hairline bg-card px-2 py-0.5 text-[11px] font-medium text-ink-2">
+        {['Mumbai → Goa → Gokarna', '6 days', 'SUV', '4 people'].map((f, i) => (
+          <span key={f} className={`${i ? '' : 'max-md:hidden'} rounded-full border border-hairline bg-card px-2.5 py-0.5 text-[13px] md:px-2 md:text-[11px] font-medium text-ink-2`}>
             {f}
           </span>
         ))}
@@ -430,7 +430,7 @@ export function AiPlanner({ compact = false }: { compact?: boolean }) {
             role="radio"
             aria-checked={ask === a.id}
             onClick={() => setAsk(a.id)}
-            className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-[11.5px] font-semibold transition-[background-color,color,border-color,transform] duration-200 active:scale-[0.96] ${
+            className={`inline-flex items-center gap-1 rounded-full border px-3.5 py-1 text-[14px] font-semibold max-md:min-h-11 md:px-2.5 md:text-[11.5px] transition-[background-color,color,border-color,transform] duration-200 active:scale-[0.96] ${
               ask === a.id ? 'border-emerald bg-emerald text-white' : 'border-hairline bg-card text-ink-2 hover:border-hairline-strong'
             }`}
           >
@@ -439,23 +439,23 @@ export function AiPlanner({ compact = false }: { compact?: boolean }) {
           </button>
         ))}
       </div>
-      <div className={`mt-3 flex-1 rounded-xl border border-hairline bg-card px-3.5 py-3 ${compact ? 'min-h-[132px]' : 'min-h-[160px]'}`} aria-live="polite">
+      <div className={`mt-3 flex-1 rounded-xl border border-hairline bg-card px-3.5 py-3 ${compact ? 'md:min-h-[132px]' : 'min-h-[160px]'}`} aria-live="polite">
         <Swap k={ask}>
-          <p className="text-[10.5px] font-semibold tracking-[0.08em] text-muted-2 uppercase">{ask === 'near' ? 'From OpenStreetMap' : 'Sample plan'}</p>
+          <p className="text-[10.5px] font-semibold tracking-[0.08em] text-muted-2 uppercase">{ask === 'near' ? '© OpenStreetMap' : 'Sample plan'}</p>
           <ul className="mt-2 space-y-2">
             {current.lines.map(([when, what, note]) => (
-              <li key={what} className="grid grid-cols-[88px_1fr] gap-2 text-[12.5px]">
-                <span className="font-mono text-[11px] text-muted-2">{when}</span>
+              <li key={what} className="grid gap-x-2 text-[16px] md:grid-cols-[88px_1fr] md:text-[12.5px]">
+                <span className="font-mono text-[13px] text-muted-2 md:text-[11px]">{when}</span>
                 <span className="min-w-0">
                   <span className="block font-medium text-ink">{what}</span>
-                  <span className="block truncate text-[11.5px] text-muted">{note}</span>
+                  <span className="block text-[14px] text-muted md:truncate md:text-[11.5px]">{note}</span>
                 </span>
               </li>
             ))}
           </ul>
         </Swap>
       </div>
-      <p className="mt-3 flex items-center justify-between gap-2 border-t border-hairline pt-3 text-[12.5px]">
+      <p className="mt-3 flex items-center justify-between gap-2 border-t border-hairline pt-3 text-[14px] md:text-[12.5px]">
         <span className="text-muted">Nothing goes to the AI until you press Send</span>
         <span className="font-semibold whitespace-nowrap text-ink tabular">17 of 20 left today</span>
       </p>
@@ -486,7 +486,7 @@ export function TripPoll() {
                 type="button"
                 aria-pressed={vote === o.id}
                 onClick={() => setVote(vote === o.id ? null : o.id)}
-                className={`relative w-full overflow-hidden rounded-xl border px-3 py-2 text-left text-[13px] transition-[border-color] duration-200 ${
+                className={`relative w-full overflow-hidden rounded-xl border px-3 py-2 text-left text-[15px] max-md:min-h-12 md:text-[13px] transition-[border-color] duration-200 ${
                   vote === o.id ? 'border-emerald' : 'border-hairline hover:border-hairline-strong'
                 }`}
               >
@@ -506,7 +506,7 @@ export function TripPoll() {
           )
         })}
       </ul>
-      <p className="mt-auto pt-3 text-[12px] text-muted">{vote ? 'Your vote is in. Tap again to take it back.' : 'Tap an option to vote.'}</p>
+      <p className="mt-auto pt-3 text-[14px] text-muted md:text-[12px]">{vote ? 'Your vote is in. Tap again to take it back.' : 'Tap an option to vote.'}</p>
     </div>
   )
 }
@@ -526,7 +526,7 @@ export function PackingList() {
       <p className="text-[11px] font-semibold tracking-[0.08em] text-muted-2 uppercase">Packing · shared</p>
       <ul className="mt-3 divide-y divide-hairline">
         {items.map((it) => (
-          <li key={it.label} className="flex items-center gap-2.5 py-2 text-[13px]">
+          <li key={it.label} className="flex items-center gap-2.5 py-2.5 text-[15px] md:py-2 md:text-[13px]">
             <span
               className={`grid size-4 shrink-0 place-items-center rounded-[5px] border ${it.done ? 'border-emerald bg-emerald text-white' : 'border-hairline-strong'}`}
               aria-hidden
@@ -538,7 +538,7 @@ export function PackingList() {
           </li>
         ))}
       </ul>
-      <p className="mt-auto pt-3 text-[12px] text-muted">
+      <p className="mt-auto pt-3 text-[14px] text-muted md:text-[12px]">
         {CREW.length} people · 8 of 14 packed in the demo
       </p>
     </div>

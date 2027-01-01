@@ -127,6 +127,64 @@
   color-scheme: dark;
 }
 
+/* SMS Space's own colours, copied from the app's theme, for the phone mockups only. */
+.smsapp {
+  --app-canvas: #f6f7fb;
+  --app-head: #ffffff;
+  --app-card: #ffffff;
+  --app-round: #ffffff;
+  --app-bar: #ffffff;
+  --app-field: #f6f7fb;
+  --app-panel: #eef1f7;
+  --app-unread: #ecf3fe;
+  --app-hero: #dbeafe;
+  --app-selected: #eff6ff;
+  --app-line: #e2e8f0;
+  --app-line-strong: #dbe2ec;
+  --app-text: #0f172a;
+  --app-text-2: #475569;
+  --app-text-3: #5b6a80;
+  --app-primary: #1964eb;
+  --app-link: #1964eb;
+  --app-finance: #047857;
+  --app-services: #6d28d9;
+  --app-orders: #0f766e;
+  --app-travel: #0369a1;
+  --app-offers: #b45309;
+  background: var(--app-canvas);
+  color: var(--app-text);
+}
+.dark .smsapp {
+  --app-canvas: #0b0e14;
+  --app-head: #1b2230;
+  --app-card: #131822;
+  --app-round: #131822;
+  --app-bar: #1b2230;
+  --app-field: #0b0e14;
+  --app-panel: #1e2636;
+  --app-unread: #14243f;
+  --app-hero: #1a2840;
+  --app-selected: #1b2f54;
+  --app-line: #263042;
+  --app-line-strong: #2d384c;
+  --app-text: #f1f5f9;
+  --app-text-2: #a9b6c8;
+  --app-text-3: #8a9ab0;
+  --app-primary: #1f6feb;
+  --app-link: #5b9bff;
+  --app-finance: #34d399;
+  --app-services: #a78bfa;
+  --app-orders: #2dd4bf;
+  --app-travel: #38bdf8;
+  --app-offers: #fbbf24;
+}
+
+/* The strip behind the status bar is the app's header. */
+.smsapp { --app-debit: #b91c1c; }
+.dark .smsapp { --app-debit: #ff8a80; }
+.smsapp-screen { background: #ffffff; }
+.dark .smsapp-screen { background: #1b2230; }
+
 @theme inline {
   --font-display: 'Outfit Variable', ui-sans-serif, system-ui, sans-serif;
   --font-sans: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
@@ -237,9 +295,8 @@ body {
   border-right: 1px solid var(--guide);
 }
 @media (max-width: 767px) {
-  .column-guides > div {
-    width: calc(100% - 32px);
-    grid-template-columns: repeat(2, 1fr);
+  .column-guides {
+    display: none;
   }
 }
 
@@ -546,4 +603,76 @@ body {
 
 .tabular {
   font-variant-numeric: tabular-nums;
+}
+
+/* The body of a sheet. On a phone the thing to try comes right after the words, before the finer points. */
+.sheet-flow {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+@media (max-width: 767px) {
+  .sheet-flow {
+    gap: 28px;
+  }
+  .sheet-flow > .grid > * {
+    min-width: 0;
+  }
+  .sheet-flow > :nth-child(2) {
+    order: 2;
+  }
+  .sheet-flow > :nth-child(n + 3) {
+    order: 4;
+  }
+  [role='dialog'] :is([role='radio'], [role='tab'], button[aria-expanded], button[aria-pressed]):not(.smsapp *) {
+    min-height: 44px;
+  }
+}
+
+/* A small control drawn at the app's size still takes a full thumb. */
+.hit {
+  position: relative;
+}
+.hit::after {
+  content: '';
+  position: absolute;
+  inset: -10px -4px;
+}
+
+/* Parts of the app shown on a phone at the size they have there, not as a small picture. */
+.message-large {
+  zoom: 1.28;
+}
+.finance-large {
+  zoom: 1.22;
+}
+
+/* On a phone the small feature cards of a sheet are one plain list. */
+@media (max-width: 767px) {
+  .tile-row {
+    display: flex;
+    gap: 16px;
+    padding: 20px 0;
+    border-width: 0 0 1px;
+    background: none;
+    box-shadow: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  .tile-row::before {
+    display: none;
+  }
+}
+
+/* The narrowest phones: the app's screen is drawn a little smaller instead of losing its words. */
+@media (max-width: 359px) {
+  .smsapp:not(.message-large, .finance-large) {
+    zoom: 0.86;
+  }
+  .message-large {
+    zoom: 1.08;
+  }
+  .finance-large {
+    zoom: 1.08;
+  }
 }

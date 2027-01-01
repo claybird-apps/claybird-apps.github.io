@@ -1,8 +1,8 @@
-import { FileSpreadsheet, Landmark, Languages, Radio, ShieldOff, Smartphone } from 'lucide-react'
+import { FileSpreadsheet, Landmark, Languages, ShieldAlert, ShieldOff, Smartphone } from 'lucide-react'
 
 const ITEMS = [
   { icon: Landmark, label: 'DPDP Act 2023' },
-  { icon: Radio, label: 'TRAI DLT headers' },
+  { icon: ShieldAlert, label: 'Scam warnings' },
   { icon: Smartphone, label: 'Android 16 ready' },
   { icon: FileSpreadsheet, label: 'PDF · XLSX · CSV' },
   { icon: Languages, label: '5 app languages' },

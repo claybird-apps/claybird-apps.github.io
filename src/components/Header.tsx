@@ -1,6 +1,7 @@
 import { useEffect, useId, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
-import { Menu, Package, X } from 'lucide-react'
+import { Mail, Menu, Package, X } from 'lucide-react'
 import { ClaybirdMark } from './ui'
 import { ThemeToggle } from './ThemeToggle'
 import { privacy, studio } from '../data/studio'
@@ -11,6 +12,7 @@ const NAV = [
   { href: '#studio', label: 'Studio' },
   { href: '#faq', label: 'FAQ' },
   { href: privacy.smsSpaceUrl, label: 'Privacy Policy' },
+  { href: privacy.feedbackUrl, label: 'Feedback' },
 ]
 
 export function Header() {
@@ -48,18 +50,26 @@ export function Header() {
     if (!menuOpen) return
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setMenuOpen(false)
     document.addEventListener('keydown', onKey)
-    return () => document.removeEventListener('keydown', onKey)
+    const root = document.documentElement
+    const before = root.style.overflow
+    root.style.overflow = 'hidden'
+    return () => {
+      document.removeEventListener('keydown', onKey)
+      root.style.overflow = before
+    }
   }, [menuOpen])
 
   return (
     <header
       className={`sticky top-0 z-40 border-b transition-[background-color,border-color,box-shadow,backdrop-filter] duration-300 ${
-        scrolled || menuOpen
+        menuOpen
+          ? 'border-hairline bg-canvas'
+          : scrolled
           ? 'border-hairline bg-canvas/75 shadow-[0_8px_24px_-18px_rgba(10,37,64,0.25)] backdrop-blur-md backdrop-saturate-150 dark:shadow-[0_8px_24px_-16px_rgba(0,0,0,0.7)]'
           : 'border-transparent bg-canvas/0'
       }`}
     >
-      <div className="mx-auto flex h-16 w-[min(1200px,calc(100%-32px))] items-center justify-between gap-4 md:w-[min(1200px,calc(100%-48px))]">
+      <div className="mx-auto flex h-14 w-[min(1200px,calc(100%-32px))] md:h-16 items-center justify-between gap-4 md:w-[min(1200px,calc(100%-48px))]">
         <a href="#top" className="flex items-center gap-2.5 rounded-lg" aria-label="Claybird home">
           <ClaybirdMark className="size-8" />
           <span className="font-display text-[19px] font-semibold tracking-tight text-ink">{studio.name}</span>
@@ -102,7 +112,7 @@ export function Header() {
           </a>
           <button
             type="button"
-            className="grid size-10 place-items-center rounded-xl border border-hairline bg-card text-ink transition-transform duration-200 active:scale-[0.94] lg:hidden"
+            className="-mr-2 grid size-12 place-items-center rounded-full text-ink sm:mr-0 sm:border sm:border-hairline sm:bg-card transition-transform duration-200 active:scale-[0.94] lg:hidden"
             aria-label={menuOpen ? 'Close menu' : 'Open menu'}
             aria-expanded={menuOpen}
             aria-controls="mobile-menu"
@@ -112,42 +122,45 @@ export function Header() {
           </button>
         </div>
       </div>
-      <AnimatePresence>
-        {menuOpen && (
-          <motion.nav
-            id="mobile-menu"
-            aria-label="Main"
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.24, ease: EASE }}
-            className="overflow-hidden border-t border-hairline bg-canvas lg:hidden"
-          >
-            <div className="mx-auto grid w-[min(1200px,calc(100%-32px))] gap-1 py-3">
-              {NAV.map((item) => (
-                <a
-                  key={item.label}
-                  href={item.href}
-                  onClick={() => setMenuOpen(false)}
-                  className="rounded-xl px-3 py-3 text-[15px] font-medium text-ink-2 hover:bg-canvas-2"
-                >
-                  {item.label}
+      {/* Outside the header, whose blur would otherwise hold a fixed panel inside it. */}
+      {createPortal(
+        <AnimatePresence>
+          {menuOpen && (
+            <motion.div
+              id="mobile-menu"
+              initial={{ opacity: 0, y: reduced ? 0 : -8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: reduced ? 0 : -8 }}
+              transition={{ duration: 0.22, ease: EASE }}
+              className="fixed inset-x-0 top-14 bottom-0 z-[39] flex flex-col overflow-y-auto bg-canvas px-5 pt-3 pb-[max(1.25rem,env(safe-area-inset-bottom))] md:top-16 lg:hidden"
+            >
+              <nav aria-label="Main">
+                <ul>
+                  {[...NAV, { href: studio.releasesUrl, label: 'GitHub Releases' }].map((item) => (
+                    <li key={item.label} className="border-b border-hairline">
+                      <a
+                        href={item.href}
+                        onClick={() => setMenuOpen(false)}
+                        className="flex min-h-[62px] items-center font-display text-[26px] font-semibold tracking-tight text-ink active:text-indigo-text"
+                      >
+                        {item.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+              <div className="mt-auto flex items-center justify-between gap-4 pt-8">
+                <a href={`mailto:${studio.email}`} className="inline-flex min-h-12 items-center gap-2 text-[16px] font-semibold text-indigo-text">
+                  <Mail className="size-5" aria-hidden />
+                  Write to us
                 </a>
-              ))}
-              <a
-                href={studio.releasesUrl}
-                className="rounded-xl px-3 py-3 text-[15px] font-medium text-ink-2 hover:bg-canvas-2 md:hidden"
-              >
-                GitHub Releases
-              </a>
-              <div className="flex items-center justify-between px-3 pt-2 sm:hidden">
-                <span className="text-[14px] text-muted">Theme</span>
-                <ThemeToggle />
+                <ThemeToggle big />
               </div>
-            </div>
-          </motion.nav>
-        )}
-      </AnimatePresence>
+            </motion.div>
+          )}
+        </AnimatePresence>,
+        document.body,
+      )}
     </header>
   )
 }

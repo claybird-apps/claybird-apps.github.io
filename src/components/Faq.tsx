@@ -5,7 +5,7 @@ import { SectionHeading } from './ui'
 import { apps, privacy, studio } from '../data/studio'
 import { EASE } from '../lib/motion'
 
-const FAQS = [
+export const FAQS = [
   {
     q: 'What is Claybird?',
     a: `An independent, one-person app studio in ${studio.city}. It makes apps for everyday problems, starting with SMS Space, an offline SMS organizer and expense tracker for Android, and Wandrly, a group road trip planner and expense splitter.`,
@@ -16,15 +16,19 @@ const FAQS = [
   },
   {
     q: 'What’s coming next?',
-    a: 'SMS Space is getting ready for Google Play, and Wandrly’s Android app is in progress. The next app is in design; it will appear in the app switcher on this page when it ships.',
+    a: 'SMS Space is getting ready for Google Play, and Wandrly’s Android app is in progress. When there is a new app, it will appear in the app switcher on this page.',
   },
   {
     q: 'How does SMS Space sort SMS with zero internet?',
-    a: 'It uses rules that live inside the app. TRAI sender headers say who sent a message and what kind it is, and patterns pick out OTPs, amounts, bills and links. All of that runs on your phone, so there is nothing to look up online.',
+    a: 'All the sorting happens on your phone, so there is nothing to look up online and nothing is uploaded. If a message lands in the wrong place, move it and SMS Space can remember that for the sender.',
   },
   {
     q: 'How do SMS Space backups work without cloud sync?',
-    a: 'You export a .smsbak file and save it wherever you choose, such as your phone storage, a USB drive or a cloud folder you already use. The file is encrypted with your own passphrase before it leaves the app. Android cloud backup is turned off for app data, so nothing is copied without you.',
+    a: 'You export a .smsbak file. It goes to the SMS Space folder in your phone’s Documents, or wherever you choose, such as a USB drive or a cloud folder you already use. That folder stays if you remove the app, so you can find your backup again. The file is encrypted with your own passphrase before it leaves the app. If you turn on automatic backup, SMS Space makes one by itself, every day or week, in the same folder. Android cloud backup is turned off for app data, so nothing is copied without you.',
+  },
+  {
+    q: 'Do picture and group messages work without internet?',
+    a: 'Yes. They use your SIM’s mobile data, while SMS Space itself stays offline. Location and other details are removed from photos you send. Your carrier may charge for MMS.',
   },
   {
     q: 'Where can I try Wandrly?',
@@ -36,7 +40,7 @@ const FAQS = [
   },
 ]
 
-function FaqRow({ q, a, open, onToggle }: { q: string; a: string; open: boolean; onToggle: () => void }) {
+export function FaqRow({ q, a, open, onToggle }: { q: string; a: string; open: boolean; onToggle: () => void }) {
   const id = useId()
   const reduced = useReducedMotion()
   return (
@@ -47,7 +51,7 @@ function FaqRow({ q, a, open, onToggle }: { q: string; a: string; open: boolean;
           onClick={onToggle}
           aria-expanded={open}
           aria-controls={id}
-          className="flex w-full items-center justify-between gap-6 py-5 text-left font-display text-[17px] font-medium tracking-tight text-ink md:text-lg"
+          className="flex w-full items-center justify-between gap-6 py-5 text-left font-display text-[17px] max-md:min-h-16 font-medium tracking-tight text-ink md:text-lg"
         >
           {q}
           <Plus
@@ -91,7 +95,11 @@ export function Faq() {
               <a className="font-medium text-indigo-text underline decoration-1 underline-offset-4" href={`mailto:${studio.email}`}>
                 {studio.email}
               </a>
-              . Privacy notice v{privacy.noticeVersion}.
+              , or{' '}
+              <a className="font-medium text-indigo-text underline decoration-1 underline-offset-4" href={privacy.feedbackUrl}>
+                give feedback on SMS Space
+              </a>
+              .
             </>
           }
         />
